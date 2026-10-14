@@ -8,7 +8,9 @@ Product claims come from https://github.com/conrader/swarmhub. Copy was revised 
 
 ## Mac download
 
-The static download link points to the verified v0.4.2 Apple silicon DMG. The site checks published GitHub releases for the newest uploaded `.dmg`, so a later release can supersede it. If GitHub is unavailable, the known working link remains. To pin an installer, set `dmg_url`, `version`, and `size_bytes` in `dist/release.json`. Only HTTPS installer URLs are accepted.
+All download buttons and static download metadata point to GitHub’s version-independent `releases/latest` page. On each page load, the site requests `https://api.github.com/repos/conrader/swarmhub/releases/latest` without a browser cache and uses an uploaded Mac installer from that stable release. It prefers a SwarmHub DMG, then a SwarmHub ZIP, and excludes Windows, Linux, and Intel-only assets. The buttons, version, size, file type, installation instructions, release notes, and software metadata update together. Restoring a page with browser Back/Forward also refreshes the lookup.
+
+If GitHub times out, rate-limits the request, returns invalid data, or has no compatible installer on the latest release, the buttons keep pointing to the latest-release page; they never fall back to an older installer. The same links work without JavaScript. Publish a stable GitHub release and mark it as latest, with its Mac `.dmg` or `.zip` uploaded, to update the website automatically. No website edit, version pin, or redeployment is needed for future releases.
 
 ## Preview
 
