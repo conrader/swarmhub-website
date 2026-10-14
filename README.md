@@ -23,3 +23,5 @@ Canonical URLs, social metadata, structured data, `robots.txt`, and `sitemap.xml
 ## App capture provenance
 
 The dark and light images are copied from `docs/readme/swarmhub-{dark,light}.png` in the app checkout, captured from the app’s actual views with isolated sample content. They are 2880×1800 pixels; the capture source is documented in https://github.com/conrader/swarmhub/blob/main/docs/readme/SCREENSHOTS.md. No HTML app mock is presented as the product.
+
+The mobile section uses eight native iOS simulator captures from `docs/ios/screenshots/` in the same app repository: Chats, Conversation, Approvals and Settings, each in dark and light appearances. They are 1206×2622 pixels, captured on an iPhone 16 Pro simulator running iOS 18.3 on 14 October 2026. The capture mode uses only synthetic, in-memory sample content. See https://github.com/conrader/swarmhub/blob/main/docs/ios/screenshots/SCREENSHOTS.md for reproduction. Android is at the planning stage; all mobile images shown are iOS captures.

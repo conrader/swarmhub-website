@@ -1,0 +1,53 @@
+{
+  "checkedAt": "2026-10-14",
+  "results": [
+    {
+      "width": 1440,
+      "motion": "reduce",
+      "nativeImages": 4,
+      "appearanceSwitch": "passed",
+      "allEnlargeDialogs": "passed",
+      "keyboardAndFocus": "passed",
+      "desktopGallery": "passed",
+      "desktopMobileNavigation": "passed",
+      "horizontalOverflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "motion": "reduce",
+      "nativeImages": 4,
+      "appearanceSwitch": "passed",
+      "allEnlargeDialogs": "passed",
+      "keyboardAndFocus": "passed",
+      "desktopGallery": "passed",
+      "desktopMobileNavigation": "Navigation hidden by existing phone layout; gallery accessible by scrolling",
+      "horizontalOverflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 1440,
+      "motion": "no-preference",
+      "nativeImages": 4,
+      "appearanceSwitch": "passed",
+      "allEnlargeDialogs": "passed",
+      "keyboardAndFocus": "passed",
+      "desktopGallery": "passed",
+      "desktopMobileNavigation": "passed",
+      "horizontalOverflow": false,
+      "pageErrors": []
+    },
+    {
+      "width": 390,
+      "motion": "no-preference",
+      "nativeImages": 4,
+      "appearanceSwitch": "passed",
+      "allEnlargeDialogs": "passed",
+      "keyboardAndFocus": "passed",
+      "desktopGallery": "passed",
+      "desktopMobileNavigation": "Navigation hidden by existing phone layout; gallery accessible by scrolling",
+      "horizontalOverflow": false,
+      "pageErrors": []
+    }
+  ]
+}
