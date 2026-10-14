@@ -2,7 +2,7 @@
 
 Static landing page for swarmhub.org. Serve `dist/` with any static host. The browser uses the unchanged Scrollcraft runtime and page-specific assembly choreography; there is no build step.
 
-The homepage presents the product, its open-source status, a scroll assembly, and actual SwarmHub app captures with dark/light switching and an enlargement dialog. Screenshot conversations are sample content. The hero agents blink independently and follow the cursor; they remain still for reduced motion. Technical requirements, server connection, build commands, compatibility, and known limitations live at `/setup/`.
+The homepage presents the product, its open-source status, a scroll assembly, and actual SwarmHub app captures with dark/light switching and an enlargement dialog. Screenshot conversations are sample content. The hero uses the complete SwarmHub logo. The scroll assembly still presents individual agents joining a workspace, with a static state for reduced motion. Technical requirements, server connection, build commands, compatibility, and known limitations live at `/setup/`.
 
 Product claims come from https://github.com/conrader/swarmhub. Copy was revised with Humanizer. Scrollcraft planning and verification notes are in `scrollcraft/builds/swarmhub/`. OpenSEO was installed separately; its live audit requires an authenticated MCP connection.
 
@@ -25,3 +25,7 @@ Canonical URLs, social metadata, structured data, `robots.txt`, and `sitemap.xml
 The dark and light images are copied from `docs/readme/swarmhub-{dark,light}.png` in the app checkout, captured from the app’s actual views with isolated sample content. They are 2880×1800 pixels; the capture source is documented in https://github.com/conrader/swarmhub/blob/main/docs/readme/SCREENSHOTS.md. No HTML app mock is presented as the product.
 
 The mobile section uses eight native iOS simulator captures from `docs/ios/screenshots/` in the same app repository: Chats, Conversation, Approvals and Settings, each in dark and light appearances. They are 1206×2622 pixels, captured on an iPhone 16 Pro simulator running iOS 18.3 on 14 October 2026. The capture mode uses only synthetic, in-memory sample content. See https://github.com/conrader/swarmhub/blob/main/docs/ios/screenshots/SCREENSHOTS.md for reproduction. Android is at the planning stage; all mobile images shown are iOS captures.
+
+## SwarmHub brand
+
+Use the complete four-agent artwork from `Resources/AppIcon/SwarmHub-icon.svg` in the app repository. `dist/assets/swarmhub-logo.svg` and the favicon contain that exact vector; the header, footer, homepage hero, Setup page, download icon and social card all show its full composition. Scale with `object-fit: contain` and preserve the viewBox. Keep the logo complete at small sizes.
