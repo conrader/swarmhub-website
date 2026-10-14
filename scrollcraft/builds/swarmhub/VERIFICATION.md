@@ -41,3 +41,11 @@ The site is public. Cloudflare DNS was applied after SB approval `a03a7dfb5`. Si
 A real phone was not tested. No claim is made about device-specific Safari or touch behavior beyond headless browser checks. DMG mounting and the embedded app's signature were checked on the paired Mac; Finder drag-install was not manually tested.
 
 OpenSEO is installed, but its MCP is not signed in. No live crawl, ranking, backlink, Search Console, search-volume, or OpenSEO audit verdict is claimed. Page-level SEO implementation was checked independently.
+
+## Grok Bot story update, 2026-10-14
+
+The normal-flow origin story, model-role definitions, and single-server agent copy were reviewed visually on desktop and mobile. Layout checks passed at 360×640, 390×844, 768×900, 1024×900, and 1440×1000, with no horizontal overflow. The story remains visible without JavaScript and with reduced motion; reduced motion keeps the assembly in flow. Setup includes model-role and agent-profile details. Browser console checks passed. The story adds normal reading space; the earlier whole-page height measurements above predate it and the mobile section.
+
+The $200/month price links to Cursor's current official pricing; Grok Bot's official billing documentation explains the included usage allowance. Running through that allowance quickly is stated as the founder's experience supplied by the user, with no invented quota, duration, or benchmark. Conversation controls are available; coding controls are explicitly planned. Open source model access depends on the connected backend. SwarmHub imposes no fixed agent-count limit or per-agent subscription; Setup explains server capacity and provider constraints.
+
+Visual evidence is in `/home/ubuntu/torvli/website-qa/story/`, outside the deployed source.

@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f7f2">
   <title>SwarmHub | Open-source AI agent desktop app</title>
-  <meta name="description" content="An open-source desktop workspace for your AI agents. Chat, schedule routines, and review approvals in one place. Get SwarmHub for Mac.">
+  <meta name="description" content="A familiar Grok Bot-style workspace with your choice of models. Balance cost and accuracy, including with open source models. Free and open source.">
   <meta property="og:title" content="SwarmHub | Your agents, all together.">
-  <meta property="og:description" content="One desktop workspace. Your agents, conversations, routines, and approvals.">
+  <meta property="og:description" content="Keep a familiar agent workspace while choosing your models and balancing cost and accuracy. Free and open source.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://swarmhub.org">
   <meta property="og:image" content="https://swarmhub.org/assets/social.png">
@@ -16,7 +16,7 @@
   <meta name="robots" content="index, follow">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SwarmHub | Your agents, all together">
-  <meta name="twitter:description" content="An open-source desktop workspace for your AI agents.">
+  <meta name="twitter:description" content="A familiar agent workspace with your choice of models. Free and open source.">
   <meta name="twitter:image" content="https://swarmhub.org/assets/social.png">
   <link rel="stylesheet" href="assets/vendor/scrollcraft.css">
   <link rel="stylesheet" href="styles.css">
@@ -25,7 +25,7 @@
   <script src="app.js" defer></script>
   <script src="motion.js" defer></script>
   <script src="hero-agents.js" defer></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://swarmhub.org/#website","url":"https://swarmhub.org/","name":"SwarmHub"},{"@type":"SoftwareApplication","@id":"https://swarmhub.org/#app","name":"SwarmHub","url":"https://swarmhub.org/","description":"An open-source desktop workspace for AI agent conversations, routines, and approvals.","applicationCategory":"ProductivityApplication","operatingSystem":"macOS","isAccessibleForFree":true,"license":"https://github.com/conrader/swarmhub/blob/main/LICENSE","downloadUrl":"https://github.com/conrader/swarmhub/releases/download/v0.4.2/SwarmHub-0.4.2-arm64.dmg","screenshot":["https://swarmhub.org/assets/swarmhub-dark.png","https://swarmhub.org/assets/swarmhub-light.png"]},{"@type":"SoftwareSourceCode","name":"SwarmHub source code","codeRepository":"https://github.com/conrader/swarmhub","programmingLanguage":"Swift","license":"https://github.com/conrader/swarmhub/blob/main/LICENSE","targetProduct":{"@id":"https://swarmhub.org/#app"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://swarmhub.org/#website","url":"https://swarmhub.org/","name":"SwarmHub"},{"@type":"SoftwareApplication","@id":"https://swarmhub.org/#app","name":"SwarmHub","url":"https://swarmhub.org/","description":"An open-source, Grok Bot-inspired desktop workspace for agents, with conversation-model choice and support for configured hosted or open source models.","applicationCategory":"ProductivityApplication","operatingSystem":"macOS","isAccessibleForFree":true,"license":"https://github.com/conrader/swarmhub/blob/main/LICENSE","downloadUrl":"https://github.com/conrader/swarmhub/releases/download/v0.4.2/SwarmHub-0.4.2-arm64.dmg","screenshot":["https://swarmhub.org/assets/swarmhub-dark.png","https://swarmhub.org/assets/swarmhub-light.png"]},{"@type":"SoftwareSourceCode","name":"SwarmHub source code","codeRepository":"https://github.com/conrader/swarmhub","programmingLanguage":"Swift","license":"https://github.com/conrader/swarmhub/blob/main/LICENSE","targetProduct":{"@id":"https://swarmhub.org/#app"}}]}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -45,7 +45,7 @@
       <div class="hero-copy">
         <a class="eyebrow announcement" href="https://github.com/conrader/swarmhub" target="_blank" rel="noopener"><span class="status-dot"></span>OPEN SOURCE DESKTOP APP · MIT LICENSE<svg class="icon tiny"><use href="#arrow"/></svg></a>
         <h1 id="hero-title">Your agents.<br>All <span class="accent">together.</span></h1>
-        <p class="hero-description">Chat with your agents, run routines, and review their actions in one desktop workspace.</p>
+        <p class="hero-description">A familiar Grok Bot-style workspace for your agents, powered by the models you choose.</p>
         <div class="hero-actions"><a class="button primary" href="https://github.com/conrader/swarmhub/releases/download/v0.4.2/SwarmHub-0.4.2-arm64.dmg"><svg class="icon"><use href="#apple-icon"/></svg>Download for Mac<svg class="icon arrow-end"><use href="#arrow"/></svg></a><a class="text-link" href="#workspace">Take a look <span aria-hidden="true">↘</span></a></div>
         <p class="hero-note">For Mac <span>·</span> Early development <span>·</span> Free & open source</p>
       </div>
@@ -69,9 +69,28 @@
         <span class="art-cross cross-one">+</span><span class="art-cross cross-two">+</span>
       </div>
     </section>
+    <section class="origin-section wrap" id="why-swarmhub" aria-labelledby="origin-title">
+      <div class="origin-copy">
+        <p class="eyebrow">THE STORY BEHIND SWARMHUB</p>
+        <h2 id="origin-title">Keep the familiar feel.<br>Choose the models.</h2>
+        <p>We liked Grok Bot. Working with a team of agents felt natural. The frustrating part was how quickly we could run through the included usage, even on a <a href="https://cursor.com/pricing" target="_blank" rel="noopener">$200-a-month plan</a>.</p>
+        <p>We built SwarmHub to keep that familiar way of working while choosing the models ourselves. You decide which balance of cost and accuracy works for your tasks.</p>
+        <p>Bring your preferred models, including open source models running locally or on your own server.</p>
+        <a class="origin-billing-link" href="https://cursor.com/help/grok-bot/plans" target="_blank" rel="noopener">Grok Bot’s current usage and billing terms ↗</a>
+      </div>
+      <div class="model-choices" aria-labelledby="model-choices-title">
+        <h3 id="model-choices-title">Different models for different work.</h3>
+        <dl>
+          <div><dt>Conversation model <span class="role-status">Available now</span></dt><dd>Choose a model for everyday chats. Set it per agent, or switch an existing conversation.</dd></div>
+          <div><dt>Coding model <span class="role-status planned-role">Planned</span></dt><dd>Separate control over the model doing the coding, so you can choose the accuracy and cost you need for that work.</dd></div>
+        </dl>
+        <p class="model-cost-note">SwarmHub is free and open source. Model usage and hosting costs depend on your setup.</p>
+        <a class="text-link" href="setup/#models">Model setup and compatibility ↗</a>
+      </div>
+    </section>
     <section class="gather-section" id="together" data-sc-act="pin" data-sc-span="2.85" data-sc-name="Find a shared workspace" aria-labelledby="gather-title">
       <div class="gather-stage" data-sc-stage>
-        <div class="gather-copy wrap" data-sc-cue="0 1 0 0"><h2 id="gather-title">Different agents.<br>A shared place to work.</h2><p>Keep the conversation going, even when the work moves between agents.</p></div>
+        <div class="gather-copy wrap" data-sc-cue="0 1 0 0"><h2 id="gather-title">One Hermes server.<br>A whole team of agents.</h2><p>SwarmHub has no fixed agent-count limit. Give each agent its own instructions, and bring the agents you already run into one workspace.</p></div>
         <div class="assembly-scene" data-sc-verify-state="static-complete" aria-hidden="true">
           <div class="assembly-orbit"></div>
           <div class="assembly-dock"><span class="dock-label">SwarmHub</span><div class="dock-slots"><span>Atlas</span><span>Mira</span><span>Scout</span><span>Patch</span></div><p>Conversations, routines, and approvals.</p></div>
@@ -84,7 +103,7 @@
       </div>
     </section>
     <section id="workspace" class="workspace-section wrap" aria-labelledby="workspace-title" data-sc-act="flow" data-sc-name="See the app">
-      <div class="section-heading"><div><h2 id="workspace-title">Pick up the conversation.</h2></div><p>Talk to one agent, bring a few into a group, or check the work they have ready for you.</p></div>
+      <div class="section-heading"><div><h2 id="workspace-title">Pick up the conversation.</h2></div><p>Give your existing agents more ways to work together: group conversations, recurring routines, and actions you can review.</p></div>
       <figure class="product-preview" data-sc-in>
         <div class="product-preview-toolbar"><span>SwarmHub for Mac</span><div class="preview-themes" role="group" aria-label="App screenshot appearance"><button type="button" data-preview-theme="dark" aria-pressed="true">Dark</button><button type="button" data-preview-theme="light" aria-pressed="false">Light</button></div></div>
         <button class="product-preview-image" id="show-screenshot" type="button" aria-label="Enlarge SwarmHub screenshot"><img id="product-screenshot" src="assets/swarmhub-dark.png" alt="Actual SwarmHub macOS interface: agents in the sidebar, a conversation and draft with Atlas, and the agent details panel. Sample content." width="2880" height="1800" loading="lazy" decoding="async"></button>
