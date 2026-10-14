@@ -1,0 +1,187 @@
+{
+  "results": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "path": "/",
+      "state": {
+        "brands": [
+          {
+            "src": "assets/icon-light.svg",
+            "width": 30,
+            "loaded": true
+          },
+          {
+            "src": "assets/icon-light.svg",
+            "width": 23,
+            "loaded": true
+          }
+        ],
+        "icon": "assets/app-icon-dark.png",
+        "overflow": false
+      }
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "path": "/setup/",
+      "state": {
+        "brands": [
+          {
+            "src": "../assets/icon-light.svg",
+            "width": 30,
+            "loaded": true
+          },
+          {
+            "src": "../assets/icon-light.svg",
+            "width": 30,
+            "loaded": true
+          }
+        ],
+        "icon": "../assets/app-icon-light.png",
+        "overflow": false
+      }
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "path": "/",
+      "state": {
+        "brands": [
+          {
+            "src": "assets/icon-light.svg",
+            "width": 30,
+            "loaded": true
+          },
+          {
+            "src": "assets/icon-light.svg",
+            "width": 23,
+            "loaded": true
+          }
+        ],
+        "icon": "assets/app-icon-dark.png",
+        "overflow": false
+      }
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "path": "/setup/",
+      "state": {
+        "brands": [
+          {
+            "src": "../assets/icon-light.svg",
+            "width": 30,
+            "loaded": true
+          },
+          {
+            "src": "../assets/icon-light.svg",
+            "width": 30,
+            "loaded": true
+          }
+        ],
+        "icon": "../assets/app-icon-light.png",
+        "overflow": false
+      }
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "path": "/",
+      "state": {
+        "brands": [
+          {
+            "src": "assets/icon-light.svg",
+            "width": 26,
+            "loaded": true
+          },
+          {
+            "src": "assets/icon-light.svg",
+            "width": 23,
+            "loaded": true
+          }
+        ],
+        "icon": "assets/app-icon-dark.png",
+        "overflow": false
+      }
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "path": "/setup/",
+      "state": {
+        "brands": [
+          {
+            "src": "../assets/icon-light.svg",
+            "width": 26,
+            "loaded": true
+          },
+          {
+            "src": "../assets/icon-light.svg",
+            "width": 26,
+            "loaded": true
+          }
+        ],
+        "icon": "../assets/app-icon-light.png",
+        "overflow": false
+      }
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "path": "/",
+      "state": {
+        "brands": [
+          {
+            "src": "assets/icon-light.svg",
+            "width": 26,
+            "loaded": true
+          },
+          {
+            "src": "assets/icon-light.svg",
+            "width": 23,
+            "loaded": true
+          }
+        ],
+        "icon": "assets/app-icon-dark.png",
+        "overflow": false
+      }
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "path": "/setup/",
+      "state": {
+        "brands": [
+          {
+            "src": "../assets/icon-light.svg",
+            "width": 26,
+            "loaded": true
+          },
+          {
+            "src": "../assets/icon-light.svg",
+            "width": 26,
+            "loaded": true
+          }
+        ],
+        "icon": "../assets/app-icon-light.png",
+        "overflow": false
+      }
+    },
+    {
+      "favicon": "light",
+      "visible": {
+        "light": "inline",
+        "dark": "none"
+      }
+    },
+    {
+      "favicon": "dark",
+      "visible": {
+        "light": "none",
+        "dark": "inline"
+      }
+    }
+  ],
+  "errors": []
+}
