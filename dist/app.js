@@ -30,9 +30,9 @@ function demoDecision(approved) {
   reset.hidden = false;
   reset.focus();
 }
-approve.addEventListener('click', () => demoDecision(true));
-decline.addEventListener('click', () => demoDecision(false));
-reset.addEventListener('click', () => {
+approve?.addEventListener('click', () => demoDecision(true));
+decline?.addEventListener('click', () => demoDecision(false));
+reset?.addEventListener('click', () => {
   feedback.textContent = 'Try a decision. This is an example, so no action is sent.';
   approve.disabled = false;
   decline.disabled = false;
@@ -41,9 +41,9 @@ reset.addEventListener('click', () => {
 });
 
 const dialog = document.getElementById('screenshot-dialog');
-document.getElementById('show-screenshot').addEventListener('click', () => dialog.showModal());
-document.getElementById('close-screenshot').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', event => {
+document.getElementById('show-screenshot')?.addEventListener('click', () => dialog.showModal());
+document.getElementById('close-screenshot')?.addEventListener('click', () => dialog.close());
+dialog?.addEventListener('click', event => {
   const rect = dialog.getBoundingClientRect();
   if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
 });
@@ -52,7 +52,7 @@ dialog.addEventListener('click', event => {
 // No guessed release URL: retain the honest release-page fallback on API errors.
 async function resolveDownload() {
   try {
-    const configuration = await fetch('release.json').then(response => {
+    const configuration = await fetch('/release.json').then(response => {
       if (!response.ok) throw new Error('Configuration unavailable');
       return response.json();
     });
@@ -84,6 +84,8 @@ function setDownload(url, version, size) {
     link.href = parsed.href;
   });
   const readiness = document.querySelector('.faq details:last-child p');
-  readiness.textContent = 'SwarmHub is in early development. The Mac DMG is available to download. Features depend on your connected server’s capabilities. Windows and Linux versions are planned.';
+  if (readiness) readiness.textContent = 'SwarmHub is in early development. The Mac DMG is available to download. Features depend on your connected server’s capabilities. Windows and Linux versions are planned.';
+  const installation = document.querySelector('#install > div > p');
+  if (installation) installation.textContent = 'SwarmHub requires macOS 14 or later. Download the Mac DMG below, then follow the release’s installation notes.';
 }
 resolveDownload();
