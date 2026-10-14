@@ -9,12 +9,14 @@ This brief reuses the project research and the user's answers. Creative decision
 - Design: "Keep the warm, playful direction" in reply to a proposal for separate scenes and agents gathering into one workspace.
 - Open source: "on the website make sure that we menton its open source". The repository is MIT licensed.
 - Information structure: "put technicalities on the subpage".
+- Hero interaction: "Can you animate agents (maybe blink eyes or follow cursor) on hero?"
+- App preview: "this is not real app screen" directs us to replace the illustrative HTML interface with actual app captures.
 - Launch: "connect domain" authorizes connecting swarmhub.org and public access in response to the launch question.
 
 ## Eight creative topics
 
 1. Vibe: warm and playful, as selected by the user. Calm, clear, friendly are authored elaborations. No outside visual reference was supplied.
-2. Journey: meet the agents; watch them gather; try the workspace; see the source; download. Authored around the user's download goal.
+2. Journey: meet the agents; watch them gather; see the actual app; see the source; download. Authored around the user's download goal.
 3. Energy: easy opening, quiet gathering setup, one larger convergence, calm proof, decisive download. Authored.
 4. Feeling and memorable moment: familiarity → anticipation → relief → trust → readiness. The agents gather into a single workspace. Proposed in the question the user accepted.
 5. Signature: a reversible scroll assembly where independent agent characters find positions in a shared conversation dock. Page-local JavaScript reads the engine's progress. Authored from the accepted concept.
@@ -26,7 +28,7 @@ This brief reuses the project research and the user's answers. Creative decision
 
 - Familiarity: readable two-line headline, open-source label, familiar bot characters and a download action.
 - Anticipation → relief: scattered avatars approach one shared conversation dock, making the promise visible.
-- Control: operable, explicitly illustrative tabs and approval decisions let the visitor explore supported behaviors.
+- Control: actual app captures with theme switching let the visitor inspect the workspace.
 - Trust: the source and license are clearly linked; unsupported platform promises are removed from the homepage.
 - Readiness: the download closes the story, with an honest unavailable-installer state and a separate setup link.
 
@@ -38,7 +40,7 @@ Authored silence: a short settled composition at the end of the assembly, so the
 
 ## Grammar: Gather and inspect
 
-A short product encounter with a dimensional opening, one assembly peak, an operable example, a source plate, and a final download. Navigation is in document flow and points to the workspace, Setup, and GitHub. It ends on an actionable download, with the footer in the same closing section.
+A short product encounter with a dimensional opening, one assembly peak, an authentic app preview, a source plate, and a final download. Navigation is in document flow and points to the workspace, Setup, and GitHub. It ends on an actionable download, with the footer in the same closing section.
 
 Constraints: exactly one pinned scene; no video, worldflight, kinetic headline stack, full-bleed photography, numbered marketing sections, magnetic close, invented telemetry, or repeated feature-card grids. Technical material lives at `/setup/`.
 
@@ -54,7 +56,7 @@ The project registry is empty. This is the first Scrollcraft build, so there are
 | --- | --- | --- |
 | Meet | Parallax | Separate background, distant agents, focal agent, and foreground while copy remains stable. |
 | Gather | Pin + bespoke assembly | Make scattered agents visibly converge into one shared workspace. |
-| Try | Flow + entry | Let the visitor operate an honest example at normal reading speed. |
+| See | Flow + entry | Show the actual app in both appearances, with sample content clearly labelled. |
 | Inspect | Reveal | Open the source/license plate without hiding essential text. |
 | Download | Static close | Hold the download and setup actions in a complete final composition. |
 

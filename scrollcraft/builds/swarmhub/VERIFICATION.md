@@ -2,39 +2,42 @@
 
 ## Experience
 
-The Gather and inspect grammar keeps a normal-flow opening and exactly one pinned assembly. Five beats occupy 5.9 viewport heights on desktop and 6.4 on a phone. Reduced motion uses 4.2 viewport heights, with no assembly pin.
+The Gather and inspect grammar keeps a normal-flow opening and exactly one pinned assembly. The latest screenshot-preview run measured approximately 6.3 viewport heights on desktop, 6.1 on a phone, and 4.1 with reduced motion. Reduced motion resolves the assembly in document flow, without a pin.
 
-The signature move is the four independent agents converging into a shared conversation dock. The scene reports the rounded coordinates and scales that actually paint, with an intentional hold only after the resolved assembly. The hero's characters have independent scroll rates and a small pointer tilt. Real pixel screenshots of two pointer positions differ.
+The signature move remains four independent agents converging into a shared conversation dock. Page-local choreography reports the rounded positions that paint. The authored journey is Meet → Gather → See → Inspect → Download.
 
-The registry had no previous builds. This first build clears the fingerprint gate without a prior comparison. Its authored journey is Meet → Gather → Try → Inspect → Download. The brief records the user's product, style, open-source, subpage, and launch instructions; it distinguishes those answers from implementation choices.
+The hero agents now blink at staggered intervals and look toward the cursor. Cursor movement is bounded within each face. Pixel comparisons confirm both gaze movement and the closed-eye frame. The blink pauses outside the hero or while the tab is hidden; reduced motion disables blinking and gaze movement. Coarse pointers keep the eyes neutral.
 
-## Feel check
+## Actual app preview
 
-Observed curve from the contact sheets: familiarity → anticipation/relief → control → trust → readiness. It agrees with the planned curve. The assembly is the only large transformation and receives the longest scroll span. The settled dock gives a brief reading pause before the operable workspace. The close holds a download action, honest release state, and Setup link.
+The illustrative HTML workspace has been removed. Dark and light captures show the app's actual views, with isolated sample agents and conversations. Their file hashes match the app repository's captures. The images are 2880×1800 pixels; provenance and regeneration are documented in `docs/readme/SCREENSHOTS.md` in the app repository (capture source `a3d668d`). Appearance buttons update the image and enlargement dialog together. Captions explicitly identify sample content.
 
-A first browser check found that the engine's worldflight-only `data-sc-copy` attribute hid two text blocks. These were changed to always-visible act cues before the verification runs below. A metadata assertion found an em dash in the old social title; the title was corrected. A compact-phone pass shortened the hero artwork for 360×640 screens.
+Observed feeling curve from the contact sheets: familiarity → anticipation/relief → inspection → trust → readiness. The assembly receives the longest scroll span. The settled dock gives a short reading pause before the actual app preview. The closing section holds a working download action and the Setup link.
 
-## Evidence
+## Browser evidence
 
-- Scrollcraft's full harness passed desktop 1440×1000, phone 390×844, and reduced-motion runs. Each run samples within all five acts and includes entry/exit positions. Contact sheets were inspected.
-- No dead scroll was detected. Measured cue contrast clears 4.5:1 at the worst sampled frames.
-- Both homepage and Setup layouts pass at 360, 375, 390, 768, 1024, and 1440 pixels, with no horizontal overflow.
-- The compact 360×640 composition keeps the primary action in view and has no overflow.
-- Tabs, arrow-key navigation, approval examples, reset, screenshot dialog, and Escape closure pass.
-- A configured DMG resolves on both pages. GitHub release discovery and API-failure fallback were tested in the initial version; the shared resolver remains the same apart from its root-relative configuration URL and optional subpage UI updates.
-- JSON-LD parses on both pages; each page has one H1 and a canonical URL. The sitemap parses as XML. Technical API-key text is absent from the homepage.
-- No JavaScript leaves all essential content and links visible, with the assembly already resolved.
-- Browser automation uses native pointer lock and pointer capture mocks in every interaction context.
-- Engine files are copied unchanged from the installed Scrollcraft skill. No media generation, video, WebGL, or paid asset calls were used.
+- The full Scrollcraft harness passed desktop 1440×1000, phone 390×844, and reduced-motion runs. Contact sheets were inspected. One concurrent run crashed Chrome; sequential reruns completed successfully.
+- No dead scroll was detected. Measured act-cue contrast clears 4.5:1 at the worst sampled frames.
+- Homepage and Setup layouts passed at 360, 375, 390, 768, 1024, and 1440 pixels. Updated preview checks include compact 360×640 and show no horizontal overflow.
+- Gaze pixel changes, closed-eye animation, offscreen pause, neutral reduced-motion eyes, theme switching, screenshot enlargement, and Escape closure passed.
+- Download discovery, a configured HTTPS installer, API-failure fallback, and rejection of non-HTTPS configuration were checked. Static links remain usable without JavaScript or when GitHub's API is unavailable.
+- JSON-LD parses on both pages; each page has one H1 and a canonical URL. The sitemap parses as XML. Technical API-key text stays on Setup.
+- No JavaScript leaves essential copy, download/source links, and the actual screenshot visible, with the assembly already resolved.
+- Interaction contexts use native pointer lock and pointer capture mocks. No custom pointer capture or pointer lock is required by the hero.
+- Scrollcraft engine files are copied unchanged. No media generation, video, WebGL, or paid asset calls were used.
 
-Detailed screenshot reports and the current DNS backups are under `/home/ubuntu/torvli/website-qa/`, outside the deployed static directory.
+Detailed reports, screenshots, installer checks, and DNS backups are under `/home/ubuntu/torvli/website-qa/`, outside the deployed directory. Earlier checks caught hidden worldflight-only copy attributes and the compact-phone hero height; both were fixed before the completed runs.
 
-## Limits and launch state
+## Installer and domain
 
-A real phone was not tested. No claim is made about device-specific Safari or touch behavior beyond headless browser checks.
+The v0.4.2 Apple silicon DMG is published on the existing GitHub release. It contains the existing signed and notarized app plus an Applications shortcut. It was packaged from the published ZIP without rebuilding or changing the app. All 177 app entries match by file content, symlink target, and permissions. The mounted app passes strict signature verification, Gatekeeper assessment, and stapled-ticket validation. The disk image checksum passes `hdiutil verify`.
 
-The first DMG is not published on GitHub. The download section honestly directs visitors to releases or the source-build guide, and automatically changes to a real DMG when one is published.
+The app is notarized; the DMG container itself is unsigned. Its SHA-256 is `1cb536ab224d01753c6b1ad8d78232562fe02e71d3a5a5b39b5a23fc81e00fe3`. An independent download from the public release matches that checksum. The existing Sparkle ZIP and appcast were left intact.
 
-OpenSEO is installed, but its MCP is not signed in. No live crawl, rankings, backlink data, Search Console statistics, search-volume estimates, or OpenSEO audit verdict is claimed. Page-level SEO implementation is verified independently.
+The site is public. Cloudflare DNS was applied after SB approval `a03a7dfb5`. Sites reports the custom domain and SSL as active; `https://swarmhub.org/` returns HTTP 200 with successful TLS verification. The API token was used through the vault broker, never stored in website source.
 
-The site is public on its Sites origin. Its Cloudflare DNS change is awaiting the SB vault broker's Jarvis approval, request `a03a7dfb5`; the token was used through the broker, never placed in website source.
+## Limits
+
+A real phone was not tested. No claim is made about device-specific Safari or touch behavior beyond headless browser checks. DMG mounting and the embedded app's signature were checked on the paired Mac; Finder drag-install was not manually tested.
+
+OpenSEO is installed, but its MCP is not signed in. No live crawl, ranking, backlink, Search Console, search-volume, or OpenSEO audit verdict is claimed. Page-level SEO implementation was checked independently.

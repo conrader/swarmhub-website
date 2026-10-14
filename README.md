@@ -2,13 +2,13 @@
 
 Static landing page for swarmhub.org. Serve `dist/` with any static host. The browser uses the unchanged Scrollcraft runtime and page-specific assembly choreography; there is no build step.
 
-The homepage presents the product, its open-source status, a scroll assembly, and an explicitly illustrative interactive workspace. Technical requirements, server connection, build commands, compatibility, and known limitations live at `/setup/`. The actual prototype screenshot is available in a dialog.
+The homepage presents the product, its open-source status, a scroll assembly, and actual SwarmHub app captures with dark/light switching and an enlargement dialog. Screenshot conversations are sample content. The hero agents blink independently and follow the cursor; they remain still for reduced motion. Technical requirements, server connection, build commands, compatibility, and known limitations live at `/setup/`.
 
 Product claims come from https://github.com/conrader/swarmhub. Copy was revised with Humanizer. Scrollcraft planning and verification notes are in `scrollcraft/builds/swarmhub/`. OpenSEO was installed separately; its live audit requires an authenticated MCP connection.
 
 ## Mac download
 
-The site checks published GitHub releases for the newest uploaded `.dmg`. If no DMG is available, it shows an honest release-page fallback and source-build instructions. To pin an installer, set `dmg_url`, `version`, and `size_bytes` in `dist/release.json`. Only HTTPS installer URLs are accepted.
+The static download link points to the verified v0.4.2 Apple silicon DMG. The site checks published GitHub releases for the newest uploaded `.dmg`, so a later release can supersede it. If GitHub is unavailable, the known working link remains. To pin an installer, set `dmg_url`, `version`, and `size_bytes` in `dist/release.json`. Only HTTPS installer URLs are accepted.
 
 ## Preview
 
@@ -16,6 +16,10 @@ Run `python3 -m http.server 4173 --directory dist` from this directory.
 
 ## Hosting
 
-Sites hosting configuration is in `.openai/hosting.json`. Public access is enabled. The registered custom domain needs its hosting validation and routing DNS records before it can serve this site. The Cloudflare mutation is queued in SB as approval request `a03a7dfb5`.
+Sites hosting configuration is in `.openai/hosting.json`. Public access is enabled. The custom domain `swarmhub.org` is active with HTTPS. Cloudflare DNS was applied after SB approval request `a03a7dfb5`; the API token was injected by the vault broker and never placed in this repository.
 
 Canonical URLs, social metadata, structured data, `robots.txt`, and `sitemap.xml` use `https://swarmhub.org/` as the intended public origin. The sitemap contains the homepage and Setup page.
+
+## App capture provenance
+
+The dark and light images are copied from `docs/readme/swarmhub-{dark,light}.png` in the app checkout, captured from the app’s actual views with isolated sample content. They are 2880×1800 pixels; the capture source is documented in https://github.com/conrader/swarmhub/blob/main/docs/readme/SCREENSHOTS.md. No HTML app mock is presented as the product.
