@@ -29,7 +29,3 @@ The mobile section uses eight native iOS simulator captures from `docs/ios/scree
 ## Story and model scope
 
 The Grok Bot usage story comes from the founder’s account supplied in this conversation. The $200/month plan price is linked to current Cursor pricing; included usage and extra usage are linked to Grok Bot’s official billing documentation. It states the experience without inventing a time-to-limit measurement. Conversation-model selection is available; separate coding-model controls are labelled planned. Open source models are included through the connected backend’s supported providers. One Hermes server can host agents with different instructions; SwarmHub imposes no per-agent subscription or fixed count limit. Setup explains capacity, provider costs, capabilities, and model-role limitations.
-
-## SwarmHub brand
-
-Use the complete four-agent artwork from `Resources/AppIcon/SwarmHub-icon.svg` in the app repository. `dist/assets/swarmhub-logo.svg` and the favicon contain that exact vector; the header, footer, homepage hero, Setup page, download icon and social card all show its full composition. Scale with `object-fit: contain` and preserve the viewBox. Keep the logo complete at small sizes.
