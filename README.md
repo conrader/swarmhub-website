@@ -2,7 +2,7 @@
 
 Static landing page for swarmhub.org. Serve `dist/` with any static host. The browser uses the unchanged Scrollcraft runtime and page-specific assembly choreography; there is no build step.
 
-The homepage presents the project’s Grok Bot origin story, model choice and cost/accuracy tradeoffs, a multi-agent scroll assembly, its open-source status, and actual SwarmHub app captures with dark/light switching and an enlargement dialog. Screenshot conversations are sample content. The hero agents blink independently and follow the cursor; they remain still for reduced motion. Technical requirements, server connection, build commands, compatibility, and known limitations live at `/setup/`.
+The homepage presents the project’s Grok Bot origin story, model choice and cost/accuracy tradeoffs, a multi-agent scroll assembly, its open-source status, and actual SwarmHub app captures with dark/light switching and an enlargement dialog. Screenshot conversations are sample content. The hero uses the complete SwarmHub logo. The scroll assembly presents individual agents joining a workspace, with a static state for reduced motion. Technical requirements, server connection, build commands, compatibility, and known limitations live at `/setup/`.
 
 Product claims come from https://github.com/conrader/swarmhub. Copy was revised with Humanizer. Scrollcraft planning and verification notes are in `scrollcraft/builds/swarmhub/`. OpenSEO was installed separately; its live audit requires an authenticated MCP connection.
 
@@ -29,3 +29,7 @@ The mobile section uses eight native iOS simulator captures from `docs/ios/scree
 ## Story and model scope
 
 The Grok Bot usage story comes from the founder’s account supplied in this conversation. The $200/month plan price is linked to current Cursor pricing; included usage and extra usage are linked to Grok Bot’s official billing documentation. It states the experience without inventing a time-to-limit measurement. Conversation-model selection is available; separate coding-model controls are labelled planned. Open source models are included through the connected backend’s supported providers. One Hermes server can host agents with different instructions; SwarmHub imposes no per-agent subscription or fixed count limit. Setup explains capacity, provider costs, capabilities, and model-role limitations.
+
+## SwarmHub brand
+
+Use the complete four-agent artwork from `Resources/AppIcon/SwarmHub-icon.svg` in the app repository. `dist/assets/swarmhub-logo.svg` and the favicon contain that exact vector; the header, footer, homepage hero, Setup page, download icon and social card all show its full composition. Scale with `object-fit: contain` and preserve the viewBox. Keep the logo complete at small sizes.
