@@ -4,7 +4,9 @@
   const gather = document.querySelector('.gather-section');
   const scene = document.querySelector('.assembly-scene');
   const nodes = [...document.querySelectorAll('.assembly-agent')];
-  if (!window.ScrollCraft || !gather || !scene) return;
+  if (!window.ScrollCraft) return;
+  // Pages without the assembly scene still use the engine's entry reveals.
+  if (!gather || !scene) { window.ScrollCraft.mount(root); return; }
 
   // Reduced motion and compact screens get a shorter, complete scene.
   if (reduced) gather.dataset.scAct = 'flow';

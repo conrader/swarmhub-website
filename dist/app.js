@@ -5,7 +5,7 @@ document.querySelectorAll('[data-preview-theme]').forEach(button => {
   button.addEventListener('click', () => {
     const theme = button.dataset.previewTheme;
     if (!['dark', 'light'].includes(theme)) return;
-    const source = 'assets/swarmhub-' + theme + '.png';
+    const source = screenshot.src.replace(/swarmhub-(dark|light)\.png$/, 'swarmhub-' + theme + '.png');
     screenshot.src = source;
     dialogScreenshot.src = source;
     document.querySelectorAll('[data-preview-theme]').forEach(item => {
@@ -30,7 +30,7 @@ document.querySelectorAll('[data-mobile-theme]').forEach(button => {
     mobileTheme = theme;
     document.querySelectorAll('[data-mobile-screen]').forEach(card => {
       const img = card.querySelector('img');
-      img.src = 'assets/mobile/' + card.dataset.mobileScreen + '-' + theme + '.png';
+      img.src = img.src.replace(/-(dark|light)\.png$/, '-' + theme + '.png');
       img.alt = img.alt.replace(/(dark|light) appearance/, theme + ' appearance');
     });
     document.querySelectorAll('[data-mobile-theme]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
@@ -38,7 +38,7 @@ document.querySelectorAll('[data-mobile-theme]').forEach(button => {
 });
 document.querySelectorAll('[data-mobile-screen]').forEach(button => {
   button.addEventListener('click', () => {
-    mobileDialogImage.src = 'assets/mobile/' + button.dataset.mobileScreen + '-' + mobileTheme + '.png';
+    mobileDialogImage.src = button.querySelector('img').src;
     mobileDialogImage.alt = button.querySelector('img').alt;
     document.getElementById('mobile-screenshot-title').textContent = 'iOS · ' + button.closest('figure').querySelector('h3').textContent;
     mobileDialog.showModal();
