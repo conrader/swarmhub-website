@@ -13,6 +13,10 @@ This brief reuses the project research and the user's answers. Creative decision
 - App preview: "this is not real app screen" directs us to replace the illustrative HTML interface with actual app captures.
 - Launch: "connect domain" authorizes connecting swarmhub.org and public access in response to the launch question.
 
+## Story update
+
+The user asked for the story of liking Grok Bot while running through included usage quickly, even on $200 plans. They emphasized choosing models and balancing cost against accuracy, separate conversation and coding roles, open source models, and multiple agents with different instructions on one Hermes server. The normal-flow origin section now appears after the hero; the existing pinned assembly explains the shared server and team. The animation grammar and signature remain unchanged. Model availability and server setup stay on Setup; coding controls are labelled planned on both pages and the project README.
+
 ## Eight creative topics
 
 1. Vibe: warm and playful, as selected by the user. Calm, clear, friendly are authored elaborations. No outside visual reference was supplied.
