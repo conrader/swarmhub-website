@@ -22,18 +22,12 @@ Sites hosting configuration is in `.openai/hosting.json`. Public access is enabl
 
 Canonical URLs, social metadata, structured data, `robots.txt`, and `sitemap.xml` use `https://swarmhub.org/` as the intended public origin. The sitemap contains the homepage and Setup page.
 
-## App capture provenance
+## Release content
 
-The dark and light images are copied from `docs/readme/swarmhub-{dark,light}.png` in the app checkout, captured from the app’s actual views with isolated sample content. They are 2880×1800 pixels; the capture source is documented in https://github.com/conrader/swarmhub/blob/main/docs/readme/SCREENSHOTS.md. No HTML app mock is presented as the product.
-
-The mobile section uses eight native iOS simulator captures from `docs/ios/screenshots/` in the same app repository: Chats, Conversation, Approvals and Settings, each in dark and light appearances. They are 1206×2622 pixels, captured on an iPhone 16 Pro simulator running iOS 18.3 on 14 October 2026. The capture mode uses only synthetic, in-memory sample content. See https://github.com/conrader/swarmhub/blob/main/docs/ios/screenshots/SCREENSHOTS.md for reproduction. Android is at the planning stage; all mobile images shown are iOS captures.
-
-## Story and model scope
-
-The Grok Bot usage story comes from the founder’s account supplied in this conversation. The $200/month plan price is linked to current Cursor pricing; included usage and extra usage are linked to Grok Bot’s official billing documentation. It states the experience without inventing a time-to-limit measurement. Conversation-model selection is available; separate coding-model controls are labelled planned. Open source models are included through the connected backend’s supported providers. One Hermes server can host agents with different instructions; SwarmHub imposes no per-agent subscription or fixed count limit. Setup explains capacity, provider costs, capabilities, and model-role limitations.
+The homepage, Features and Setup pages describe the public Herdr-based Mac release. When refreshing them, check the tagged release notes, model defaults and install requirements. The light and dark workspace images come from the release’s sample chat screenshots. Setup includes the first-launch migration for users coming from 0.6.x and the manual update path for development builds.
 
 ## Icon appearances
 
-`dist/assets/icon-light.svg` and `icon-dark.svg` are separate drawings from the app’s `Resources/AppIcon/SwarmHub-logo-{light,dark}.svg`. The cream header and footer use the light drawing; the dark download panel uses `app-icon-dark.png`; the Setup connection card uses `app-icon-light.png`. The favicon at `icon.svg` selects its drawing with `prefers-color-scheme`. The page retains its cream design in both browser appearances.
+`dist/assets/icon-light.svg` and `icon-dark.svg` are separate drawings from the app’s `Resources/AppIcon/SwarmHub-logo-{light,dark}.svg`. The cream header and footer use the light drawing; the dark download panel uses `app-icon-dark.png`. The favicon at `icon.svg` selects its drawing with `prefers-color-scheme`. The page retains its cream design in both browser appearances.
 
 Export matching assets with `python3 scripts/render-app-icon.py --website /absolute/path/to/website` from the app checkout. Preserve the existing asset paths for older links.

@@ -20,36 +20,6 @@ dialog?.addEventListener('click', event => {
   if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
 });
 
-const mobileDialog = document.getElementById('mobile-screenshot-dialog');
-const mobileDialogImage = document.getElementById('mobile-dialog-image');
-let mobileTheme = 'dark';
-document.querySelectorAll('[data-mobile-theme]').forEach(button => {
-  button.addEventListener('click', () => {
-    const theme = button.dataset.mobileTheme;
-    if (!['dark', 'light'].includes(theme)) return;
-    mobileTheme = theme;
-    document.querySelectorAll('[data-mobile-screen]').forEach(card => {
-      const img = card.querySelector('img');
-      img.src = img.src.replace(/-(dark|light)\.png$/, '-' + theme + '.png');
-      img.alt = img.alt.replace(/(dark|light) appearance/, theme + ' appearance');
-    });
-    document.querySelectorAll('[data-mobile-theme]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-  });
-});
-document.querySelectorAll('[data-mobile-screen]').forEach(button => {
-  button.addEventListener('click', () => {
-    mobileDialogImage.src = button.querySelector('img').src;
-    mobileDialogImage.alt = button.querySelector('img').alt;
-    document.getElementById('mobile-screenshot-title').textContent = 'iOS · ' + button.closest('figure').querySelector('h3').textContent;
-    mobileDialog.showModal();
-  });
-});
-document.getElementById('close-mobile-screenshot')?.addEventListener('click', () => mobileDialog.close());
-mobileDialog?.addEventListener('click', event => {
-  const rect = mobileDialog.getBoundingClientRect();
-  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) mobileDialog.close();
-});
-
 const latestReleasePage = 'https://github.com/conrader/swarmhub/releases/latest';
 const latestReleaseAPI = 'https://api.github.com/repos/conrader/swarmhub/releases/latest';
 
