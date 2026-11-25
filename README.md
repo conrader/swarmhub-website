@@ -1,10 +1,8 @@
 # SwarmHub website
 
-Static landing page for swarmhub.org. Serve `dist/` with any static host. The browser uses the unchanged Scrollcraft runtime and page-specific assembly choreography; there is no build step.
+Static product site for swarmhub.org. Serve `dist/` with any static host. The homepage, Features and Setup share `studio.css` and self-hosted fonts. No build step is required.
 
-The homepage presents the project’s Grok Bot origin story, model choice and cost/accuracy tradeoffs, a multi-agent scroll assembly, its open-source status, and actual SwarmHub app captures with dark/light switching and an enlargement dialog. Screenshot conversations are sample content. The hero uses the complete SwarmHub logo. The scroll assembly presents individual agents joining a workspace, with a static state for reduced motion. Technical requirements, server connection, build commands, compatibility, and known limitations live at `/setup/`.
-
-Product claims come from https://github.com/conrader/swarmhub. Copy was revised with Humanizer. Scrollcraft planning and verification notes are in `scrollcraft/builds/swarmhub/`. OpenSEO was installed separately; its live audit requires an authenticated MCP connection.
+The homepage has a browser-only, scripted walkthrough of three agent workflows. It does not contact a model or run commands. The Mac interface images use sample data. The original hero illustration and the social preview live in `dist/assets/`. Feature descriptions and interface captures are based on the [tagged Mac release](https://github.com/conrader/swarmhub/tree/v0.8.16).
 
 ## Mac download
 
@@ -20,7 +18,7 @@ Run `python3 -m http.server 4173 --directory dist` from this directory.
 
 Sites hosting configuration is in `.openai/hosting.json`. Public access is enabled. The custom domain `swarmhub.org` is active with HTTPS. Cloudflare DNS was applied after SB approval request `a03a7dfb5`; the API token was injected by the vault broker and never placed in this repository.
 
-Canonical URLs, social metadata, structured data, `robots.txt`, and `sitemap.xml` use `https://swarmhub.org/` as the intended public origin. The sitemap contains the homepage and Setup page.
+Canonical URLs, social metadata, structured data, `robots.txt`, and `sitemap.xml` use `https://swarmhub.org/` as the intended public origin. The sitemap contains the homepage, Features and Setup pages.
 
 ## Release content
 
@@ -28,6 +26,6 @@ The homepage, Features and Setup pages describe the public Herdr-based Mac relea
 
 ## Icon appearances
 
-`dist/assets/icon-light.svg` and `icon-dark.svg` are separate drawings from the app’s `Resources/AppIcon/SwarmHub-logo-{light,dark}.svg`. The cream header and footer use the light drawing; the dark download panel uses `app-icon-dark.png`. The favicon at `icon.svg` selects its drawing with `prefers-color-scheme`. The page retains its cream design in both browser appearances.
+`dist/assets/icon-light.svg` and `icon-dark.svg` are separate drawings from the app’s `Resources/AppIcon/SwarmHub-logo-{light,dark}.svg`. The cream header and footer use the light drawing; the dark download panel uses `icon-dark.svg`. The favicon at `icon.svg` selects its drawing with `prefers-color-scheme`. The page retains its cream design in both browser appearances.
 
 Export matching assets with `python3 scripts/render-app-icon.py --website /absolute/path/to/website` from the app checkout. Preserve the existing asset paths for older links.

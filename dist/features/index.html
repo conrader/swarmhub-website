@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f7f2">
+  <meta name="theme-color" content="#faf9f6">
   <title>SwarmHub features | Agents that work together on your Mac</title>
   <meta name="description" content="Compare bot models, hand off work, review approvals and monitor public GitHub checks in the SwarmHub Mac app.">
   <link rel="canonical" href="https://swarmhub.org/features/">
@@ -12,113 +12,41 @@
   <meta property="og:description" content="Compare bot models, hand off work, review approvals and monitor public GitHub checks in the SwarmHub Mac app.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://swarmhub.org/features/">
-  <meta property="og:image" content="https://swarmhub.org/assets/social.png">
+  <meta property="og:image" content="https://swarmhub.org/assets/share-crew.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SwarmHub features">
   <meta name="twitter:description" content="Compare bot models, hand off work, review approvals and monitor public GitHub checks in the SwarmHub Mac app.">
-  <meta name="twitter:image" content="https://swarmhub.org/assets/social.png">
-  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/vendor/scrollcraft.css">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../motion.css">
-  <script src="../assets/vendor/scrollcraft.js" defer></script>
-  <script src="../app.js" defer></script>
-  <script src="../motion.js" defer></script>
+  <meta name="twitter:image" content="https://swarmhub.org/assets/share-crew.jpg">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"SwarmHub features","description":"What the SwarmHub desktop app does today and which features are still in development.","url":"https://swarmhub.org/features/","inLanguage":"en","about":{"@type":"SoftwareApplication","name":"SwarmHub","operatingSystem":"macOS","isAccessibleForFree":true,"downloadUrl":"https://github.com/conrader/swarmhub/releases/latest"}}</script>
+
+  <link rel="stylesheet" href="/studio.css">
+  <script defer src="/app.js"></script>
 </head>
-<body class="features-page">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<body><a class="skip" href="#main">Skip to content</a>
+<svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
     <symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 16v5h14v-5"/></symbol>
     <symbol id="github-icon" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.3 11.3 0 0 0-3.6 22c.6.1.8-.2.8-.5v-2c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.6-1.3-1.6-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.7 0-1.2.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.1 4.9 18 5.2 18 5.2c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.8 5.4-5.5 5.7.4.4.8 1.1.8 2.2v3c0 .3.2.6.8.5A11.3 11.3 0 0 0 12 .8Z"/></symbol>
     <symbol id="apple-icon" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M16.6 1.2c.1 1.4-.4 2.8-1.3 3.7-.9 1-2.2 1.7-3.6 1.6-.2-1.4.5-2.9 1.4-3.8.9-1 2.3-1.7 3.5-1.5Zm3.8 16.5c-.5 1.2-.7 1.7-1.4 2.7-.9 1.3-2.2 2.9-3.8 2.9-1.4 0-1.8-.9-3.7-.9-1.8 0-2.2.9-3.7.9-1.5 0-2.8-1.5-3.7-2.8C1.6 16.8.9 11.8 2.5 9.2c1.1-1.9 2.9-3 4.7-3 1.5 0 2.5.9 3.7.9 1.1 0 2.9-1 4.8-1 1.6 0 3.4.9 4.5 2.3-4 2.1-3.4 7.7.2 9.3Z"/></symbol>
-  </svg>
-  <header class="header wrap">
-    <a href="../" class="brand" aria-label="SwarmHub home"><img class="brand-mark" src="../assets/icon-light.svg" alt="" width="30" height="30">SwarmHub</a>
-    <nav aria-label="Main navigation"><a href="../#workspace">The workspace</a><a href="./" aria-current="page">Features</a><a href="../setup/">Setup</a><a href="https://github.com/conrader/swarmhub" target="_blank" rel="noopener">GitHub <svg class="icon tiny"><use href="#arrow"/></svg></a></nav>
-    <a class="button small dark" data-download href="https://github.com/conrader/swarmhub/releases/latest">Download for Mac <svg class="icon"><use href="#download-icon"/></svg></a>
-  </header>
-  <main id="main">
-    <section class="features-intro wrap" aria-labelledby="features-title">
-      <div>
-        <p class="eyebrow">FEATURES · SWARMHUB FOR MAC</p>
-        <h1 id="features-title">What your agents can do in SwarmHub.</h1>
-      </div>
-      <div>
-        <p>Choose the agent and model for each job. Follow its work in Mac chat, or let your server handle check-ins while you’re away.</p>
-        <p class="hero-note">For Mac <span>·</span> Early development <span>·</span> Free & open source</p>
-      </div>
-    </section>
-
-    <section class="features-preview wrap" aria-label="SwarmHub app screenshot">
-      <figure class="product-preview" data-sc-in>
-        <div class="product-preview-toolbar"><span>SwarmHub for Mac</span><div class="preview-themes" role="group" aria-label="App screenshot appearance"><button type="button" data-preview-theme="dark" aria-pressed="true">Dark</button><button type="button" data-preview-theme="light" aria-pressed="false">Light</button></div></div>
-        <button class="product-preview-image" id="show-screenshot" type="button" aria-label="Enlarge SwarmHub screenshot"><img id="product-screenshot" src="../assets/swarmhub-dark.png" alt="SwarmHub chat showing the steps a bot took while working on a task." width="1720" height="600" decoding="async"></button>
-        <figcaption><span>Actual macOS interface, shown with sample content.</span><span>Click to enlarge ↗</span></figcaption>
-      </figure>
-    </section>
-
-    <section class="feature-split wrap" aria-labelledby="team-title">
-      <h2 id="team-title" data-sc-in>A team of agents that talk to each other.</h2>
-      <div class="feature-split-copy" data-sc-in>
-        <p>Mention a bot in a group or have one bot hand work to another. Both chats show the exchange. Built-in limits keep bots from answering each other indefinitely.</p>
-        <p>Open <strong>Details → Team activity</strong> to see open exchanges, plans and promises. Server-side check-ins can continue while your Mac is closed.</p>
-      </div>
-    </section>
-
-    <section class="feature-control wrap" aria-labelledby="control-title">
-      <div class="feature-control-copy" data-sc-in>
-        <h2 id="control-title">You have the final say.</h2>
-        <p>When a supported agent asks for permission, the Mac chat shows the action for review. Allow it once or decline it. Some prompts need an answer in the agent’s terminal.</p>
-      </div>
-      <div class="model-choices feature-control-list" data-sc-in>
-        <dl>
-          <div><dt>Review the request</dt><dd>Supported Claude Code and Codex requests show the command and arguments. OpenCode supports review for selected file reads and searches.</dd></div>
-          <div><dt>Inspect the result</dt><dd>Open files or Pages published alongside a reply. The conversation also shows tool steps reported by the agent.</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="feature-band" aria-label="Agents, routines and models">
-      <div class="feature-band-inner wrap" data-sc-in data-sc-stagger="90">
-        <article>
-          <h2>Start with one assistant.</h2>
-          <p>Choose Codex, Claude Code, both, or API access during setup. Choosing both makes both runtimes available. Add your next bot when you have a role for it.</p>
-        </article>
-        <article>
-          <h2>Watch a public pull request.</h2>
-          <p>Ask a bot to watch a public GitHub pull request. The workspace polls CI without a model turn and wakes the bot on the first failed check it observes.</p>
-        </article>
-        <article>
-          <h2>Switch models mid-chat.</h2>
-          <p>Pick Recommended or choose a model yourself. The agent can change models inside the conversation. Use Advanced → Start fresh when you want empty context.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="feature-rows wrap" aria-label="More features">
-      <article data-sc-in>
-        <h2>Bring a Grok bot.</h2>
-          <p>Import its instructions and review the available local history. The archive stays readable, and the new agent begins its own conversation.</p>
-      </article>
-      <article data-sc-in>
-        <h2>Work with helpers.</h2>
-          <p>A bot can hand part of a task to a short-lived helper. Open the helper under its parent bot to follow the work.</p>
-      </article>
-      <article data-sc-in>
-        <h2>Choose a machine.</h2>
-          <p>Run the workspace on this Mac or connect a server over SSH. The app can update the workspace on each supported server from Settings → Software Update.</p>
-      </article>
-    </section>
-
-
-
-    <section id="download" class="download-section wrap" aria-labelledby="download-title"><div class="download-card features-cta"><img src="../assets/app-icon-dark.png" width="110" height="110" alt="SwarmHub app icon" loading="lazy"><h2 id="download-title">Try it with your own agents.</h2><p>SwarmHub is free and open source under the MIT license. Once installed, the Mac app keeps itself up to date.</p><div class="cta-actions"><a class="button primary" data-download href="https://github.com/conrader/swarmhub/releases/latest"><svg class="icon"><use href="#apple-icon"/></svg><span data-download-label>Download for Mac</span><svg class="icon"><use href="#download-icon"/></svg></a><a class="button light" href="https://github.com/conrader/swarmhub" target="_blank" rel="noopener"><svg class="icon"><use href="#github-icon"/></svg>Explore the code<svg class="icon"><use href="#arrow"/></svg></a></div><p class="download-detail" data-release-detail role="status">macOS 14+ · Latest stable release on GitHub</p><a class="setup-link" href="../setup/">Setup and compatibility ↗</a></div>
-  <footer class="wrap footer"><div><a class="brand" href="../"><img class="brand-mark" src="../assets/icon-light.svg" alt="" width="30" height="30">SwarmHub</a><p>Your agents. One place to work.</p></div><div class="footer-links"><a href="https://github.com/conrader/swarmhub" target="_blank" rel="noopener">GitHub ↗</a><a href="./" aria-current="page">Features</a><a href="../setup/">Setup guide</a><a href="https://github.com/conrader/swarmhub/issues" target="_blank" rel="noopener">Feedback ↗</a><a href="https://github.com/conrader/swarmhub/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a></div><div class="footer-bottom"><span>Free and open source under the MIT license.</span><span>Bot avatars inspired by <a href="https://github.com/Jakubantalik/Libraries.dev" target="_blank" rel="noopener">Libraries.dev</a>.</span></div></footer>
-  </section>
-  </main>
-
-  <dialog id="screenshot-dialog" aria-labelledby="screenshot-title"><div class="dialog-heading"><h2 id="screenshot-title">Inside SwarmHub</h2><button id="close-screenshot" aria-label="Close screenshot">×</button></div><img id="dialog-screenshot" src="../assets/swarmhub-dark.png" alt="Actual SwarmHub macOS interface with sample agents and conversations." width="1720" height="600"><p>SwarmHub for Mac, with sample conversation data.</p></dialog>
-</body>
-</html>
+  <symbol id="forward" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4.5 20 12 7 19.5z"/></symbol></svg>
+<header class="top"><div class="wrap navbar"><a class="brand" href="/" aria-label="SwarmHub home"><img src="/assets/icon-light.svg" alt="" width="32" height="32">SwarmHub</a>
+ <nav aria-label="Main navigation" class="wide-nav"><a href="/#workspace">Workspace</a><a href="/features/" aria-current="page">Features</a><a href="/setup/">Setup</a><a href="https://github.com/conrader/swarmhub">GitHub ↗</a></nav>
+ <div class="nav-actions"><a class="button nav-download" data-download href="https://github.com/conrader/swarmhub/releases/latest">Download<svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg></a><details class="menu"><summary aria-label="Navigation menu"><span></span><span></span></summary><nav aria-label="Mobile navigation"><a href="/#workspace">Workspace</a><a href="/features/" aria-current="page">Features</a><a href="/setup/">Setup</a><a href="https://github.com/conrader/swarmhub">GitHub ↗</a></nav></details></div></div></header>
+<main id="main">
+ <section class="wrap inner-hero"><span class="eyeline"><i></i> Features</span><h1>A closer look at<br><em>your workspace.</em></h1><p>From the first message to the finished file, follow what each bot is doing and step in when it needs you.</p></section>
+ <section class="wrap"><figure class="capture"><div class="capture-bar"><span>SwarmHub for Mac</span><div hidden class="switch" role="group" aria-label="Screenshot appearance"><button data-preview-theme="dark" aria-pressed="true">Dark</button><button data-preview-theme="light" aria-pressed="false">Light</button></div></div><a href="/assets/swarmhub-dark.png" id="show-screenshot" class="capture-image" aria-label="Enlarge workspace screenshot"><img id="product-screenshot" src="/assets/swarmhub-dark.png" alt="SwarmHub Mac chat with Patch showing the commands behind a reply." loading="lazy"></a><figcaption>Mac app · Sample conversation <span>Enlarge ↗</span></figcaption></figure>
+ <dialog id="screenshot-dialog" aria-label="SwarmHub workspace screenshot"><div class="capture-bar"><span>Inside SwarmHub</span><button id="close-screenshot" aria-label="Close screenshot">×</button></div><img id="dialog-screenshot" src="/assets/swarmhub-dark.png" loading="lazy" alt="Full-size SwarmHub conversation with reported tool steps."></dialog></section>
+ <section class="wrap product" id="team-title"><div class="section-head"><div><span class="eyeline"><i></i> The native workspace</span><h2>Give each bot <em>a role.</em></h2></div></div>
+ <div class="tiles"><article class="screen-tile"><a class="tile-image" href="/assets/helper-view.webp" aria-label="View full delegate to helpers screenshot"><img loading="lazy" alt="Delegate to helpers in the native Mac app, with sample data" src="/assets/helper-view.webp"></a><h3>Delegate to helpers</h3><p>A bot can send part of a job to a short-lived helper. Open the helper under its parent to follow the work.</p></article><article class="screen-tile"><a class="tile-image" href="/assets/projects.webp" aria-label="View full connect your projects screenshot"><img loading="lazy" alt="Connect your projects in the native Mac app, with sample data" src="/assets/projects.webp"></a><h3>Connect your projects</h3><p>Add a folder from the machine where a project lives. Choose which projects each bot can access.</p></article><article class="screen-tile"><a class="tile-image" href="/assets/skills-library.webp" aria-label="View full share a skill screenshot"><img loading="lazy" alt="Share a skill in the native Mac app, with sample data" src="/assets/skills-library.webp"></a><h3>Share a skill</h3><p>Review the skills in a repository, select the ones you want, and install them on your server.</p></article></div></section>
+ <section class="wrap detail-list" id="control-title"><div><span class="eyeline"><i></i> Everyday work</span><h2>Stay in the <em>conversation.</em></h2></div><div>
+ <details class="faq"><summary>Hand off work to another bot</summary><p>Mention a teammate or have one bot ask another for help. Both conversations show the exchange. Open Details → Team activity to see requests, plans, and promises.</p></details>
+ <details class="faq"><summary>Review actions and files</summary><p>Supported Claude Code and Codex requests show the command and arguments for review. Allow once or decline. Some requests need an answer in the agent’s terminal. Open files or Pages published with the reply.</p></details>
+ <details class="faq"><summary>Watch a public pull request</summary><p>Ask a bot to watch a public GitHub pull request. The workspace polls CI without using a model turn for each check and wakes the bot on the first failed check it observes.</p></details>
+ <details class="faq"><summary>Switch models in a chat</summary><p>Open the bot’s Details to choose an offered model. Choose Advanced → Start fresh when you want an empty context.</p></details>
+ <details class="faq"><summary>Bring an existing Grok bot</summary><p>Import its instructions, review available local history and keep the archive readable on your Mac.</p></details>
+ </div></section><section class="cta wrap" id="download"><div><img src="/assets/icon-dark.svg" width="42" height="42" alt=""><h2>Start with <em>one bot.</em></h2><p>Pick a provider, give your bot a job, and open its chat.</p></div><div class="cta-links"><a class="button primary" data-download href="https://github.com/conrader/swarmhub/releases/latest"><svg class="icon" aria-hidden="true"><use href="#apple-icon"/></svg>Download for Mac</a><a href="/setup/">Read the setup guide →</a><small data-release-detail>macOS 14+ · Latest stable release on GitHub</small></div></section></main>
+<footer class="wrap foot"><div class="foot-row"><a class="brand" href="/" aria-label="SwarmHub home"><img src="/assets/icon-light.svg" alt="" width="32" height="32">SwarmHub</a><nav aria-label="Footer"><a href="/features/">Features</a><a href="/setup/">Setup guide</a><a href="https://github.com/conrader/swarmhub/issues">Feedback ↗</a><a href="https://github.com/conrader/swarmhub">GitHub ↗</a></nav></div><div class="foot-meta"><span>Open source under the <a href="https://github.com/conrader/swarmhub/blob/main/LICENSE">MIT license</a>.</span><span>Bot avatars inspired by <a href="https://github.com/Jakubantalik/Libraries.dev">Libraries.dev</a>.</span></div></footer>
+</body></html>
