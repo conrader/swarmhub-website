@@ -1,0 +1,75 @@
+.comparison-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+}
+
+.comparison-intro h1 { text-wrap: balance; }
+
+.comparison-intro .guide-shot {
+  width: min(100%, 345px);
+  justify-self: center;
+}
+
+.comparison-intro .brew-install { max-width: 54ch; margin-bottom: 0; }
+
+.comparison {
+  width: 100%;
+  border-spacing: 0;
+  table-layout: fixed;
+  text-align: left;
+}
+
+.comparison caption {
+  text-align: left;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 560;
+  letter-spacing: -0.028em;
+  padding: 12px 0;
+}
+
+.comparison th, .comparison td {
+  padding: 15px clamp(12px, 1.6vw, 24px);
+  border-bottom: 1px solid var(--line-strong);
+  vertical-align: top;
+}
+
+.comparison th { font-weight: 580; }
+.comparison thead th { background: var(--surface); }
+.comparison thead th:first-child { width: 20%; }
+.comparison td { color: var(--ink-2); }
+.comparison-notes { margin-top: 32px; }
+
+@media (max-width: 720px) {
+  .comparison-intro { grid-template-columns: 1fr; }
+  .comparison-intro .guide-shot { width: min(100%, 270px); }
+  .comparison thead { position: sticky; top: 58px; }
+  .comparison tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .comparison thead th:first-child { position: absolute; clip-path: inset(50%); }
+  .comparison tbody th { grid-column: 1 / -1; background: var(--bg-2); }
+  .comparison th, .comparison td { padding: 10px; }
+  .comparison td { font-size: 0.92rem; }
+}
+
+/* Use the website’s light app-preview palette when the reader prefers light mode. */
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #fff;
+    --bg-2: #f8f9fb;
+    --surface: #f5f5f7;
+    --surface-2: #eceef2;
+    --surface-3: #eaf1ff;
+    --ink: #111318;
+    --ink-2: #303642;
+    --muted: #5b6070;
+    --dim: #5b6070;
+    --line: rgba(15, 23, 42, 0.09);
+    --line-strong: rgba(15, 23, 42, 0.16);
+    --accent: #2563eb;
+  }
+  .top { background: rgba(255, 255, 255, 0.9); }
+  .button.primary:hover, .nav-download:hover { background: var(--ink-2); }
+  .button.secondary:hover { background: var(--surface); border-color: var(--muted); }
+}
