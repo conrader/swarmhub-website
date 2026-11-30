@@ -251,3 +251,27 @@ document.addEventListener('keydown', event => {
 document.addEventListener('click', event => {
   if (mobileMenu?.open && !mobileMenu.contains(event.target)) mobileMenu.open = false;
 });
+
+// Cookieless, zero-IP anonymous pageview & download counts (respects Do Not Track; zero cookies/storage/PII)
+const statsEndpoint = "https://stats.swarmhub.org/v1/web-events";
+function sendWebStat(eventName) {
+  if (navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
+  if (location.protocol !== "https:" || location.hostname !== "swarmhub.org") return;
+  const versionEl = document.querySelector("[data-version]");
+  const payload = JSON.stringify({
+    path: location.pathname || "/",
+    event: eventName,
+    version: (versionEl && versionEl.textContent ? versionEl.textContent.trim() : "")
+  });
+  fetch(statsEndpoint, {
+    method: "POST",
+    credentials: "omit",
+    keepalive: true,
+    headers: { "Content-Type": "application/json" },
+    body: payload
+  }).catch(() => {});
+}
+sendWebStat("pageview");
+document.querySelectorAll("[data-download]").forEach(link => {
+  link.addEventListener("click", () => sendWebStat("download"));
+});
