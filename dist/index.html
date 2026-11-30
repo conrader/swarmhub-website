@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="Run Claude Code, Codex, Gemini CLI, and OpenCode as persistent chat bots on your Mac or SSH server. Free MIT open-source Mac app.">
   <meta name="twitter:image" content="https://swarmhub.org/assets/share-crew.jpg">
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://swarmhub.org/#website","url":"https://swarmhub.org/","name":"SwarmHub"},{"@type":"SoftwareApplication","@id":"https://swarmhub.org/#app","name":"SwarmHub","url":"https://swarmhub.org/","description":"Run Claude Code, Codex and API-backed bots together on your Mac or server. Choose the model for each bot and keep the conversation when you switch.","applicationCategory":"ProductivityApplication","operatingSystem":"macOS","isAccessibleForFree":true,"license":"https://github.com/conrader/swarmhub/blob/main/LICENSE","downloadUrl":"https://github.com/conrader/swarmhub/releases/latest","screenshot":["https://swarmhub.org/assets/screens/dark/chat-main-bot.webp","https://swarmhub.org/assets/screens/light/chat-main-bot.webp"]},{"@type":"SoftwareSourceCode","name":"SwarmHub source code","codeRepository":"https://github.com/conrader/swarmhub","programmingLanguage":"Swift","license":"https://github.com/conrader/swarmhub/blob/main/LICENSE","targetProduct":{"@id":"https://swarmhub.org/#app"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://swarmhub.org/#website","url":"https://swarmhub.org/","name":"SwarmHub"},{"@type":"SoftwareApplication","@id":"https://swarmhub.org/#app","name":"SwarmHub","url":"https://swarmhub.org/","description":"Run Claude Code, Codex, Gemini CLI, and OpenCode as persistent chat bots on your Mac or SSH server. Choose the model for each bot and keep the conversation when you switch.","applicationCategory":"ProductivityApplication","operatingSystem":"macOS","isAccessibleForFree":true,"license":"https://github.com/conrader/swarmhub/blob/main/LICENSE","downloadUrl":"https://github.com/conrader/swarmhub/releases/latest","screenshot":["https://swarmhub.org/assets/screens/dark/chat-main-bot.webp","https://swarmhub.org/assets/screens/light/chat-main-bot.webp"]},{"@type":"SoftwareSourceCode","name":"SwarmHub source code","codeRepository":"https://github.com/conrader/swarmhub","programmingLanguage":"Swift","license":"https://github.com/conrader/swarmhub/blob/main/LICENSE","targetProduct":{"@id":"https://swarmhub.org/#app"}}]}</script>
 
   <link rel="preload" as="font" type="font/woff2" href="/assets/type/inter-latin.woff2" crossorigin>
   <link rel="stylesheet" href="/studio.css">
@@ -88,8 +88,14 @@
           Download for Mac
         </a>
         <a class="button secondary" href="/setup/">Setup guide</a>
+        <a class="button secondary" href="https://github.com/conrader/swarmhub">
+          Star on GitHub <span class="star-count" hidden></span>
+        </a>
       </div>
-      <div class="hero-spec" data-release-detail>macOS 14+ · Apple silicon &amp; Intel · Free under MIT</div>
+      <div class="hero-spec">
+        <strong class="price">$0 · Free forever</strong> · MIT open source · Provider charges are separate.<br>
+        <span data-release-detail>macOS 14+ · Apple silicon &amp; Intel</span>
+      </div>
     </div>
   </section>
 
@@ -196,7 +202,7 @@
             <div class="mac-chat-tools">
               <span class="ctx-pill" id="ctx-pill" title="Active context window usage">34% ctx</span>
               <button type="button" class="model-switcher" id="model-switcher-btn" title="Switch model without losing conversation">
-                <span id="model-switcher-label">Codex · Sol</span>
+                <span id="model-switcher-label">GPT-5.3-Codex</span>
                 <span aria-hidden="true">▾</span>
               </button>
               <button type="button" class="inspector-btn" id="toggle-inspector" aria-pressed="true" aria-label="Toggle Details">
@@ -242,6 +248,11 @@
           <div id="inspector-body"></div>
         </aside>
       </div>
+    </div>
+    <div class="workspace-actions">
+      <a class="button secondary" href="https://github.com/conrader/swarmhub">
+        Star on GitHub <span class="star-count" hidden></span>
+      </a>
     </div>
   </section>
 
@@ -469,6 +480,8 @@
     <div class="download-bar">
       <div>
         <h2>Download SwarmHub for Mac</h2>
+        <p><strong class="price">$0 · Free forever</strong> · MIT open source</p>
+        <p class="billing-note">Use your own login for Claude Code, Codex, Gemini CLI, or OpenCode. Your provider handles billing. SwarmHub charges no subscription fee or token markup.</p>
         <p data-release-detail>macOS 14+ · Latest stable release on GitHub</p>
       </div>
       <div class="download-bar-actions">

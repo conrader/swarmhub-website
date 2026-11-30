@@ -147,6 +147,27 @@ if (tocLinks.length && 'IntersectionObserver' in window) {
   sections.forEach(s => io.observe(s));
 }
 
+async function loadStarCount() {
+  const badges = document.querySelectorAll('.star-count');
+  if (!badges.length) return;
+  try {
+    const response = await fetch('https://img.shields.io/github/stars/conrader/swarmhub.json', {
+      signal: AbortSignal.timeout(6000)
+    });
+    if (!response.ok) return;
+    const { message: count } = await response.json();
+    // Shields abbreviates larger counts (e.g. "1.2k") and can return an error message.
+    if (typeof count !== 'string' || !/^\d+(?:\.\d+)?[kmb]?$/i.test(count)) return;
+    const label = count + (count === '1' ? ' star' : ' stars');
+    badges.forEach(badge => {
+      badge.textContent = label;
+      badge.hidden = false;
+    });
+  } catch { /* The static Star links also work without a count. */ }
+}
+
+loadStarCount();
+
 // ==================== GITHUB LATEST MAC RELEASE RESOLVER ====================
 const latestReleasePage = 'https://github.com/conrader/swarmhub/releases/latest';
 const latestReleaseAPI = 'https://api.github.com/repos/conrader/swarmhub/releases/latest';
