@@ -233,15 +233,24 @@
         <p class="billing-note">Use your own login or API key for Claude Code, Codex, Gemini CLI, or OpenCode. Your provider handles billing. The app charges no subscription fee or token markup.</p>
         <p data-release-detail>macOS 14+ · Latest stable release on GitHub</p>
       </div>
-      <div class="download-bar-actions">
-        <a class="button primary" data-download href="https://github.com/conrader/swarmhub/releases/latest">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#apple-icon"/></svg>
-          Download for Mac
-        </a>
-        <a class="button secondary" href="/setup/">Setup guide</a>
-        <a class="button secondary" href="https://github.com/conrader/swarmhub">
-          Star on GitHub <span class="star-count" hidden></span>
-        </a>
+      <div class="download-options">
+        <div class="download-bar-actions">
+          <a class="button primary" data-download href="https://github.com/conrader/swarmhub/releases/latest">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#apple-icon"/></svg>
+            Download for Mac
+          </a>
+          <a class="button secondary" href="/setup/">Setup guide</a>
+          <a class="button secondary" href="https://github.com/conrader/swarmhub">
+            Star on GitHub <span class="star-count" hidden></span>
+          </a>
+        </div>
+        <div class="code-card brew-install">
+          <div class="code-card-head">
+            <span>Install with Homebrew</span>
+            <button type="button" class="copy-btn" data-copy-target aria-label="Copy Homebrew command">Copy</button>
+          </div>
+          <pre><code>brew install --cask conrader/swarmhub/swarmhub</code></pre>
+        </div>
       </div>
     </div>
   </section>

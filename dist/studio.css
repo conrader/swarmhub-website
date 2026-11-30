@@ -1264,6 +1264,8 @@ summary::-webkit-details-marker { display: none; }
   font-size: 0.78rem;
   color: var(--muted);
 }
+.download-options { min-width: 0; max-width: 100%; }
+.download-options .code-card { margin-bottom: 0; }
 .download-bar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .download-bar .billing-note { max-width: 56ch; font: 0.9rem/1.5 var(--sans); }
 
@@ -1450,6 +1452,8 @@ dialog img { max-height: 82vh; width: auto; max-width: 100%; margin: auto; displ
 .copy-btn:hover { background: var(--surface-2); color: var(--ink); }
 .code-card pre { margin: 0; padding: 14px 16px; overflow-x: auto; font-family: var(--mono); font-size: 0.83rem; line-height: 1.65; color: var(--ink); }
 .code-card pre code { background: transparent; border: 0; padding: 0; color: inherit; font-size: inherit; }
+
+.brew-install pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 1060px) {
