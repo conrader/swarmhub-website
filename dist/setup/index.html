@@ -1,57 +1,219 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#faf9f6"><title>Set up SwarmHub | Mac installation, models and updates</title><meta name="description" content="Install the Mac app, connect Claude, Codex or an API provider, and set up local or remote bots."><link rel="canonical" href="https://swarmhub.org/setup/"><meta name="robots" content="index, follow"><meta property="og:title" content="Set up SwarmHub"><meta property="og:description" content="Mac installation, workspace setup, model choice and update troubleshooting."><meta property="og:type" content="website"><meta property="og:url" content="https://swarmhub.org/setup/"><meta property="og:image" content="https://swarmhub.org/assets/share-crew.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Set up SwarmHub","description":"Install SwarmHub and run bots on your Mac or a Herdr server.","url":"https://swarmhub.org/setup/","inLanguage":"en","about":{"@type":"SoftwareApplication","name":"SwarmHub","operatingSystem":"macOS"}}</script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <title>Set up SwarmHub | Mac installation, models and updates</title>
+  <meta name="description" content="Install the Mac app, connect Claude Code, Codex or an API provider, and set up local or remote bots.">
+  <link rel="canonical" href="https://swarmhub.org/setup/">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Set up SwarmHub">
+  <meta property="og:description" content="Mac installation, workspace setup, model choice and update troubleshooting.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://swarmhub.org/setup/">
+  <meta property="og:image" content="https://swarmhub.org/assets/share-crew.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Set up SwarmHub","description":"Install SwarmHub and run bots on your Mac or a Herdr server.","url":"https://swarmhub.org/setup/","inLanguage":"en","about":{"@type":"SoftwareApplication","name":"SwarmHub","operatingSystem":"macOS"}}</script>
+
+  <link rel="preload" as="font" type="font/woff2" href="/assets/type/inter-latin.woff2" crossorigin>
   <link rel="stylesheet" href="/studio.css">
   <script defer src="/app.js"></script>
 </head>
-<body><a class="skip" href="#main">Skip to content</a>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
 <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
-    <symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 16v5h14v-5"/></symbol>
-    <symbol id="github-icon" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.3 11.3 0 0 0-3.6 22c.6.1.8-.2.8-.5v-2c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.6-1.3-1.6-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.7 0-1.2.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.1 4.9 18 5.2 18 5.2c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.8 5.4-5.5 5.7.4.4.8 1.1.8 2.2v3c0 .3.2.6.8.5A11.3 11.3 0 0 0 12 .8Z"/></symbol>
-    <symbol id="apple-icon" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M16.6 1.2c.1 1.4-.4 2.8-1.3 3.7-.9 1-2.2 1.7-3.6 1.6-.2-1.4.5-2.9 1.4-3.8.9-1 2.3-1.7 3.5-1.5Zm3.8 16.5c-.5 1.2-.7 1.7-1.4 2.7-.9 1.3-2.2 2.9-3.8 2.9-1.4 0-1.8-.9-3.7-.9-1.8 0-2.2.9-3.7.9-1.5 0-2.8-1.5-3.7-2.8C1.6 16.8.9 11.8 2.5 9.2c1.1-1.9 2.9-3 4.7-3 1.5 0 2.5.9 3.7.9 1.1 0 2.9-1 4.8-1 1.6 0 3.4.9 4.5 2.3-4 2.1-3.4 7.7.2 9.3Z"/></symbol>
-  <symbol id="forward" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
-<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4.5 20 12 7 19.5z"/></symbol></svg>
-<header class="top"><div class="wrap navbar"><a class="brand" href="/" aria-label="SwarmHub home"><img src="/assets/icon-light.svg" alt="" width="32" height="32">SwarmHub</a>
- <nav aria-label="Main navigation" class="wide-nav"><a href="/#workspace">Workspace</a><a href="/features/">Features</a><a href="/setup/" aria-current="page">Setup</a><a href="https://github.com/conrader/swarmhub">GitHub ↗</a></nav>
- <div class="nav-actions"><a class="button nav-download" data-download href="https://github.com/conrader/swarmhub/releases/latest">Download<svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg></a><details class="menu"><summary aria-label="Navigation menu"><span></span><span></span></summary><nav aria-label="Mobile navigation"><a href="/#workspace">Workspace</a><a href="/features/">Features</a><a href="/setup/" aria-current="page">Setup</a><a href="https://github.com/conrader/swarmhub">GitHub ↗</a></nav></details></div></div></header>
-<main id="main"><section class="wrap inner-hero"><span class="eyeline"><i></i> Setup guide</span><h1>Set up your <em>workspace.</em></h1><p>Install the Mac app, connect your provider, and give your first bot a job.</p></section><div class="wrap guide"><nav class="setup-index" aria-label="Setup sections"><strong>On this page</strong><a href="#install">Install</a><a href="#connect">Connect a workspace</a><a href="#models">Choose models</a><a href="#agents">Add agents</a><a href="#updates">Updates</a><a href="#build">Build from source</a><a href="#compatibility">Compatibility</a><a href="#how-it-works">How it works</a></nav><div><section class="guide-section" id="install"><h2>Install on your Mac.</h2><div><p>SwarmHub requires macOS 14 or later on an Apple silicon or Intel Mac. Download the latest Mac release below, then follow the release’s installation notes.</p><a class="button primary" data-download href="https://github.com/conrader/swarmhub/releases/latest"><svg class="icon"><use href="#apple-icon"/></svg><span data-download-label>Download for Mac</span><svg class="icon"><use href="#download-icon"/></svg></a><p class="setup-release" data-release-detail role="status">macOS 14+ · Latest stable release on GitHub</p><p><span data-install-instructions>Open the DMG or unzip the download, move SwarmHub to Applications, and launch the app.</span> The app is signed with Developer ID and notarized by Apple. <a data-release-notes href="https://github.com/conrader/swarmhub/releases/latest">Read the release notes ↗</a></p></div></section>
-<section class="guide-section" id="connect">
-    <h2>Where should your bots run?</h2>
-    <div><p><strong>On this Mac</strong> — sign in to your agent program, then choose <strong>Set Up This Mac</strong> in SwarmHub. The app installs Herdr Core and the workspace service. Keep the Mac awake for scheduled work.</p>
-        <p><strong>On a server</strong> — install the workspace and agent program there, then choose the server option in SwarmHub and connect with your SSH login. A running server can handle work while your Mac is closed.</p><a class="text-link" href="https://github.com/conrader/swarmhub/blob/v0.8.16/docs/updates.md#first-install-on-a-server">First install on a server ↗</a></div>
+  <symbol id="apple-icon" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M16.6 1.2c.1 1.4-.4 2.8-1.3 3.7-.9 1-2.2 1.7-3.6 1.6-.2-1.4.5-2.9 1.4-3.8.9-1 2.3-1.7 3.5-1.5Zm3.8 16.5c-.5 1.2-.7 1.7-1.4 2.7-.9 1.3-2.2 2.9-3.8 2.9-1.4 0-1.8-.9-3.7-.9-1.8 0-2.2.9-3.7.9-1.5 0-2.8-1.5-3.7-2.8C1.6 16.8.9 11.8 2.5 9.2c1.1-1.9 2.9-3 4.7-3 1.5 0 2.5.9 3.7.9 1.1 0 2.9-1 4.8-1 1.6 0 3.4.9 4.5 2.3-4 2.1-3.4 7.7.2 9.3Z"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap navbar">
+    <div class="nav-left">
+      <a class="brand" href="/" aria-label="SwarmHub home">
+        <img src="/assets/icon-dark.svg" width="22" height="22" alt="">
+        SwarmHub
+      </a>
+      <a class="nav-version" data-release-notes data-version href="https://github.com/conrader/swarmhub/releases/latest">v0.8</a>
+    </div>
+    <div class="nav-right">
+      <nav aria-label="Main navigation" class="wide-nav">
+        <a href="/#how-it-works">How it works</a>
+        <a href="/#screens">Screens</a>
+        <a href="/features/">Features</a>
+        <a href="/setup/" aria-current="page">Setup</a>
+        <a href="https://github.com/conrader/swarmhub">GitHub</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="button nav-download" data-download href="https://github.com/conrader/swarmhub/releases/latest">Download</a>
+        <details class="menu">
+          <summary aria-label="Navigation menu"><span></span><span></span></summary>
+          <nav aria-label="Mobile navigation">
+            <a href="/#how-it-works">How it works</a>
+            <a href="/#screens">Screens</a>
+            <a href="/features/">Features</a>
+            <a href="/setup/" aria-current="page">Setup</a>
+            <a href="https://github.com/conrader/swarmhub">GitHub</a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap inner-head">
+    <div>
+      <h1>Setup</h1>
+      <p>Install the signed Mac app, connect your AI subscription or API provider, and create your first bot.</p>
+    </div>
   </section>
-<section class="guide-section" id="models">
-    <h2>Choose the AI for each bot.</h2>
-    <div><p>Use one subscription, both subscriptions, or an API provider. Choosing <strong>Both</strong> makes Claude Code and Codex available and starts you with one main bot.</p>
-        <ul><li><strong>Codex</strong> uses your Codex sign-in. Choose Recommended or pick a model offered by the runtime.</li>
-        <li><strong>Claude Code</strong> uses your Claude sign-in. Select an available model in the app.</li>
-        <li><strong>Gemini CLI (beta)</strong> uses your Gemini CLI sign-in. Run <code>gemini</code> in Terminal on the bot’s machine and sign in before starting a chat.</li><li><strong>API provider</strong> uses OpenCode. Configure OpenRouter or another supported provider on the machine running the bot. Keep its default or pick an offered model such as DeepSeek or Qwen.</li></ul>
-        <p>To change models in a conversation, open the bot’s <strong>Details</strong>. Claude Code and Codex use their session pickers. OpenCode applies the change directly. Choose <strong>Advanced → Start fresh</strong> only when you want the agent to begin with empty context.</p></div>
-  </section>
-<section class="guide-section" id="agents">
-    <h2>Create your first bot.</h2>
-    <div><p>Give the bot a job and instructions, review its AI and model, then create it to open its chat. Add another bot when you have a separate task for it.</p><p>Moving from Grok Bot? Choose <strong>Bring my Grok bot</strong> and review the available local history. The imported bot starts with its instructions and you can read the archived messages on your Mac.</p></div>
-  </section>
-<section class="guide-section" id="updates">
-    <h2>Update an existing install.</h2>
-    <div><p>Open <strong>SwarmHub → Check for Updates…</strong> to check the Mac app. In 0.8, <strong>Settings → Software Update</strong> also checks the workspace on each server.</p>
-        <p><strong>If Check for Updates is disabled</strong>, quit SwarmHub, download the signed Mac release and move the extracted app into <strong>Applications</strong>. Reopen that copy from Finder. A development build may have no update feed.</p>
-        <p><strong>Upgrading from 0.6.x or earlier?</strong> On first launch, 0.8.1 backs up your store and removes Hermes and OpenClaw bots and their chats from the active workspace. If you still use them, stay on your current version until you’re ready. <a href="https://github.com/conrader/swarmhub/blob/v0.8.1/docs/releases/v0.8.0.md">Read the migration notes ↗</a></p></div>
-  </section>
-<section class="guide-section" id="compatibility">
-    <h2>Check your platform.</h2>
-    <div><table><caption>Released downloads</caption><thead><tr><th scope="col">Component</th><th scope="col">Supported machines</th></tr></thead><tbody><tr><th scope="row">Desktop app</th><td>Apple silicon or Intel Mac, macOS 14 or later</td></tr><tr><th scope="row">Workspace service</th><td>Apple silicon or Intel macOS, or x86_64 Linux</td></tr></tbody></table></div>
-  </section>
-<section class="guide-section" id="how-it-works">
-    <h2>How the pieces fit.</h2>
-    <div><p>The app sends your message to the workspace. Herdr Core runs the agent program, which talks to your model provider and reports its work back to the chat. Your provider handles usage and billing.</p><a class="text-link" href="https://github.com/conrader/swarmhub/blob/v0.8.16/docs/architecture.md">Read the architecture guide ↗</a></div>
-  </section>
-<section class="guide-section" id="build">
-    <h2>Build the published version.</h2>
-    <div><p>On a Mac with Xcode and Swift 6, check out the tag for the release you want to run. These commands build release 0.8.16.</p><pre><code>git clone --branch v0.8.16 https://github.com/conrader/swarmhub.git
+
+  <div class="wrap guide">
+    <nav class="setup-index" aria-label="Setup sections">
+      <strong>On this page</strong>
+      <a href="#install" class="is-active">Install</a>
+      <a href="#connect">Where bots run</a>
+      <a href="#models">Choose models</a>
+      <a href="#agents">First bot</a>
+      <a href="#updates">Updates</a>
+      <a href="#compatibility">Platform</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#build">Build from source</a>
+    </nav>
+
+    <div class="guide-content">
+      <section class="guide-section" id="install">
+        <h2>Install on your Mac</h2>
+        <p>SwarmHub requires macOS 14 or later on an Apple silicon or Intel Mac. Download the latest stable release below, then follow the release’s installation notes.</p>
+        <a class="button primary" data-download href="https://github.com/conrader/swarmhub/releases/latest">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#apple-icon"/></svg>
+          <span data-download-label>Download for Mac</span>
+        </a>
+        <p class="setup-release" data-release-detail role="status">macOS 14+ · Latest stable release on GitHub</p>
+        <p><span data-install-instructions>Open the DMG or unzip the download, move SwarmHub to Applications, and launch the app.</span> The app is signed with Developer ID and notarized by Apple. <a data-release-notes href="https://github.com/conrader/swarmhub/releases/latest">Read release notes</a>.</p>
+      </section>
+
+      <section class="guide-section" id="connect">
+        <h2>Where should your bots run?</h2>
+        <div class="guide-split">
+          <div>
+            <p><strong>On this Mac</strong> — sign in to your agent program, then choose <strong>Set Up This Mac</strong> in SwarmHub. The app checks CLI auth health and installs Herdr Core and the workspace service. Keep the Mac awake for scheduled work.</p>
+            <p><strong>On a server</strong> — connect with your SSH login (using dynamic local port forwarding so multiple remote servers never collide). A running server handles scheduled routines and <code>/goal</code> loops while your Mac is closed.</p>
+            <p style="margin-top:14px"><a href="https://github.com/conrader/swarmhub/blob/main/docs/updates.md#first-install-on-a-server">First install on a server</a></p>
+          </div>
+          <div class="guide-shot">
+            <img src="/assets/screens/dark/setup-where.webp" width="1240" height="1280" alt="SwarmHub setup window asking where bots should run: This Mac, A server, or Advanced.">
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-section" id="models">
+        <h2>Choose the AI for each bot</h2>
+        <p>Use one subscription, both subscriptions, or an API provider. Choosing <strong>Both</strong> makes Claude Code and Codex available and starts you with one main bot.</p>
+        <ul>
+          <li><strong>Codex</strong> uses your Codex sign-in. Choose Recommended or pick a model offered by the runtime.</li>
+          <li><strong>Claude Code</strong> uses your Claude sign-in. Select an available model in the app.</li>
+          <li><strong>Gemini CLI (beta)</strong> uses your Gemini CLI sign-in. Run <code>gemini</code> in Terminal on the bot’s machine and sign in before starting a chat.</li>
+          <li><strong>API provider</strong> uses OpenCode. Configure OpenRouter or another supported provider on the machine running the bot. Keep its default or pick an offered model such as DeepSeek or Qwen.</li>
+        </ul>
+        <p>To change models in a conversation, open the bot’s <strong>Details</strong>. Claude Code and Codex use their session pickers; OpenCode applies the change directly. Choose <strong>Advanced → Start fresh</strong> only when you want empty context.</p>
+      </section>
+
+      <section class="guide-section" id="agents">
+        <h2>Create your first bot</h2>
+        <div class="guide-split">
+          <div>
+            <p>Give your main bot a name, avatar, AI runtime, and model—or import a shareable <strong>Team Pack</strong> with pre-wired roles, skills, and approval rules.</p>
+            <p>Moving from Grok Bot? Choose <strong>Bring my Grok bot</strong> and review available local history. The imported bot starts with its instructions and the archive stays readable on your Mac.</p>
+          </div>
+          <div class="guide-shot">
+            <img src="/assets/screens/dark/setup-main-bot.webp" width="1240" height="1280" alt="SwarmHub setup screen configuring Jarvis, the main bot, its AI runtime, and model.">
+          </div>
+        </div>
+      </section>
+
+      <section class="guide-section" id="updates">
+        <h2>Update an existing install</h2>
+        <p>Open <strong>SwarmHub → Check for Updates…</strong> to update the Mac app through Sparkle. In 0.8, <strong>Settings → Software Update</strong> also checks the workspace and Herdr Core on each connected server.</p>
+        <p><strong>If Check for Updates is disabled</strong>, quit SwarmHub, download the signed Mac release, and move the extracted app into <strong>Applications</strong>. Reopen that copy from Finder.</p>
+        <p><strong>Upgrading from 0.6.x or earlier?</strong> On first launch, 0.8.1 backs up your store and removes Hermes and OpenClaw bots and their chats from the active workspace. <a href="https://github.com/conrader/swarmhub/blob/main/docs/releases/v0.8.0.md">Read migration notes</a>.</p>
+      </section>
+
+      <section class="guide-section" id="compatibility">
+        <h2>Platform compatibility</h2>
+        <table>
+          <caption>Released downloads</caption>
+          <thead>
+            <tr><th scope="col">Component</th><th scope="col">Supported machines</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Desktop app</th><td>Apple silicon or Intel Mac, macOS 14 or later</td></tr>
+            <tr><th scope="row">Workspace service</th><td>Apple silicon or Intel macOS, or x86_64 Linux (local or SSH)</td></tr>
+            <tr><th scope="row">Browser &amp; alerts</th><td>Browser workspace served by Herdr + ntfy / Slack webhook alerts when SwarmHub is closed</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="guide-section" id="how-it-works">
+        <h2>How the pieces fit</h2>
+        <div class="pipeline" aria-label="Message flow">
+          <span>SwarmHub Mac app</span>
+          <b>→</b>
+          <span>Local / SSH</span>
+          <b>→</b>
+          <span>Herdr Core runner</span>
+          <b>→</b>
+          <span>Your Agent CLI</span>
+        </div>
+        <p>The Mac app sends your message to the workspace bridge over local HTTP or SSH port forwarding. Herdr Core runs the agent program, which talks directly to your model provider and streams tool calls and replies back through hooks. <a href="https://github.com/conrader/swarmhub/blob/main/docs/architecture.md">Architecture guide</a>.</p>
+      </section>
+
+      <section class="guide-section" id="build">
+        <h2>Build from source</h2>
+        <p>On a Mac with Xcode and Swift 6, clone the repository (or check out any release tag) and run the local build script.</p>
+        <div class="code-card">
+          <div class="code-card-head">
+            <span>Terminal · macOS</span>
+            <button type="button" class="copy-btn" data-copy-target>Copy</button>
+          </div>
+          <pre><code>git clone https://github.com/conrader/swarmhub.git
 cd swarmhub
-./scripts/run.sh</code></pre><a class="text-link" href="https://github.com/conrader/swarmhub/tree/v0.8.16">Browse the release source ↗</a></div>
-  </section></div></div></main>
-<footer class="wrap foot"><div class="foot-row"><a class="brand" href="/" aria-label="SwarmHub home"><img src="/assets/icon-light.svg" alt="" width="32" height="32">SwarmHub</a><nav aria-label="Footer"><a href="/features/">Features</a><a href="/setup/">Setup guide</a><a href="https://github.com/conrader/swarmhub/issues">Feedback ↗</a><a href="https://github.com/conrader/swarmhub">GitHub ↗</a></nav></div><div class="foot-meta"><span>Open source under the <a href="https://github.com/conrader/swarmhub/blob/main/LICENSE">MIT license</a>.</span><span>Bot avatars inspired by <a href="https://github.com/Jakubantalik/Libraries.dev">Libraries.dev</a>.</span></div></footer>
-</body></html>
+./scripts/run.sh</code></pre>
+        </div>
+        <a href="https://github.com/conrader/swarmhub">Browse source on GitHub</a>
+      </section>
+    </div>
+  </div>
+
+  <section class="wrap" id="download">
+    <div class="download-bar">
+      <div>
+        <h2>Download SwarmHub for Mac</h2>
+        <p data-release-detail>macOS 14+ · Latest stable release on GitHub</p>
+      </div>
+      <div class="download-bar-actions">
+        <a class="button primary" data-download href="https://github.com/conrader/swarmhub/releases/latest">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#apple-icon"/></svg>
+          Download for Mac
+        </a>
+        <a class="button secondary" href="/features/">Features</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <span>SwarmHub · Open source under the <a href="https://github.com/conrader/swarmhub/blob/main/LICENSE">MIT license</a> · Avatars inspired by <a href="https://github.com/Jakubantalik/Libraries.dev">Libraries.dev</a></span>
+  <nav class="foot-links" aria-label="Footer">
+    <a href="/features/">Features</a>
+    <a href="/setup/">Setup</a>
+    <a data-release-notes href="https://github.com/conrader/swarmhub/releases/latest">Releases</a>
+    <a href="https://github.com/conrader/swarmhub/issues">Issues</a>
+    <a href="https://github.com/conrader/swarmhub">GitHub</a>
+  </nav>
+</footer>
+</body>
+</html>
