@@ -469,7 +469,7 @@
     if (!inspectorBody) return;
     const bot = bots[currentBotKey] || bots.patch;
     document.querySelectorAll('[data-inspector-tab]').forEach(btn => {
-      btn.setAttribute('aria-selected', String(btn.dataset.inspectorTab === inspectorTab));
+      btn.setAttribute('aria-pressed', String(btn.dataset.inspectorTab === inspectorTab));
     });
     if (inspectorTab === 'overview') {
       inspectorBody.innerHTML = `
@@ -509,12 +509,12 @@
 
   function renderHeader() {
     const bot = bots[currentBotKey] || bots.patch;
-    inboxBtn?.setAttribute('aria-selected', String(viewMode === 'inbox'));
+    inboxBtn?.setAttribute('aria-pressed', String(viewMode === 'inbox'));
     document.querySelectorAll('[data-select-bot]').forEach(btn => {
-      btn.setAttribute('aria-selected', String(viewMode === 'chat' && btn.dataset.selectBot === currentBotKey));
+      btn.setAttribute('aria-pressed', String(viewMode === 'chat' && btn.dataset.selectBot === currentBotKey));
     });
     document.querySelectorAll('[data-select-helper]').forEach(btn => {
-      btn.setAttribute('aria-selected', String(viewMode === 'helper' && btn.dataset.selectHelper === activeHelperKey));
+      btn.setAttribute('aria-pressed', String(viewMode === 'helper' && btn.dataset.selectHelper === activeHelperKey));
     });
 
     if (viewMode === 'inbox') {
@@ -979,13 +979,16 @@
     renderFeed();
   });
 
-  document.querySelectorAll('[data-workspace-theme]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      shell.dataset.theme = btn.dataset.workspaceTheme;
-      document.querySelectorAll('[data-workspace-theme]').forEach(item => {
-        item.setAttribute('aria-pressed', String(item === btn));
-      });
+  const themeButtons = document.querySelectorAll('[data-workspace-theme]');
+  function setWorkspaceTheme(theme) {
+    shell.dataset.theme = theme;
+    themeButtons.forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.workspaceTheme === theme));
     });
+  }
+  setWorkspaceTheme(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  themeButtons.forEach(btn => {
+    btn.addEventListener('click', () => setWorkspaceTheme(btn.dataset.workspaceTheme));
   });
 
   document.querySelectorAll('[data-inspector-tab]').forEach(btn => {

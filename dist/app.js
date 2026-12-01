@@ -27,7 +27,7 @@ const inspectorScreens = {
   }
 };
 
-let activeAppearance = 'dark';
+let activeAppearance = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
 let activeScreenKey = 'team';
 
 const mainScreenImg = document.getElementById('inspector-screen-img');
@@ -60,7 +60,7 @@ function syncScreens() {
     btn.setAttribute('aria-pressed', String(btn.dataset.previewTheme === activeAppearance));
   });
   document.querySelectorAll('[data-screen-tab]').forEach(btn => {
-    btn.setAttribute('aria-selected', String(btn.dataset.screenTab === activeScreenKey));
+    btn.setAttribute('aria-pressed', String(btn.dataset.screenTab === activeScreenKey));
   });
 }
 

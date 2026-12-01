@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09090b">
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <title>SwarmHub features | One Mac chat app for AI agent teams</title>
   <meta name="description" content="Explore unified Inbox approvals, scoped rules, cross-model reviewer bots, multimodal screenshots, scheduled routines, interactive helpers, and SSH servers in SwarmHub for Mac.">
   <link rel="canonical" href="https://swarmhub.org/features/">
@@ -33,7 +34,10 @@
   <div class="wrap navbar">
     <div class="nav-left">
       <a class="brand" href="/" aria-label="SwarmHub home">
-        <img src="/assets/icon-dark.svg" width="22" height="22" alt="">
+        <picture>
+          <source media="(prefers-color-scheme: light)" srcset="/assets/icon-light.svg">
+          <img src="/assets/icon-dark.svg" width="22" height="22" alt="">
+        </picture>
         SwarmHub
       </a>
       <a class="nav-version" data-release-notes data-version href="https://github.com/conrader/swarmhub/releases/latest">v0.8</a>
@@ -47,7 +51,7 @@
         <a href="https://github.com/conrader/swarmhub">GitHub</a>
       </nav>
       <div class="nav-actions">
-        <a class="button nav-download" data-download href="https://github.com/conrader/swarmhub/releases/latest">Download</a>
+        <a class="button nav-download" data-download href="https://github.com/conrader/swarmhub/releases/latest">Download for Mac</a>
         <details class="menu">
           <summary aria-label="Navigation menu"><span></span><span></span></summary>
           <nav aria-label="Mobile navigation">
@@ -67,7 +71,7 @@
   <section class="wrap inner-head">
     <div>
       <h1>Features</h1>
-      <p>Every capture below comes directly from SwarmHub for Mac with sample data. Toggle appearance or click any screen to inspect full size.</p>
+      <p>Follow a command, review a handoff, or inspect a helper’s work. Open any screenshot to see the Mac app at full size with sample data.</p>
     </div>
     <div class="segmented" role="group" aria-label="Screenshot appearance">
       <button type="button" data-preview-theme="dark" aria-pressed="true">Dark</button>
@@ -150,8 +154,8 @@
   <section class="wrap sec-block" id="workflow-capabilities">
     <div class="sec-head">
       <div>
-        <h2>Built for managing real multi-agent teams.</h2>
-        <p>Everything needed to stay in control across multiple bots, models, and servers without living inside terminal tabs.</p>
+        <h2>Manage your bot team</h2>
+        <p>Use the Inbox to review requests, schedule recurring tasks, and check what each bot can access.</p>
       </div>
     </div>
 

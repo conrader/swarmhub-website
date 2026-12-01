@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09090b">
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <title>Set up SwarmHub | Mac installation, models and updates</title>
   <meta name="description" content="Install SwarmHub with Homebrew or a Mac download, then connect your CLI on your Mac or an SSH server. You can also import an existing Grok bot.">
   <link rel="canonical" href="https://swarmhub.org/setup/">
@@ -33,7 +34,10 @@
   <div class="wrap navbar">
     <div class="nav-left">
       <a class="brand" href="/" aria-label="SwarmHub home">
-        <img src="/assets/icon-dark.svg" width="22" height="22" alt="">
+        <picture>
+          <source media="(prefers-color-scheme: light)" srcset="/assets/icon-light.svg">
+          <img src="/assets/icon-dark.svg" width="22" height="22" alt="">
+        </picture>
         SwarmHub
       </a>
       <a class="nav-version" data-release-notes data-version href="https://github.com/conrader/swarmhub/releases/latest">v0.8</a>
@@ -47,7 +51,7 @@
         <a href="https://github.com/conrader/swarmhub">GitHub</a>
       </nav>
       <div class="nav-actions">
-        <a class="button nav-download" data-download href="https://github.com/conrader/swarmhub/releases/latest">Download</a>
+        <a class="button nav-download" data-download href="https://github.com/conrader/swarmhub/releases/latest">Download for Mac</a>
         <details class="menu">
           <summary aria-label="Navigation menu"><span></span><span></span></summary>
           <nav aria-label="Mobile navigation">
@@ -67,7 +71,7 @@
   <section class="wrap inner-head">
     <div>
       <h1>Setup</h1>
-      <p>Install the signed Mac app, connect your AI subscription or API provider, and create your first bot.</p>
+      <p>Install SwarmHub, choose where your bots run, and send your first task.</p>
     </div>
   </section>
 
@@ -111,9 +115,10 @@
             <p><strong>On a server</strong> — connect with your SSH login (using dynamic local port forwarding so multiple remote servers never collide). A running server handles scheduled routines and <code>/goal</code> loops while your Mac is closed.</p>
             <p style="margin-top:14px"><a href="https://github.com/conrader/swarmhub/blob/main/docs/updates.md#first-install-on-a-server">First install on a server</a></p>
           </div>
-          <div class="guide-shot">
+          <picture class="guide-shot">
+            <source media="(prefers-color-scheme: light)" srcset="/assets/screens/light/setup-where.webp">
             <img src="/assets/screens/dark/setup-where.webp" width="1240" height="1280" alt="SwarmHub setup window asking where bots should run: This Mac, A server, or Advanced.">
-          </div>
+          </picture>
         </div>
       </section>
 
@@ -136,9 +141,10 @@
             <p>Give your main bot a name, avatar, AI runtime, and model—or import a shareable <strong>Team Pack</strong> with pre-wired roles, skills, and approval rules.</p>
             <p>Moving from Grok Bot? Choose <strong>Bring my Grok bot</strong> and review available local history. The imported bot starts with its instructions and the archive stays readable on your Mac.</p>
           </div>
-          <div class="guide-shot">
+          <picture class="guide-shot">
+            <source media="(prefers-color-scheme: light)" srcset="/assets/screens/light/setup-main-bot.webp">
             <img src="/assets/screens/dark/setup-main-bot.webp" width="1240" height="1280" alt="SwarmHub setup screen configuring Jarvis, the main bot, its AI runtime, and model.">
-          </div>
+          </picture>
         </div>
       </section>
 
