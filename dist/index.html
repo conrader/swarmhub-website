@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09090b">
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <title>SwarmHub | An open-source Grok Bot alternative for Mac</title>
   <meta name="description" content="An open-source Grok Bot alternative for Mac. Import your bot and run Claude Code, Codex, Gemini CLI, or OpenCode on your Mac or an SSH server.">
   <meta property="og:title" content="SwarmHub | An open-source Grok Bot alternative for Mac">
@@ -44,7 +45,10 @@
   <div class="wrap navbar">
     <div class="nav-left">
       <a class="brand" href="/" aria-label="SwarmHub home">
-        <img src="/assets/icon-dark.svg" width="22" height="22" alt="">
+        <picture>
+          <source media="(prefers-color-scheme: light)" srcset="/assets/icon-light.svg">
+          <img src="/assets/icon-dark.svg" width="22" height="22" alt="">
+        </picture>
         SwarmHub
       </a>
       <a class="nav-version" data-release-notes data-version href="https://github.com/conrader/swarmhub/releases/latest">v0.8</a>
@@ -58,7 +62,7 @@
         <a href="https://github.com/conrader/swarmhub">GitHub</a>
       </nav>
       <div class="nav-actions">
-        <a class="button nav-download" data-download href="https://github.com/conrader/swarmhub/releases/latest">Download</a>
+        <a class="button nav-download" data-download href="https://github.com/conrader/swarmhub/releases/latest">Download for Mac</a>
         <details class="menu">
           <summary aria-label="Navigation menu"><span></span><span></span></summary>
           <nav aria-label="Mobile navigation">
@@ -78,18 +82,18 @@
   <!-- ==================== COMPACT ENGINEERING HERO HEADER ==================== -->
   <section class="wrap hero-header" id="why-swarmhub">
     <div>
-      <h1>An open-source Grok Bot alternative for Mac.</h1>
+      <h1>An <span class="keep-word">open-source</span> Grok Bot alternative for Mac.</h1>
+      <p>Run Claude Code, Codex, Gemini CLI, or OpenCode as persistent bots on your Mac or an SSH server. Bring your Grok Bot instructions and recent chat history with you.</p>
     </div>
-    <div class="hero-right">
-      <p>Chat with your own Claude Code, Codex, Gemini CLI, or OpenCode agents on your Mac or an SSH server. Coming from Grok Bot? The built-in importer brings over your bot’s instructions and lets you review its local chat history.</p>
+    <div>
       <div class="hero-actions">
         <a class="button primary" data-download href="https://github.com/conrader/swarmhub/releases/latest">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#apple-icon"/></svg>
           Download for Mac
         </a>
         <a class="button secondary" href="/setup/">Setup guide</a>
-        <a class="button secondary" href="https://github.com/conrader/swarmhub">
-          Star SwarmHub on GitHub <span class="star-count" hidden></span>
+        <a class="hero-link" href="https://github.com/conrader/swarmhub">
+          Star on GitHub <span class="star-count" hidden></span>
         </a>
       </div>
       <div class="hero-spec">
@@ -101,6 +105,7 @@
 
   <!-- ==================== HERO CENTERPIECE: LIVE INTERACTIVE WORKSPACE ==================== -->
   <section class="wrap workspace-wrap" id="workspace">
+    <h2>Try the interactive workspace</h2>
     <div class="workspace-bar" id="together">
       <div class="scenario-tabs" role="group" aria-label="Interactive workspace workflows">
         <button type="button" class="scenario-tab" data-task="release" aria-pressed="true">Release notes</button>
@@ -126,7 +131,7 @@
         <aside class="mac-sidebar" aria-label="Workspace navigation">
           <div class="mac-search-chip" aria-hidden="true"><span>Jump to bot or Page…</span><kbd>⌘K</kbd></div>
 
-          <button type="button" class="inbox-row" id="select-inbox" aria-selected="false">
+          <button type="button" class="inbox-row" id="select-inbox" aria-pressed="false">
             <span class="inbox-left">
               <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#inbox-icon"/></svg>
               <span>Needs Attention</span>
@@ -134,8 +139,8 @@
             <span class="inbox-badge" id="inbox-badge">2</span>
           </button>
 
-          <div class="bot-list" role="tablist" aria-label="Bots in workspace">
-            <button type="button" class="bot-row" data-select-bot="jarvis" role="tab" aria-selected="false">
+          <div class="bot-list" role="group" aria-label="Bots in workspace">
+            <button type="button" class="bot-row" data-select-bot="jarvis" aria-pressed="false">
               <span class="bot-avatar" data-bot-avatar="jarvis"></span>
               <span class="bot-row-meta">
                 <span class="bot-row-head"><span class="bot-row-name">Jarvis <span class="star" aria-label="Main bot">★</span></span><span class="bot-row-rt">Claude</span></span>
@@ -143,15 +148,15 @@
               </span>
             </button>
 
-            <div class="helper-tree" aria-label="Jarvis helpers">
-              <button type="button" class="helper-item" data-select-helper="tests" aria-selected="false">
+            <div class="helper-tree" role="group" aria-label="Jarvis helpers">
+              <button type="button" class="helper-item" data-select-helper="tests" aria-pressed="false">
                 <span class="helper-dot working" aria-hidden="true"></span>
                 <span class="helper-meta">
                   <span class="helper-top"><span>tests</span><span>1m 12s</span></span>
                   <span class="helper-sub">Working · CSVReaderTests</span>
                 </span>
               </button>
-              <button type="button" class="helper-item" data-select-helper="rename" aria-selected="false">
+              <button type="button" class="helper-item" data-select-helper="rename" aria-pressed="false">
                 <span class="helper-dot done" aria-hidden="true">✓</span>
                 <span class="helper-meta">
                   <span class="helper-top"><span>rename</span><span>41s</span></span>
@@ -160,7 +165,7 @@
               </button>
             </div>
 
-            <button type="button" class="bot-row" data-select-bot="patch" role="tab" aria-selected="true">
+            <button type="button" class="bot-row" data-select-bot="patch" aria-pressed="true">
               <span class="bot-avatar" data-bot-avatar="patch"></span>
               <span class="bot-row-meta">
                 <span class="bot-row-head"><span class="bot-row-name">Patch</span><span class="bot-row-rt">Codex</span></span>
@@ -168,7 +173,7 @@
               </span>
             </button>
 
-            <button type="button" class="bot-row" data-select-bot="scout" role="tab" aria-selected="false">
+            <button type="button" class="bot-row" data-select-bot="scout" aria-pressed="false">
               <span class="bot-avatar" data-bot-avatar="scout"></span>
               <span class="bot-row-meta">
                 <span class="bot-row-head"><span class="bot-row-name">Scout</span><span class="bot-row-rt">Claude</span></span>
@@ -176,7 +181,7 @@
               </span>
             </button>
 
-            <button type="button" class="bot-row" data-select-bot="legal" role="tab" aria-selected="false">
+            <button type="button" class="bot-row" data-select-bot="legal" aria-pressed="false">
               <span class="bot-avatar" data-bot-avatar="legal"></span>
               <span class="bot-row-meta">
                 <span class="bot-row-head"><span class="bot-row-name">Legal</span><span class="bot-row-rt">OpenCode</span></span>
@@ -240,10 +245,10 @@
         </div>
 
         <aside class="mac-inspector" aria-label="Bot details">
-          <div class="inspector-tabs" role="tablist">
-            <button type="button" data-inspector-tab="overview" role="tab" aria-selected="true">Overview</button>
-            <button type="button" data-inspector-tab="approvals" role="tab" aria-selected="false">Approvals</button>
-            <button type="button" data-inspector-tab="routines" role="tab" aria-selected="false">Routines</button>
+          <div class="inspector-tabs" role="group" aria-label="Bot detail views">
+            <button type="button" data-inspector-tab="overview" aria-pressed="true">Overview</button>
+            <button type="button" data-inspector-tab="approvals" aria-pressed="false">Approvals</button>
+            <button type="button" data-inspector-tab="routines" aria-pressed="false">Routines</button>
           </div>
           <div id="inspector-body"></div>
         </aside>
@@ -260,8 +265,8 @@
   <section class="wrap sec-block" id="how-it-works">
     <div class="sec-head">
       <div>
-        <h2>Turn terminal agents into a persistent team.</h2>
-        <p>SwarmHub puts your Mac and SSH coding CLIs into one calm native workspace—so bots keep context, route approvals cleanly, and show every command they run.</p>
+        <h2>How the bots work together</h2>
+        <p>Follow a bot’s tool steps in chat, answer approval requests, and hand the next task to a teammate.</p>
       </div>
     </div>
 
@@ -314,24 +319,24 @@
     </div>
 
     <div class="inspector-frame">
-      <div class="inspector-rail" role="tablist" aria-label="Real Mac app screens">
-        <button type="button" class="screen-tab" data-screen-tab="team" role="tab" aria-selected="true">
+      <div class="inspector-rail" role="group" aria-label="Real Mac app screens">
+        <button type="button" class="screen-tab" data-screen-tab="team" aria-pressed="true">
           <strong>Main bot &amp; team requests</strong>
           <span>Specialists ask the main bot for new roles; sensitive bots wait for your approval in chat.</span>
         </button>
-        <button type="button" class="screen-tab" data-screen-tab="steps" role="tab" aria-selected="false">
+        <button type="button" class="screen-tab" data-screen-tab="steps" aria-pressed="false">
           <strong>Live tool steps &amp; steering</strong>
           <span>Follow each shell command and timer under the reply, or send guidance mid-turn.</span>
         </button>
-        <button type="button" class="screen-tab" data-screen-tab="helpers" role="tab" aria-selected="false">
+        <button type="button" class="screen-tab" data-screen-tab="helpers" aria-pressed="false">
           <strong>Helper runs &amp; terminal peek</strong>
           <span>Inspect short-lived subtasks, steps, latest reply, and terminal output under their parent bot.</span>
         </button>
-        <button type="button" class="screen-tab" data-screen-tab="projects" role="tab" aria-selected="false">
+        <button type="button" class="screen-tab" data-screen-tab="projects" aria-pressed="false">
           <strong>Remote projects over SSH</strong>
           <span>Bind folders across your Mac or Linux servers with per-bot access and inline key diagnostics.</span>
         </button>
-        <button type="button" class="screen-tab" data-screen-tab="skills" role="tab" aria-selected="false">
+        <button type="button" class="screen-tab" data-screen-tab="skills" aria-pressed="false">
           <strong>Shared skills, MCP &amp; hooks</strong>
           <span>Audit Git repositories before installing and sync capabilities across Claude Code and Codex.</span>
         </button>
@@ -339,7 +344,7 @@
 
       <div class="inspector-stage" data-stage-mode="dark">
         <div class="inspector-viewport">
-          <a class="screen-link" id="inspector-screen-link" href="/assets/screens/dark/chat-main-bot.webp" aria-label="Enlarge screenshot">
+          <a class="screen-link" id="inspector-screen-link" href="/assets/screens/dark/chat-main-bot.webp" aria-label="Enlarge screenshot" aria-describedby="inspector-screen-caption">
             <img id="inspector-screen-img" src="/assets/screens/dark/chat-main-bot.webp" alt="SwarmHub Mac chat showing Jarvis creating Legal and proposing Payments with Keep, Remove, and Create cards.">
           </a>
         </div>
