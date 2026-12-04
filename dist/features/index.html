@@ -86,11 +86,11 @@
     <div class="matrix-3">
       <div class="cell">
         <div class="cell-head"><h3>Choose the bot</h3></div>
-        <p>Choose the <strong>Browser bot</strong> in Settings. A globe badge marks its avatar, and other bots hand browsing work to it.</p>
+        <p>Pick one <strong>Browser bot</strong> in Settings. A globe badge marks its avatar, and other bots hand browsing work to it. You control who holds the box.</p>
       </div>
       <div class="cell">
         <div class="cell-head"><h3>Watch or take over</h3></div>
-        <p>Open the holder’s <strong>Details → Desktop</strong> to watch Chrome on the workspace server. Click <strong>Take over</strong> to use your keyboard and mouse.</p>
+        <p>Open the browser bot’s chat, then <strong>Details → Desktop</strong>, to watch Chrome on the workspace server. Click <strong>Take over</strong> to use your keyboard and mouse.</p>
       </div>
       <div class="cell">
         <div class="cell-head"><h3>Use saved passwords</h3></div>
@@ -102,10 +102,18 @@
   <section class="wrap sec-block" id="recent-releases" aria-labelledby="recent-releases-title">
     <div class="sec-head">
       <div>
-        <h2 id="recent-releases-title">SwarmHub 0.8.154</h2>
-        <p>Build 188 · Workspace server 0.2.62</p>
+        <h2 id="recent-releases-title">SwarmHub 0.8.155</h2>
+        <p>Build 189 · Workspace server 0.2.63</p>
       </div>
+      <a class="button secondary" href="https://github.com/conrader/swarmhub/blob/v0.8.155/docs/releases/v0.8.155.md">Release notes</a>
     </div>
+    <ul>
+      <li><strong>Routine decisions and recommendations.</strong> Bots handle routine decisions and mark the recommended option on single-choice cards.</li>
+      <li><strong>Independent review.</strong> Bots ask a helper from a different AI provider to review changes before merging to <code>main</code>.</li>
+      <li><strong>Parallel helpers.</strong> Helpers can work in their own Git worktrees. By default, up to 6 run at once, and hard tasks get 2 hours before a silent helper is stopped.</li>
+    </ul>
+    <h3>SwarmHub 0.8.154</h3>
+    <p>Build 188 · Workspace server 0.2.62</p>
     <ul>
       <li><strong>One workspace server per app.</strong> Use <strong>Change server…</strong> in <strong>Settings → Servers</strong> to replace it.</li>
       <li><strong>Comms.</strong> Trigger events are batched by bot and held while it sleeps. Edit trigger limits in place through the workspace API. Hand-offs survive automatic restarts and the app’s <strong>Restart</strong> button.</li>
@@ -158,7 +166,7 @@
         </div>
         <div>
           <h2>Delegate to short-lived helpers</h2>
-          <p>Bots spawn helpers for parallel edits, renames, and test runs. Open any helper under its parent to watch steps and terminal output read-only.</p>
+          <p>Bots spawn helpers in separate Git worktrees for parallel edits and test runs. Open a helper under its parent to watch steps and terminal output read-only.</p>
         </div>
       </article>
 
@@ -207,7 +215,7 @@
     <div class="matrix-3 joined">
       <div class="cell">
         <div class="cell-head"><h3>Unified Needs Attention Inbox</h3></div>
-        <p>Find open choices, drafts to send, Page drafts, and approvals across your bots. Select an item to open its message. Stale choice cards close and appear greyed out.</p>
+        <p>Find open choices, drafts, and approvals across your bots. Select an item to open its message, dismiss it, or hide it until it changes. <strong>Clear All</strong> clears failed sends and CI failures.</p>
       </div>
       <div class="cell">
         <div class="cell-head"><h3>Auto mode &amp; reviewer bots</h3></div>
@@ -226,7 +234,7 @@
       </div>
       <div class="cell">
         <div class="cell-head"><h3>Context &amp; spend guardrails</h3></div>
-        <p>Monitor live context %, session cost, and per-<code>/goal</code> ceilings—with one-click summarize &amp; start fresh.</p>
+        <p>Monitor live context, session cost, and per-<code>/goal</code> ceilings. Use summarize &amp; start fresh when needed. The <strong>AI usage limits</strong> popover shows Claude and Antigravity usage and limits alongside Codex.</p>
       </div>
       <div class="cell">
         <div class="cell-head"><h3>MCP tools &amp; on-demand helpers</h3></div>
@@ -253,6 +261,18 @@
         <details class="faq">
           <summary>Open a chat at the first unread reply</summary>
           <p>SwarmHub opens bot and group chats at the earliest unread reply. If everything is read, it restores your previous scroll position or opens at the latest message.</p>
+        </details>
+        <details class="faq">
+          <summary>Set a default on a choice card</summary>
+          <p>When nobody answers by the deadline, the server sends the card’s explicit safe default once. A default never grants consent.</p>
+        </details>
+        <details class="faq">
+          <summary>See stalled fleet work</summary>
+          <p>The workspace rotates idle sessions with large contexts and flags sleeping bots with active missions and goals stuck waiting.</p>
+        </details>
+        <details class="faq">
+          <summary>Continue from your iPhone</summary>
+          <p>The iPhone bot list mirrors the Mac sidebar’s pins, sections, animated avatars, working state, and helpers under their bots.</p>
         </details>
         <details class="faq">
           <summary>Share a fleet note</summary>
