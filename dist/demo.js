@@ -34,7 +34,7 @@
       star: false,
       role: 'Releases & pull requests',
       shortRuntime: 'Codex',
-      models: ['Codex · Sol', 'Claude · Sonnet', 'Gemini CLI · Beta'],
+      models: ['Codex · Sol', 'Claude · Sonnet', 'Antigravity · Beta'],
       modelIndex: 0,
       ctxPct: 34,
       spend: 'Subscription',
@@ -218,7 +218,7 @@
                 title: 'v0.8.140 release notes',
                 tag: 'Draft · Page',
                 lines: [
-                  'Paste screenshots straight into Claude Code, Codex, Gemini CLI, or OpenCode.',
+                  'Paste screenshots straight into Claude Code, Codex, Antigravity CLI (beta), or OpenCode.',
                   'Triage pending approvals and proposals from one unified `Inbox`.',
                   'Run scheduled `Routines` and keep `/goal` loops within spend caps.'
                 ]

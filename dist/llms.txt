@@ -2,7 +2,7 @@
 
 > SwarmHub is an open-source Grok Bot alternative for Mac. The macOS 14+ app costs $0, is free forever, and is licensed under the MIT license. AI provider charges are separate.
 
-Run bots on your Mac or your own SSH server. Each bot can use Claude Code, Codex, Gemini CLI (beta), or OpenCode with your provider login or API key. Choose the project folders a bot can access and review approval requests inline in the Inbox.
+Run bots on your Mac or your own SSH server. Each bot can use Claude Code, Codex, Antigravity CLI (beta), or OpenCode with your provider login or API key. Choose the project folders a bot can access and review approval requests inline in the Inbox.
 
 During setup, “Bring my Grok bot” imports the bot’s instructions and preserves available local chat history as a readable archive on your Mac.
 

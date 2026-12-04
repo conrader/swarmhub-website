@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <title>SwarmHub features | One Mac chat app for AI agent teams</title>
-  <meta name="description" content="Explore unified Inbox approvals, scoped rules, cross-model reviewer bots, multimodal screenshots, scheduled routines, interactive helpers, and SSH servers in SwarmHub for Mac.">
+  <meta name="description" content="Explore Browser Box, the Needs Attention inbox, missions, fleet notes, and helpers in SwarmHub for Mac.">
   <link rel="canonical" href="https://swarmhub.org/features/">
   <meta name="robots" content="index, follow">
   <meta property="og:title" content="SwarmHub features">
@@ -71,15 +71,60 @@
   <section class="wrap inner-head">
     <div>
       <h1>Features</h1>
-      <p>Follow a command, review a handoff, or inspect a helper’s work. Open any screenshot to see the Mac app at full size with sample data.</p>
-    </div>
-    <div class="segmented" role="group" aria-label="Screenshot appearance">
-      <button type="button" data-preview-theme="dark" aria-pressed="true">Dark</button>
-      <button type="button" data-preview-theme="light" aria-pressed="false">Light</button>
+      <p>Watch a bot browse, pick up at the first unread reply, or see what needs your input.</p>
     </div>
   </section>
 
+  <section class="wrap sec-block" id="browser-box" aria-labelledby="browser-box-title">
+    <div class="sec-head">
+      <div>
+        <h2 id="browser-box-title">Browser Box</h2>
+        <p>When enabled, Browser Box gives the bot you choose a private Chrome. Watch it live or take over from the Mac app.</p>
+      </div>
+      <a class="button secondary" href="/setup/#browser-box">Set up Browser Box</a>
+    </div>
+    <div class="matrix-3">
+      <div class="cell">
+        <div class="cell-head"><h3>Choose the bot</h3></div>
+        <p>Choose the <strong>Browser bot</strong> in Settings. A globe badge marks its avatar, and other bots hand browsing work to it.</p>
+      </div>
+      <div class="cell">
+        <div class="cell-head"><h3>Watch or take over</h3></div>
+        <p>Open the holder’s <strong>Details → Desktop</strong> to watch Chrome on the workspace server. Click <strong>Take over</strong> to use your keyboard and mouse.</p>
+      </div>
+      <div class="cell">
+        <div class="cell-head"><h3>Use saved passwords</h3></div>
+        <p>Import passwords for selected sites from a Chrome export. Chrome can fill them in. The browser tool masks their plain-text values in its answers.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec-block" id="recent-releases" aria-labelledby="recent-releases-title">
+    <div class="sec-head">
+      <div>
+        <h2 id="recent-releases-title">SwarmHub 0.8.154</h2>
+        <p>Build 188 · Workspace server 0.2.62</p>
+      </div>
+    </div>
+    <ul>
+      <li><strong>One workspace server per app.</strong> Use <strong>Change server…</strong> in <strong>Settings → Servers</strong> to replace it.</li>
+      <li><strong>Comms.</strong> Trigger events are batched by bot and held while it sleeps. Edit trigger limits in place through the workspace API. Hand-offs survive automatic restarts and the app’s <strong>Restart</strong> button.</li>
+      <li><strong>Chat.</strong> A busy or slow bot can send a quick acknowledgement. Messages sent in quick succession are joined, and <kbd>Tab</kbd> inserts a suggested next message. Stale choice cards close and appear greyed out.</li>
+      <li><strong>Reliability.</strong> The server keeps helper and job results for later delivery and masks secrets in history. The Details panel keeps its width across chats and relaunches.</li>
+    </ul>
+  </section>
+
   <section class="wrap" id="team-title">
+    <div class="sec-head">
+      <div>
+        <h2>Mac app screens</h2>
+        <p>Open a screenshot to see the app at full size with sample data.</p>
+      </div>
+      <div class="segmented" role="group" aria-label="Screenshot appearance">
+        <button type="button" data-preview-theme="dark" aria-pressed="true">Dark</button>
+        <button type="button" data-preview-theme="light" aria-pressed="false">Light</button>
+      </div>
+    </div>
     <div class="feature-grid">
       <article class="feature-cell wide">
         <div>
@@ -162,15 +207,15 @@
     <div class="matrix-3 joined">
       <div class="cell">
         <div class="cell-head"><h3>Unified Needs Attention Inbox</h3></div>
-        <p>Triage every pending permission prompt, sensitive bot proposal, failed PR check, and blocked terminal from one top-level queue with keyboard approve and decline.</p>
+        <p>Find open choices, drafts to send, Page drafts, and approvals across your bots. Select an item to open its message. Stale choice cards close and appear greyed out.</p>
       </div>
       <div class="cell">
         <div class="cell-head"><h3>Auto mode &amp; reviewer bots</h3></div>
         <p>Auto mode is on by default with three per-bot autonomy levels (Asks first, Asks when it matters, Does not ask) and an automatic command reviewer before escalating to you.</p>
       </div>
       <div class="cell">
-        <div class="cell-head"><h3>Multimodal screenshot input</h3></div>
-        <p>Paste <code>⌘V</code> screenshots, UI bugs, or stack traces straight into Claude Code, Codex, Gemini CLI, or OpenCode without leaving your native Mac chat.</p>
+        <div class="cell-head"><h3>Faster image sends</h3></div>
+        <p>Image messages appear as soon as you press Send. If one fails, you can retry from the message.</p>
       </div>
     </div>
 
@@ -185,7 +230,7 @@
       </div>
       <div class="cell">
         <div class="cell-head"><h3>MCP tools &amp; on-demand helpers</h3></div>
-        <p>Local MCP tools auto-register across Claude Code, Codex, Gemini CLI, and OpenCode so bots spawn, steer, and stop short-lived helpers with live terminal peek.</p>
+        <p>Local MCP tools auto-register for Claude Code, Codex, and OpenCode so bots spawn, steer, and stop short-lived helpers with live terminal peek.</p>
       </div>
       <div class="cell">
         <div class="cell-head"><h3>SSH bootstrap, alerts &amp; Packs</h3></div>
@@ -203,7 +248,19 @@
       <div>
         <details class="faq" open>
           <summary>Hand off work to another bot</summary>
-          <p>Mention a teammate in a group chat or let one bot write to another directly. Both chats show the exchange and fixed limits prevent runaway loops.</p>
+          <p>Mention a teammate in a group chat or let one bot hand work to another. Quiet messages can ride along on the recipient’s next turn. Urgent messages wake the recipient.</p>
+        </details>
+        <details class="faq">
+          <summary>Open a chat at the first unread reply</summary>
+          <p>SwarmHub opens bot and group chats at the earliest unread reply. If everything is read, it restores your previous scroll position or opens at the latest message.</p>
+        </details>
+        <details class="faq">
+          <summary>Share a fleet note</summary>
+          <p>Add a short note in server settings. Every bot sees new or changed notes on its next turn without a separate wake.</p>
+        </details>
+        <details class="faq">
+          <summary>Give a bot recurring work with a mission</summary>
+          <p>Set a schedule and an optional daily budget in Missions. Read cycle reports, track progress, and pause or resume the mission.</p>
         </details>
         <details class="faq">
           <summary><span>Keep a goal running with <code>/goal</code></span></summary>
@@ -234,7 +291,7 @@
       <div>
         <h2>Download SwarmHub for Mac</h2>
         <p><strong class="price">$0 · Free forever</strong> · MIT open source</p>
-        <p class="billing-note">Use your own login or API key for Claude Code, Codex, Gemini CLI, or OpenCode. Your provider handles billing. The app charges no subscription fee or token markup.</p>
+        <p class="billing-note">Use your own login or API key for Claude Code, Codex, Antigravity CLI (beta), or OpenCode. Your provider handles billing. The app charges no subscription fee or token markup.</p>
         <p data-release-detail>macOS 14+ · Latest stable release on GitHub</p>
       </div>
       <div class="download-options">
