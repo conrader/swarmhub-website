@@ -82,6 +82,7 @@
       <a href="#connect">Where bots run</a>
       <a href="#models">Choose models</a>
       <a href="#agents">First bot</a>
+      <a href="#iphone">iPhone</a>
       <a href="#browser-box">Browser Box</a>
       <a href="#updates">Updates</a>
       <a href="#compatibility">Platform</a>
@@ -132,7 +133,7 @@
           <li><strong>Antigravity CLI (beta)</strong> runs Gemini models. Install it on the machine that runs the bot, then sign in through SwarmHub. Its permission prompts appear in the terminal. Existing Gemini CLI bots move to Antigravity and keep their chats.</li>
           <li><strong>API provider</strong> uses OpenCode. Configure OpenRouter or another supported provider on the machine running the bot. Keep its default or pick an offered model such as DeepSeek or Qwen.</li>
         </ul>
-        <p>To change models in a conversation, open the bot’s <strong>Details</strong>. Claude Code and Codex use their session pickers; OpenCode applies the change directly. Choose <strong>Advanced → Start fresh</strong> only when you want empty context.</p>
+        <p>To change models in a conversation, open the bot’s <strong>Details</strong>. Claude Code and Codex use their session pickers; OpenCode applies the change directly. Choose <strong>Advanced → Start fresh</strong> only when you want empty context. The <strong>AI usage limits</strong> popover shows Claude and Antigravity usage and limits alongside Codex.</p>
       </section>
 
       <section class="guide-section" id="agents">
@@ -149,6 +150,12 @@
         </div>
       </section>
 
+      <section class="guide-section" id="iphone">
+        <h2>Connect your iPhone</h2>
+        <p>The iPhone app uses the same workspace server over Tailscale. Its bot list mirrors the Mac sidebar’s pins, sections, animated avatars, working state, and helpers under their bots.</p>
+        <p><a href="https://github.com/conrader/swarmhub/blob/v0.8.155/Apps/iOS/README.md#connect">iPhone connection instructions</a></p>
+      </section>
+
       <section class="guide-section" id="browser-box">
         <h2>Enable Browser Box</h2>
         <p>Turn on Browser Box in <strong>Settings → Servers → Browser Box</strong>. On a Linux workspace server with rootless Docker, you can also run this command on the server.</p>
@@ -160,13 +167,14 @@
           <pre><code>swarmhub-herdr service browser enable</code></pre>
         </div>
         <p>If Docker runs as root, enabling Browser Box gives the SwarmHub account root-equivalent access. Confirm in the app or explicitly allow it with <code>--allow-rootful</code>.</p>
-        <p>Pick the <strong>Browser bot</strong> in the same settings. A globe badge marks its avatar. Open its <strong>Details → Desktop</strong> to watch Chrome or click <strong>Take over</strong> to use it yourself.</p>
+        <p>Pick one <strong>Browser bot</strong> in the same settings. A globe badge marks its avatar. Open that bot’s chat, then <strong>Details → Desktop</strong>, to watch Chrome or click <strong>Take over</strong> to use it yourself.</p>
         <p><a href="/features/#browser-box">See how Browser Box works</a>.</p>
       </section>
 
       <section class="guide-section" id="updates">
         <h2>Update an existing install</h2>
         <p>Open <strong>SwarmHub → Check for Updates…</strong> to update the Mac app in place through Sparkle. <strong>Settings → Software Update</strong> also checks the workspace and Herdr Core on the app’s workspace server.</p>
+        <p><a href="/features/#recent-releases">See what’s new in SwarmHub 0.8.155</a> (build 189, workspace server 0.2.63).</p>
         <p><strong>If Check for Updates is disabled</strong>, quit SwarmHub, download the signed Mac release, and move the extracted app into <strong>Applications</strong>. Reopen that copy from Finder.</p>
         <p><strong>Upgrading from 0.6.x or earlier?</strong> On first launch, 0.8.1 backs up your store and removes Hermes and OpenClaw bots and their chats from the active workspace. <a href="https://github.com/conrader/swarmhub/blob/main/docs/releases/v0.8.0.md">Read migration notes</a>.</p>
       </section>
@@ -180,6 +188,7 @@
           </thead>
           <tbody>
             <tr><th scope="row">Desktop app</th><td>Apple silicon or Intel Mac, macOS 14 or later</td></tr>
+            <tr><th scope="row">iPhone companion</th><td>iOS 18 or later</td></tr>
             <tr><th scope="row">Workspace service</th><td>Apple silicon or Intel macOS, or x86_64 Linux (local or SSH)</td></tr>
             <tr><th scope="row">Browser &amp; alerts</th><td>Browser workspace served by Herdr + ntfy / Slack webhook alerts when SwarmHub is closed</td></tr>
           </tbody>
