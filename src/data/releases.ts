@@ -12,36 +12,60 @@ export interface ReleaseEntry {
   highlights: ReleaseHighlight[];
 }
 
-export const LATEST_SHIPPED_VERSION = 'v0.8.161';
+export const LATEST_SHIPPED_VERSION = 'v0.8.162';
 
 export const RELEASE_TIMELINE: ReleaseEntry[] = [
   {
-    version: 'v0.8.161+',
-    meta: 'Workspace server 0.2.69+ · Waves 1–3 on main',
+    version: 'v0.8.162',
+    meta: 'Workspace server 0.2.70 · Live Todos, Burst-Hold & Priority Outbox',
     badge: 'Latest',
     summary:
-      'Live bot checklists and global Fleet Todos, self-healing Browser Box reconnects, collapsible Wakes vs FYI cards, and branded macOS notifications.',
-    releaseUrl: 'https://github.com/conrader/swarmhub/releases/latest',
+      'Live bot checklists and global Fleet Todos on Mac & iOS, 5s typing-aware Burst-Hold coalescing, priority-lane inter-bot outbox with instant Stop-hook wakes, native Chrome popup tools in Browser Box, and FTS5 BM25 Second Brain search.',
+    releaseUrl: 'https://github.com/conrader/swarmhub/releases/tag/v0.8.162',
     highlights: [
       {
-        label: 'Live checklists & Fleet Todos',
+        label: 'Live checklists & global Fleet Todos (Mac + iOS)',
         detail:
-          'Bots report live structured checklist steps in chat, rolled up into a global Fleet Todos view across Mac and iPhone.',
+          'Bots report structured live checklist steps directly in chat, rolled up into a global Fleet Todos view backed by GET /api/fleet/todos.',
+      },
+      {
+        label: '5s Burst-Hold coalescing & reply_to threading',
+        detail:
+          'Typing-aware 5-second grace window merges rapid follow-up messages into one turn (with Send now / Cancel) alongside harness-level reply threading.',
+      },
+      {
+        label: 'Priority-lane outbox & instant Stop-hook wakes',
+        detail:
+          'Separates reply/ask/handoff priority lanes with 25s uncertain-send quarantine, preserved busy grace, and instant desk wakeups over replies.sock.',
+      },
+      {
+        label: 'Browser Box popups, FTS5 BM25 & native polish',
+        detail:
+          'Openbox WM + MCP tools for Chrome native popups, auto-activated foreground tabs, native SQLite FTS5 BM25 Project Notes search, branded macOS notifications, and high-FPS iOS.',
+      },
+    ],
+  },
+  {
+    version: 'v0.8.161',
+    meta: 'Workspace server 0.2.69 · Self-healing Browser Box & Wakes/FYI cards',
+    summary:
+      'Self-healing Browser Box SSH reconnects, OrbStack/Docker fallback detection, prompt-free cross-AI review helpers, 6 concurrent helpers, and collapsible Wakes vs FYI cards.',
+    releaseUrl: 'https://github.com/conrader/swarmhub/releases/tag/v0.8.161',
+    highlights: [
+      {
+        label: 'Self-healing Browser Box reconnects',
+        detail:
+          'Auto-recovers dropped SSH tunnels and keep-alive sockets with a clear disconnected state and Retry button.',
+      },
+      {
+        label: 'Prompt-free cross-AI review helpers',
+        detail:
+          'Antigravity and Claude --review helpers run cleanly with zero terminal permission prompts while staying fail-closed.',
       },
       {
         label: 'Collapsible Wakes vs FYI cards',
         detail:
           'Inter-bot messages clearly distinguish waking handoffs (Wakes bot) from quiet background updates (For bot info).',
-      },
-      {
-        label: 'Browser Box self-healing & native popups',
-        detail:
-          'Auto-recovers dropped SSH tunnels with clean Retry UI, handles Chrome native popups via Openbox WM + MCP tools, and activates foreground tabs before CDP calls.',
-      },
-      {
-        label: 'Branded notifications & high-FPS iOS',
-        detail:
-          'macOS notifications show bot avatars gated to critical events by default, while the iOS companion streams live states, helpers, and Fleet Todos smoothly.',
       },
     ],
   },

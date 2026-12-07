@@ -534,10 +534,14 @@ export function HomePage() {
                 </h3>
                 <p className="mt-1.5 text-xs leading-relaxed text-muted">
                   The Mac app sends zero telemetry by default (opt-in anonymous
-                  daily count in Settings → General). This website sets zero
-                  cookies and sends anonymous pageview and download counts only
-                  on <code className="text-ink-secondary">swarmhub.org</code>{' '}
-                  when Do Not Track is off.
+                  daily count in Settings → General). SwarmHub’s own website
+                  analytics sets zero cookies, logs zero IPs, and sends
+                  anonymous pageview and download counts only on{' '}
+                  <code className="text-ink-secondary">swarmhub.org</code> when
+                  Do Not Track is off. To resolve the latest Mac installer and
+                  star count, your browser queries GitHub’s public API (
+                  <code className="text-ink-secondary">api.github.com</code> and{' '}
+                  <code className="text-ink-secondary">img.shields.io</code>).
                 </p>
               </div>
             </div>

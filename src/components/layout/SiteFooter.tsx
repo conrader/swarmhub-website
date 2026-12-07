@@ -166,7 +166,7 @@ export function SiteFooter() {
               Libraries.dev
             </a>
           </p>
-          <p>Zero cookies · Zero IP logging · Respects Do Not Track</p>
+          <p>Zero cookies · Cookieless SwarmHub stats · Respects Do Not Track</p>
         </div>
       </div>
     </footer>

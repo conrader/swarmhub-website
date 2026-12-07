@@ -87,12 +87,12 @@
   --sh-accent-soft: rgba(29, 95, 214, 0.10);
   --sh-accent-border: rgba(29, 95, 214, 0.36);
 
-  --sh-sage: #0f8a54;
-  --sh-sage-soft: rgba(15, 138, 84, 0.11);
+  --sh-sage: #0b7547;
+  --sh-sage-soft: rgba(11, 117, 71, 0.11);
   --sh-amber: #b45309;
   --sh-amber-soft: rgba(180, 83, 9, 0.11);
-  --sh-coral: #dc2626;
-  --sh-coral-soft: rgba(220, 38, 38, 0.11);
+  --sh-coral: #c81e1e;
+  --sh-coral-soft: rgba(200, 30, 30, 0.11);
 
   --sh-spotlight: rgba(29, 95, 214, 0.08);
   --sh-spotlight-border: rgba(29, 95, 214, 0.26);
