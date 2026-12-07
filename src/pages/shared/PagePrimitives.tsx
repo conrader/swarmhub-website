@@ -285,8 +285,8 @@ export function ThemeDiagram({
 }
 
 /**
- * OpenBot-style 4-card Matte Pastel Color-Block Download & Install Grid.
- * Every pastel surface is paired with crisp #141414 ink for WCAG AAA readability.
+ * 4-card Matte Pastel Color-Block Download & Install Grid.
+ * Every pastel surface is paired with crisp #141414 ink for high WCAG contrast.
  */
 export function ColorBlockDownloadGrid() {
   const { downloadUrl, version } = useReleases();
@@ -311,7 +311,7 @@ export function ColorBlockDownloadGrid() {
           <h3 className="mt-5 text-xl font-semibold tracking-tight text-[#141414]">
             macOS App (.dmg)
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-[#141414]/75">
+          <p className="mt-2 text-sm leading-relaxed text-[#141414]/85">
             Universal Apple Silicon &amp; Intel build for macOS 14+. Signed with
             Developer ID and notarized by Apple.
           </p>
@@ -347,7 +347,7 @@ export function ColorBlockDownloadGrid() {
           <h3 className="mt-5 text-xl font-semibold tracking-tight text-[#141414]">
             Homebrew Cask
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-[#141414]/75">
+          <p className="mt-2 text-sm leading-relaxed text-[#141414]/85">
             Install and keep SwarmHub updated from Terminal with a single
             Homebrew command.
           </p>
@@ -402,7 +402,7 @@ export function ColorBlockDownloadGrid() {
           <h3 className="mt-5 text-xl font-semibold tracking-tight text-[#141414]">
             Linux SSH Host
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-[#141414]/75">
+          <p className="mt-2 text-sm leading-relaxed text-[#141414]/85">
             Run headless{' '}
             <code className="rounded bg-[#141414]/10 px-1 py-0.5 text-xs font-semibold text-[#141414]">
               swarmhub-herdr
@@ -439,7 +439,7 @@ export function ColorBlockDownloadGrid() {
           <h3 className="mt-5 text-xl font-semibold tracking-tight text-[#141414]">
             iPhone Companion
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-[#141414]/75">
+          <p className="mt-2 text-sm leading-relaxed text-[#141414]/85">
             Monitor bots, track Fleet Todos, approve Needs Attention cards, and
             chat over Tailscale from anywhere.
           </p>

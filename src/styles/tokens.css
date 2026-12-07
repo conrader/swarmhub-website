@@ -19,7 +19,7 @@
   font-style: normal;
 }
 
-/* OpenBot-inspired Warm Neutral Charcoal + Matte Pastel Design System
+/* Warm Neutral Charcoal + Matte Pastel Design System
    Dark (default): Canvas #1a1a1a, Frame #0d0d0d/#141414, Card #212121, Raised #242424, Hover #2a2a2a
    Light:          Canvas #f5f5f6, Surface/Card #ffffff, Frame #e8e8eb, Hover #f0f0f2
    Pastels (always paired with #141414 ink): Lavender #d6adf2, Mint #61c985, Sky #74b9ff, Gold #e3b866, Coral #ee9a7d
@@ -124,7 +124,7 @@
   --sh-ink: #141414;
   --sh-ink-secondary: #3a3a3c;
   --sh-muted: #6b6b70;
-  --sh-subtle: #7a7a80;
+  --sh-subtle: #5c5c63;
 
   --sh-line: rgba(20, 20, 20, 0.09);
   --sh-line-strong: rgba(20, 20, 20, 0.16);
@@ -280,7 +280,7 @@
   top: 16px;
 }
 
-/* OpenBot Monumental Typography Scale */
+/* Monumental Typography Scale */
 .text-hero-monumental {
   font-family: var(--font-sans);
   font-size: clamp(2.85rem, 7.2vw, 5.5rem);
@@ -316,7 +316,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* OpenBot Pill Buttons & Frosted Glass Chrome */
+/* Pill Buttons & Frosted Glass Chrome */
 .chrome-pill {
   background: var(--sh-glass);
   backdrop-filter: blur(16px);
@@ -392,25 +392,21 @@
   background-size: 20px 20px;
 }
 
-/* OpenBot Hero Line Stagger Reveal */
+/* Hero Line Stagger Reveal (immediate opacity for fast LCP) */
 @keyframes landing-hero-in {
   0% {
-    opacity: 0;
-    transform: translateY(16px);
-    filter: blur(8px);
+    transform: translateY(12px);
+    filter: blur(4px);
   }
   100% {
-    opacity: 1;
     transform: translateY(0);
     filter: blur(0);
   }
 }
 
 .landing-hero-line {
-  opacity: 0;
-  animation: landing-hero-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: landing-hero-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: var(--hero-delay, 0ms);
-  will-change: transform, opacity, filter;
 }
 
 /* Subtle network pulse travel */

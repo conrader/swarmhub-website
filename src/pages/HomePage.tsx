@@ -810,7 +810,7 @@ export function HomePage() {
                 </span>
               </div>
               <p className="text-[11px] text-muted">
-                Merge <code className="text-ink-secondary">feat/openbot</code>{' '}
+                Merge <code className="text-ink-secondary">feat/browser-popups</code>{' '}
                 after Codex review pass?
               </p>
               <div className="flex items-center gap-2">
@@ -904,7 +904,7 @@ export function HomePage() {
                     {card.title}
                   </h3>
 
-                  <p className="mt-3.5 max-w-xl text-base leading-relaxed text-[#141414]/78">
+                  <p className="mt-3.5 max-w-xl text-base leading-relaxed text-[#141414]/85">
                     {card.description}
                   </p>
 
@@ -934,7 +934,7 @@ export function HomePage() {
                 <div className="lg:col-span-5">
                   <div className="rounded-[22px] border border-[#141414]/14 bg-[#141414]/8 p-5 sm:p-6">
                     <div className="flex items-center justify-between border-b border-[#141414]/14 pb-3">
-                      <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#141414]/72">
+                      <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#141414]/82">
                         At a glance
                       </span>
                       <Zap
@@ -948,7 +948,7 @@ export function HomePage() {
                           key={metric.label}
                           className="flex flex-col gap-0.5 border-b border-[#141414]/10 pb-3 last:border-none last:pb-0"
                         >
-                          <dt className="text-xs font-medium text-[#141414]/70">
+                          <dt className="text-xs font-medium text-[#141414]/82">
                             {metric.label}
                           </dt>
                           <dd className="font-mono text-sm font-semibold text-[#141414]">

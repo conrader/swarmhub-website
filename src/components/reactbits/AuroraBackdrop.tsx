@@ -7,7 +7,7 @@ export interface AuroraBackdropProps {
 }
 
 /**
- * Clean architectural masked dot-grid backdrop inspired by OpenBot.
+ * Clean architectural masked dot-grid backdrop.
  * Understated monochrome texture on #1a1a1a / #f5f5f6 with zero neon glow.
  */
 export function AuroraBackdrop({
