@@ -16,7 +16,7 @@ export const LATEST_RELEASE_API =
 export const GITHUB_STARS_API =
   'https://img.shields.io/github/stars/conrader/swarmhub.json';
 
-export const DEFAULT_VERSION = 'v0.8.162';
+export const DEFAULT_VERSION = 'v0.8.163';
 export const DEFAULT_DETAIL = 'macOS 14+ · Latest stable release on GitHub';
 export const DEFAULT_INSTALL_INSTRUCTIONS =
   'Open the DMG or unzip the download, move SwarmHub to Applications, and launch the app.';

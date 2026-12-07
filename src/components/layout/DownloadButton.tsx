@@ -7,7 +7,6 @@ export interface DownloadButtonProps {
   variant?: 'primary' | 'secondary' | 'compact' | 'pastel';
   label?: string;
   showIcon?: boolean;
-  withStarBorder?: boolean;
   withMagnet?: boolean;
   className?: string;
   children?: ReactNode;
