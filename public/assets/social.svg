@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#f7f7f2"/>
+  <g font-family="Arial,Helvetica,sans-serif" fill="#262821">
+    <text x="75" y="95" font-size="30" font-weight="700">SwarmHub</text>
+    <text x="75" y="260" font-size="88" font-weight="700" letter-spacing="-5">Your agents.</text>
+    <text x="75" y="358" font-size="88" font-weight="700" letter-spacing="-5">All <tspan fill="#e75a32">together.</tspan></text>
+    <text x="79" y="433" font-size="23" fill="#6e7166">One desktop home for chats, routines, and approvals.</text>
+    <text x="79" y="553" font-size="16" fill="#6e7166">OPEN SOURCE · BUILT FOR YOUR OWN AGENTS</text>
+  </g>
+  <defs><radialGradient id="white" cx="30%" cy="20%" r="90%"><stop stop-color="#fff"/><stop offset=".6" stop-color="#eaeadd"/><stop offset="1" stop-color="#b6b8a7"/></radialGradient><radialGradient id="blue" cx="30%" cy="20%" r="90%"><stop stop-color="#a4d2ff"/><stop offset="1" stop-color="#2370bd"/></radialGradient><radialGradient id="orange" cx="30%" cy="20%" r="90%"><stop stop-color="#ffdb8a"/><stop offset="1" stop-color="#e87c27"/></radialGradient></defs>
+  <circle cx="899" cy="199" r="75" fill="url(#blue)"/><g fill="#162331"><rect x="875" y="181" width="13" height="30" rx="6.5"/><rect x="908" y="181" width="13" height="30" rx="6.5"/></g>
+  <circle cx="1062" cy="282" r="73" fill="url(#orange)"/><g fill="#493022"><rect x="1038" y="262" width="13" height="30" rx="6.5"/><rect x="1071" y="262" width="13" height="30" rx="6.5"/></g>
+  <circle cx="944" cy="388" r="128" fill="url(#white)"/><g fill="#242621"><rect x="902" y="353" width="22" height="50" rx="11"/><rect x="964" y="353" width="22" height="50" rx="11"/></g>
+</svg>
