@@ -1,37 +1,33 @@
 # SwarmHub
 
-> SwarmHub is an open-source Grok Bot alternative for Mac. The macOS 14+ app costs $0, is free forever, and is licensed under the MIT license. AI provider charges are separate.
+> SwarmHub is an open-source Grok Bot alternative for Mac. The native macOS 14+ app costs $0, is free forever, and is licensed under the MIT license. AI provider charges are separate.
 
-Run bots on your Mac or your own SSH server. Each bot can use Claude Code, Codex, Antigravity CLI (beta), or OpenCode with your provider login or API key. Choose the project folders a bot can access and review approval requests inline in the Inbox.
+Run persistent AI agent teams on your Mac (`127.0.0.1:8787`) or your own always-on macOS/Linux SSH server. Each bot uses Claude Code, Codex, Antigravity CLI (beta), or OpenCode with your existing login or API key—switch models mid-thread without losing context.
 
-During setup, “Bring my Grok bot” imports the bot’s instructions and preserves available local chat history as a readable archive on your Mac.
+During setup, “Bring my Grok bot” imports your bot’s instructions and preserves available local chat history as a readable archive on your Mac with automatic secret filtering and summarization.
 
-## SwarmHub 0.8.155
+## SwarmHub v0.8.161+ (Workspace server 0.2.69+)
 
-[Release notes](https://github.com/conrader/swarmhub/blob/v0.8.155/docs/releases/v0.8.155.md) · Build 189 · Workspace server 0.2.63
+[Latest release](https://github.com/conrader/swarmhub/releases/latest) · [Release timeline](https://swarmhub.org/features/#recent-releases)
 
-- Bots handle routine decisions and mark the recommended option on single-choice cards.
-- A helper from a different AI provider reviews changes before bots merge to main.
-- Helpers can use separate Git worktrees. By default, up to 6 run at once, and hard tasks get 2 hours before a silent helper is stopped.
-
-## Features
-
-- Needs Attention lets you dismiss items or hide them until they change. Clear All clears failed sends and CI failures.
-- The AI usage limits popover shows Claude and Antigravity usage and limits alongside Codex.
-- The server sends a card’s explicit safe default once at its deadline if nobody answers. A default never grants consent.
-- The workspace rotates idle sessions with large contexts and flags sleeping bots with active missions and goals stuck waiting.
-- The iPhone bot list mirrors the Mac sidebar’s pins, sections, animated avatars, working state, and helpers under their bots.
-- Browser Box gives one bot you choose a private Chrome. A globe badge marks its avatar. Watch or take over from that bot’s chat in the Mac app.
+- **Browser Box & Chrome on this Mac:** Give one designated Browser bot (marked with a globe badge) a private containerized Chrome via OrbStack, Docker Desktop, or rootless Docker—or pair your own Mac Chrome (125+) scoped strictly to a `SwarmHub · <bot>` tab group with instant Pause/Cancel. Watch live over low-latency TigerVNC in `Details → Desktop` or a floating pop-out window, follow the visual gliding cursor + `browser_narrate` step pill, stage files in a per-bot `/files` volume, autofill saved logins blindly (`browser_fill_saved_login`, origin-locked and password-field-locked without revealing plain-text secrets to the bot), and click **Take over** anytime. Includes self-healing SSH reconnects and native Chrome popup handling.
+- **Live Bot Checklists & Global Fleet Todos:** Bots report live structured checklist steps in chat, rolled up into a global Fleet Todos view across macOS and iOS.
+- **Parallel Worktree Helpers & Prompt-Free Cross-AI Review:** Dispatch up to 6 concurrent helpers by default in isolated Git worktrees (`--worktree`, 2-hour timeout). Before merging to `main`, bots dispatch a helper from a different AI provider (`--review`) that returns `pass`, `concerns`, or `fail` with secrets masked first and zero terminal permission prompts.
+- **Needs Attention Inline Approvals & Autonomy:** Answer single-choice cards (with the bot’s `Recommended` pick highlighted), multi-select prompts, email reviews, and drafts directly inline in Needs Attention. Choice deadlines fire explicit safe defaults once (a default never grants consent). Includes Dismiss, Hide until changed, Clear All with Undo, and 3 per-bot autonomy levels (`Asks first`, `Asks when it matters` with Auto command reviewer, `Does not ask`).
+- **Project Notes Second Brain:** Bots propose structured project-scoped notes with operator review, immutable revisions, and fast native SQLite FTS5 BM25 + `snippet()` full-text search.
+- **Responsive Chat & Swarm Comms:** 5-second typing-aware Burst-Hold coalescing on Mac & iOS (with Send now / Cancel), Quick-Ack, `Tab` suggestions, `reply_to` threading, direct `@` mentions, native multi-message selection, collapsible `Wakes bot` vs `For bot info` inter-bot cards, Fleet Notes, 0–600s quiet period batching, and quiet context rotation at 100k busy / 90k idle tokens.
+- **Zero-Token Triggers, `/goal` Loops & Missions:** Poll GitHub checks, service health, HMAC webhooks (GitHub, Sentry, Linear, PagerDuty, MS Teams), IMAP email, and web/JSON/RSS-Atom diffs without spending tokens while healthy; run server-kept `/goal` fan-out loops and recurring Missions with daily budgets; receive ntfy or Slack alerts when SwarmHub is closed.
+- **Native macOS & iPhone Companion:** macOS menu bar icon & 3 Dock visibility modes, branded bot-avatar notifications, unified AI Usage Limits + Server Load popover, one-click iPhone access over Tailscale (iOS 18+ companion mirroring pins, sections, animated avatars, helpers, Fleet Todos, and approvals), Sparkle app updates, and self-updating Rust `swarmhub-herdr` servers.
 
 ## Install
 
-- Homebrew command: `brew install --cask conrader/swarmhub/swarmhub`
-- [Latest Mac release](https://github.com/conrader/swarmhub/releases/latest)
+- Homebrew Cask: `brew install --cask conrader/swarmhub/swarmhub`
+- [Latest Mac release (signed & Apple-notarized Universal DMG)](https://github.com/conrader/swarmhub/releases/latest)
 
-## Documentation
+## Documentation & Routes
 
-- [SwarmHub](https://swarmhub.org/): Product overview.
-- [Features](https://swarmhub.org/features/): Workspaces, bots, and approvals.
-- [Setup guide](https://swarmhub.org/setup/): Installation, runtime sign-in, and project hosts.
-- [SwarmHub vs Grok Bot](https://swarmhub.org/vs/grok-bot/): Pricing, runtimes, hosting, approvals, and migration.
-- [GitHub repository](https://github.com/conrader/swarmhub): App source, documentation, and releases.
+- [SwarmHub](https://swarmhub.org/): Product overview, interactive workspace showcase, Browser Box spotlight, and Mac/iPhone screens.
+- [Features](https://swarmhub.org/features/): Browser Box, `v0.8.155`–`v0.8.161+` release timeline, workflow matrix, and everyday controls.
+- [Setup guide](https://swarmhub.org/setup/): Installation, local Mac vs SSH server, 4 AI runtimes, one-click iPhone setup, Browser Box, updates, and build from source.
+- [SwarmHub vs Grok Bot](https://swarmhub.org/vs/grok-bot/): Pricing, runtimes, hosting, Browser Box, parallel worktree helpers, approvals, and migration.
+- [GitHub repository](https://github.com/conrader/swarmhub): Source code (MIT license), documentation, and releases.

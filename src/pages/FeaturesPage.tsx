@@ -1,0 +1,391 @@
+import {
+  ArrowRight,
+  ChevronDown,
+  ExternalLink,
+  Globe,
+  KeyRound,
+  Monitor,
+  MousePointerClick,
+  Radio,
+  Sparkles,
+  Upload,
+} from 'lucide-react';
+import {
+  AuroraBackdrop,
+  BlurText,
+  ShinyText,
+  SpotlightCard,
+} from '@/components/reactbits';
+import { ScreenInspector } from '@/components/screens';
+import {
+  BROWSER_BOX_PILLARS,
+  CAPABILITIES_BENTO,
+  EVERYDAY_CONTROLS,
+} from '@/data/features';
+import { RELEASE_TIMELINE } from '@/data/releases';
+import { useReleases } from '@/lib/releases';
+import { DownloadBand } from './shared/PagePrimitives';
+
+const BROWSER_BOX_ICONS = [
+  Globe,
+  Monitor,
+  Radio,
+  MousePointerClick,
+  KeyRound,
+  Upload,
+];
+
+export function FeaturesPage() {
+  const { version, releaseNotesUrl } = useReleases();
+
+  return (
+    <>
+      {/* ==================== PAGE HEADER ==================== */}
+      <AuroraBackdrop className="border-b border-line">
+        <section className="mx-auto max-w-6xl px-4 pt-14 pb-12 sm:px-6 sm:pt-18 sm:pb-16">
+          <div className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface/90 px-3.5 py-1 text-xs font-medium text-ink">
+            <Sparkles className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+            <ShinyText>SwarmHub {version} · Full capability matrix</ShinyText>
+          </div>
+          <BlurText
+            as="h1"
+            text="Built for daily AI agent teamwork."
+            className="text-display mt-5 max-w-3xl text-3xl text-ink sm:text-5xl"
+          />
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+            Watch a bot browse in Browser Box, track live checklists and Fleet
+            Todos, approve choices inline in Needs Attention, and run up to 6
+            parallel Git worktree helpers with cross-AI review.
+          </p>
+
+          <nav
+            aria-label="Features sections"
+            className="mt-7 flex flex-wrap gap-2"
+          >
+            {[
+              { href: '#browser-box', label: 'Browser Box' },
+              { href: '#recent-releases', label: 'Recent releases' },
+              { href: '#team-title', label: 'Team & screens' },
+              { href: '#workflow-capabilities', label: 'Workflow matrix' },
+              { href: '#control-title', label: 'Everyday controls' },
+              { href: '#download', label: 'Download' },
+            ].map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="rounded-lg border border-line-strong bg-card px-3 py-1.5 text-xs font-medium text-ink-secondary transition-colors hover:border-accent-border hover:text-ink"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        </section>
+      </AuroraBackdrop>
+
+      {/* ==================== BROWSER BOX (#browser-box) ==================== */}
+      <section
+        id="browser-box"
+        aria-labelledby="browser-box-title"
+        className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20"
+      >
+        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+              Private Chrome &amp; Chrome on this Mac
+            </p>
+            <h2
+              id="browser-box-title"
+              className="text-heading mt-2 text-2xl text-ink sm:text-3xl"
+            >
+              Browser Box
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+              Designate one Browser bot per server (marked with a globe badge)
+              to run isolated Chrome on your Mac or Linux server—or pair your
+              own Mac Chrome in a scoped tab group. Watch over low-latency
+              TigerVNC, pop out a floating window, or click Take over anytime.
+            </p>
+          </div>
+          <a
+            href="/setup/#browser-box"
+            className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-xl border border-line-strong bg-card px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-card-hover sm:self-auto"
+          >
+            Set up Browser Box
+            <ArrowRight className="h-4 w-4 text-muted" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {BROWSER_BOX_PILLARS.map((pillar, index) => {
+            const Icon = BROWSER_BOX_ICONS[index % BROWSER_BOX_ICONS.length];
+            return (
+              <SpotlightCard key={pillar.id} as="article" className="p-5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-line-strong bg-surface text-accent">
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <span className="rounded-md border border-line bg-surface px-2 py-0.5 font-mono text-[11px] font-medium text-ink-secondary">
+                    {pillar.badge}
+                  </span>
+                </div>
+                <h3 className="mt-4 text-base font-semibold text-ink">
+                  {pillar.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                  {pillar.description}
+                </p>
+              </SpotlightCard>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ==================== RECENT RELEASES (#recent-releases) ==================== */}
+      <section
+        id="recent-releases"
+        aria-labelledby="recent-releases-title"
+        className="border-y border-line bg-surface/50"
+      >
+        <div className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20">
+          <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+                Release timeline · v0.8.155 → v0.8.161+
+              </p>
+              <h2
+                id="recent-releases-title"
+                className="text-heading mt-2 text-2xl text-ink sm:text-3xl"
+              >
+                Recent releases
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm text-muted sm:text-base">
+                Fast, signed macOS updates via Sparkle plus self-updating Herdr
+                workspace servers with Retry and rollback.
+              </p>
+            </div>
+            <a
+              href={releaseNotesUrl}
+              data-release-notes=""
+              className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-xl border border-line-strong bg-card px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-card-hover sm:self-auto"
+            >
+              All GitHub releases
+              <ExternalLink
+                className="h-3.5 w-3.5 text-muted"
+                aria-hidden="true"
+              />
+            </a>
+          </div>
+
+          <ol className="relative space-y-5 border-l border-line-strong pl-5 sm:pl-7">
+            {RELEASE_TIMELINE.map((entry) => (
+              <li key={entry.version} className="relative">
+                <span
+                  aria-hidden="true"
+                  className={`absolute -left-[26px] top-6 h-3 w-3 rounded-full border-2 border-canvas sm:-left-[34px] ${
+                    entry.badge ? 'bg-accent' : 'bg-line-strong'
+                  }`}
+                />
+                <article
+                  className="rounded-2xl border border-line bg-card p-5 sm:p-6"
+                  style={{ boxShadow: 'var(--sh-shadow-sm)' }}
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="font-mono text-lg font-semibold text-ink">
+                          SwarmHub {entry.version}
+                        </h3>
+                        {entry.badge && (
+                          <span className="rounded-full border border-accent-border bg-accent-soft px-2.5 py-0.5 font-mono text-[11px] font-semibold text-accent">
+                            {entry.badge}
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-1 font-mono text-xs text-muted">
+                        {entry.meta}
+                      </p>
+                    </div>
+                    <a
+                      href={entry.releaseUrl}
+                      className="inline-flex items-center gap-1 rounded-lg border border-line-strong bg-surface px-3 py-1 text-xs font-medium text-ink transition-colors hover:bg-card-hover"
+                    >
+                      Release notes
+                      <ExternalLink
+                        className="h-3 w-3 text-muted"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </div>
+
+                  <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
+                    {entry.summary}
+                  </p>
+
+                  <ul className="mt-4 grid gap-3 border-t border-line pt-4 sm:grid-cols-2">
+                    {entry.highlights.map((item) => (
+                      <li key={item.label} className="text-sm text-muted">
+                        <strong className="font-semibold text-ink">
+                          {item.label}.
+                        </strong>{' '}
+                        {item.detail}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ==================== TEAM & SCREENS (#team-title) ==================== */}
+      <section
+        id="team-title"
+        aria-labelledby="team-heading"
+        className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20"
+      >
+        <div className="mb-8 max-w-2xl">
+          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+            Native Mac &amp; iPhone interface
+          </p>
+          <h2
+            id="team-heading"
+            className="text-heading mt-2 text-2xl text-ink sm:text-3xl"
+          >
+            Main bot, helpers, projects &amp; shared skills
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">
+            Specialists ask your Main bot (★) when a new role is needed, spawn
+            short-lived worktree helpers with live terminal output, connect
+            local or remote SSH folders, and sync audited Skillshare packages
+            across runtimes.
+          </p>
+        </div>
+
+        <ScreenInspector />
+      </section>
+
+      {/* ==================== WORKFLOW CAPABILITIES (#workflow-capabilities) ==================== */}
+      <section
+        id="workflow-capabilities"
+        aria-labelledby="workflow-heading"
+        className="border-y border-line bg-surface/50"
+      >
+        <div className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20">
+          <div className="mb-10 max-w-2xl">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+              Workflow &amp; swarm control
+            </p>
+            <h2
+              id="workflow-heading"
+              className="text-heading mt-2 text-2xl text-ink sm:text-3xl"
+            >
+              Manage your bot team without terminal clutter
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">
+              Every flagship v0.8.161+ capability—from parallel worktree helpers
+              and prompt-free cross-AI reviews to live Fleet Todos, Second Brain
+              BM25 search, and Burst-Hold messaging.
+            </p>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {CAPABILITIES_BENTO.map((cap) => (
+              <SpotlightCard
+                key={cap.id}
+                as="article"
+                className={`p-6 ${cap.span === 'wide' ? 'lg:col-span-2' : ''}`}
+              >
+                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+                  {cap.eyebrow}
+                </p>
+                <h3 className="mt-2 text-lg font-semibold text-ink">
+                  {cap.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                  {cap.description}
+                </p>
+                <ul className="mt-4 space-y-1.5 border-t border-line pt-4 text-xs text-ink-secondary">
+                  {cap.highlights.map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <span
+                        aria-hidden="true"
+                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-sage"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </SpotlightCard>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ==================== EVERYDAY CONTROLS (#control-title) ==================== */}
+      <section
+        id="control-title"
+        aria-labelledby="controls-heading"
+        className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20"
+      >
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+              Day-to-day ergonomics
+            </p>
+            <h2
+              id="controls-heading"
+              className="text-heading mt-2 text-2xl text-ink sm:text-3xl"
+            >
+              Everyday controls
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted">
+              Keep handoffs, inline approvals, Burst-Hold replies, live
+              checklists, and long-running objectives readable inside one native
+              Mac and iPhone workflow.
+            </p>
+            <div className="mt-6 flex flex-col gap-2 text-sm">
+              <a
+                href="/setup/"
+                className="inline-flex items-center gap-1.5 font-semibold text-accent hover:underline"
+              >
+                Open the setup guide
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href="/vs/grok-bot/"
+                className="inline-flex items-center gap-1.5 font-medium text-ink-secondary hover:text-ink hover:underline"
+              >
+                Compare SwarmHub vs Grok Bot
+              </a>
+            </div>
+          </div>
+
+          <div className="space-y-3 lg:col-span-8">
+            {EVERYDAY_CONTROLS.map((item, idx) => (
+              <details
+                key={item.question}
+                open={idx === 0}
+                className="group rounded-2xl border border-line bg-card px-5 py-4 transition-colors open:border-line-strong"
+              >
+                <summary className="flex list-none items-center justify-between gap-4 text-sm font-semibold text-ink sm:text-base [&::-webkit-details-marker]:hidden">
+                  <span>{item.question}</span>
+                  <ChevronDown
+                    className="h-4 w-4 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180"
+                    aria-hidden="true"
+                  />
+                </summary>
+                <p className="mt-3 text-sm leading-relaxed text-muted">
+                  {item.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ==================== DOWNLOAD BAND (#download) ==================== */}
+      <DownloadBand secondaryHref="/setup/" secondaryLabel="Setup guide" />
+    </>
+  );
+}

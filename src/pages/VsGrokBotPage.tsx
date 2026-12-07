@@ -1,0 +1,217 @@
+import { ArrowRight, ExternalLink, Scale } from 'lucide-react';
+import { DownloadButton } from '@/components/layout';
+import {
+  AuroraBackdrop,
+  BlurText,
+  SpotlightCard,
+} from '@/components/reactbits';
+import { GROK_BOT_COMPARISON } from '@/data/features';
+import { useReleases } from '@/lib/releases';
+import { useTheme } from '@/lib/theme';
+import {
+  DownloadBand,
+  GitHubStarLink,
+  HomebrewChip,
+} from './shared/PagePrimitives';
+
+export function VsGrokBotPage() {
+  const { theme } = useTheme();
+  const { detail } = useReleases();
+
+  return (
+    <>
+      {/* ==================== COMPARISON HERO ==================== */}
+      <AuroraBackdrop className="border-b border-line">
+        <section className="mx-auto max-w-6xl px-4 pt-14 pb-14 sm:px-6 sm:pt-18 sm:pb-18">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface/90 px-3.5 py-1 font-mono text-xs font-medium text-ink-secondary">
+                <Scale className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                Side-by-side comparison
+              </div>
+              <BlurText
+                as="h1"
+                text="SwarmHub vs Grok Bot"
+                className="text-display mt-5 text-3xl text-ink sm:text-5xl"
+              />
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+                SwarmHub is an open-source, $0 Mac app that runs your own AI
+                CLIs directly in your project folders on your Mac or SSH server.
+                Grok Bot gives your bots a managed cloud computer tied to an
+                eligible subscription.
+              </p>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <DownloadButton variant="primary" />
+                <GitHubStarLink />
+              </div>
+
+              <div className="mt-5 flex flex-col items-start gap-2.5">
+                <HomebrewChip />
+                <p
+                  data-release-detail=""
+                  className="font-mono text-xs text-muted"
+                >
+                  <strong className="font-semibold text-ink">
+                    $0 · Free forever
+                  </strong>{' '}
+                  · MIT open source · {detail}
+                </p>
+              </div>
+            </div>
+
+            <div className="overflow-hidden rounded-2xl border border-line bg-surface p-2 lg:col-span-5">
+              <img
+                src={`/assets/screens/${theme}/setup-where.webp`}
+                width={1240}
+                height={1280}
+                decoding="async"
+                alt="SwarmHub setup offers This Mac or A server as the place to run your bots."
+                className="h-auto w-full rounded-xl"
+              />
+            </div>
+          </div>
+        </section>
+      </AuroraBackdrop>
+
+      {/* ==================== COMPARISON TABLE ==================== */}
+      <section
+        aria-labelledby="comparison-table-heading"
+        className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20"
+      >
+        <div className="mb-8 max-w-2xl">
+          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+            At a glance
+          </p>
+          <h2
+            id="comparison-table-heading"
+            className="text-heading mt-2 text-2xl text-ink sm:text-3xl"
+          >
+            How SwarmHub and Grok Bot compare
+          </h2>
+          <p className="mt-2 text-sm text-muted sm:text-base">
+            Updated for SwarmHub v0.8.161+—covering pricing, runtimes, hosting,
+            Browser Box, parallel worktree helpers, approvals, and migration.
+          </p>
+        </div>
+
+        <div
+          className="overflow-x-auto rounded-2xl border border-line-strong bg-card"
+          style={{ boxShadow: 'var(--sh-shadow-sm)' }}
+        >
+          <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+            <caption className="sr-only">
+              SwarmHub and Grok Bot side-by-side comparison
+            </caption>
+            <thead>
+              <tr className="border-b border-line-strong bg-surface">
+                <th
+                  scope="col"
+                  className="w-[22%] px-5 py-4 font-mono text-xs font-semibold uppercase tracking-wider text-muted"
+                >
+                  What to compare
+                </th>
+                <th
+                  scope="col"
+                  className="w-[39%] border-l border-line bg-accent-soft/50 px-5 py-4 text-sm font-semibold text-ink"
+                >
+                  SwarmHub
+                  <span className="ml-2 rounded-md border border-accent-border bg-accent-soft px-2 py-0.5 font-mono text-[11px] font-semibold text-accent">
+                    $0 · MIT
+                  </span>
+                </th>
+                <th
+                  scope="col"
+                  className="w-[39%] border-l border-line px-5 py-4 text-sm font-semibold text-ink"
+                >
+                  Grok Bot
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {GROK_BOT_COMPARISON.map((row) => (
+                <tr key={row.category} className="align-top">
+                  <th
+                    scope="row"
+                    className="px-5 py-4 font-semibold text-ink"
+                  >
+                    {row.category}
+                  </th>
+                  <td className="border-l border-line bg-accent-soft/20 px-5 py-4 leading-relaxed text-ink-secondary">
+                    {row.swarmhub}
+                  </td>
+                  <td className="border-l border-line px-5 py-4 leading-relaxed text-muted">
+                    {row.grokBot}{' '}
+                    {row.grokLink && (
+                      <a
+                        href={row.grokLink.href}
+                        className="inline-flex items-center gap-1 font-medium text-accent underline decoration-accent/40 hover:decoration-accent"
+                      >
+                        {row.grokLink.label}
+                        <ExternalLink
+                          className="h-3 w-3"
+                          aria-hidden="true"
+                        />
+                      </a>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        {/* Migration & fair trade-off cards */}
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <SpotlightCard as="section" className="p-6">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+              1-click migration
+            </p>
+            <h3 className="mt-2 text-lg font-semibold text-ink">
+              Bringing a bot to SwarmHub?
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              Choose <strong className="text-ink">Bring my Grok bot</strong>{' '}
+              during setup. SwarmHub imports your bot’s existing instructions
+              and preserves available local chat history as a readable archive
+              on your Mac, with automatic secret filtering and summarization
+              before handover.
+            </p>
+            <a
+              href="/setup/#agents"
+              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
+            >
+              Open the setup guide
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </SpotlightCard>
+
+          <SpotlightCard as="section" className="p-6">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-muted">
+              Honest trade-off
+            </p>
+            <h3 className="mt-2 text-lg font-semibold text-ink">
+              When Grok Bot fits better
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              If you want a fully managed cloud computer out of the box and
+              prefer not to install local agent CLIs or manage your own SSH
+              server, Grok Bot handles that infrastructure for you and keeps
+              background turns running after you close your laptop or phone.
+            </p>
+            <a
+              href="https://docs.x.ai/grok-bot/faq"
+              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-ink-secondary hover:text-ink hover:underline"
+            >
+              Read the Grok Bot FAQ
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </SpotlightCard>
+        </div>
+      </section>
+
+      {/* ==================== DOWNLOAD BAND (#download) ==================== */}
+      <DownloadBand secondaryHref="/setup/" secondaryLabel="Setup guide" />
+    </>
+  );
+}
