@@ -49,12 +49,12 @@ export function FeaturesPage() {
         <section className="mx-auto max-w-6xl px-4 pt-16 pb-14 sm:px-6 sm:pt-24 sm:pb-18">
           <div className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-card px-4 py-1.5 text-xs font-medium text-ink-secondary">
             <Sparkles className="h-3.5 w-3.5 text-ink" aria-hidden="true" />
-            <span>SwarmHub {version} · Workspace 0.2.70</span>
+            <span className="font-mono-tabular">SwarmHub {version}</span>
           </div>
           <h1 className="text-display mt-6 max-w-4xl text-4xl text-ink sm:text-5xl lg:text-6xl">
             Built for daily AI agent teamwork.
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+          <p className="mt-5 max-w-[60ch] text-base leading-relaxed text-muted sm:text-lg">
             Watch a bot browse in Browser Box, track live checklists and Fleet
             Todos, approve choices inline in Needs Attention, and run up to 6
             parallel Git worktree helpers with cross-AI review.
@@ -124,21 +124,23 @@ export function FeaturesPage() {
               BROWSER_BOX_PASTELS[index % BROWSER_BOX_PASTELS.length];
             return (
               <SpotlightCard key={pillar.id} as="article" className="p-6">
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-3">
                   <span
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#141414]"
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#141414]"
                     style={{ backgroundColor: pastelBg }}
                   >
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <span className="rounded-full border border-line bg-elevated px-2.5 py-0.5 font-mono text-[11px] font-medium text-ink-secondary">
-                    {pillar.badge}
-                  </span>
+                  <div className="min-w-0">
+                    <h3 className="text-base font-semibold text-ink">
+                      {pillar.title}
+                    </h3>
+                    <p className="font-mono text-[11px] text-subtle">
+                      {pillar.badge}
+                    </p>
+                  </div>
                 </div>
-                <h3 className="mt-4 text-base font-semibold text-ink">
-                  {pillar.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
+                <p className="mt-3.5 text-sm leading-relaxed text-muted">
                   {pillar.description}
                 </p>
               </SpotlightCard>
@@ -156,8 +158,8 @@ export function FeaturesPage() {
         <div className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24">
           <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="font-mono text-xs font-medium uppercase tracking-widest text-muted">
-                Release timeline · v0.8.155 → v0.8.162
+              <p className="font-mono-tabular text-xs font-medium uppercase tracking-widest text-muted">
+                Release timeline · v0.8.155 → {version}
               </p>
               <h2
                 id="recent-releases-title"
@@ -269,9 +271,7 @@ export function FeaturesPage() {
           </p>
         </div>
 
-        <div className="rounded-[22px] border border-line-strong bg-frame p-2.5 sm:p-4">
-          <ScreenInspector />
-        </div>
+        <ScreenInspector version={version} />
       </section>
 
       {/* ==================== WORKFLOW CAPABILITIES (#workflow-capabilities) ==================== */}
@@ -291,8 +291,8 @@ export function FeaturesPage() {
             >
               Manage your bot team without terminal clutter
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-              Every flagship v0.8.162 capability—from parallel worktree helpers
+            <p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-muted sm:text-base">
+              Every flagship {version} capability—from parallel worktree helpers
               and prompt-free cross-AI reviews to live Fleet Todos, Second Brain
               BM25 search, and Burst-Hold messaging.
             </p>

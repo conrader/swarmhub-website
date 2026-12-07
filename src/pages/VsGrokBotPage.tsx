@@ -1,6 +1,8 @@
-import { ArrowRight, ExternalLink, Scale } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { ArrowRight, ExternalLink, Maximize2, Scale } from 'lucide-react';
 import { DownloadButton } from '@/components/layout';
 import { AuroraBackdrop, SpotlightCard } from '@/components/reactbits';
+import { ALL_SCREENS, ScreenLightbox } from '@/components/screens';
 import { GROK_BOT_COMPARISON } from '@/data/features';
 import { useReleases } from '@/lib/releases';
 import { useTheme } from '@/lib/theme';
@@ -12,7 +14,12 @@ import {
 
 export function VsGrokBotPage() {
   const { theme } = useTheme();
-  const { detail } = useReleases();
+  const { detail, version } = useReleases();
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const setupWhereIndex = useMemo(
+    () => ALL_SCREENS.findIndex((screen) => screen.id === 'setup-where'),
+    [],
+  );
 
   return (
     <>
@@ -54,16 +61,25 @@ export function VsGrokBotPage() {
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-[22px] border border-line-strong bg-frame p-2.5 lg:col-span-5">
+            <button
+              type="button"
+              onClick={() => setLightboxIndex(setupWhereIndex >= 0 ? setupWhereIndex : 0)}
+              aria-label="Inspect full-size screenshot: Setup where bots run"
+              className="group relative overflow-hidden rounded-[22px] border border-line-strong bg-frame p-2.5 text-left lg:col-span-5"
+            >
               <img
                 src={`/assets/screens/${theme}/setup-where.webp`}
                 width={1240}
                 height={1280}
                 decoding="async"
                 alt="SwarmHub setup offers This Mac or A server as the place to run your bots."
-                className="h-auto w-full rounded-[16px]"
+                className="block h-auto w-full rounded-[16px]"
               />
-            </div>
+              <span className="pointer-events-none absolute right-5 bottom-5 inline-flex items-center gap-1 rounded-full border border-line-strong bg-card/95 px-2.5 py-1 text-[11px] font-medium text-ink opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                <Maximize2 className="h-3 w-3" aria-hidden="true" />
+                Zoom
+              </span>
+            </button>
           </div>
         </section>
       </AuroraBackdrop>
@@ -83,10 +99,9 @@ export function VsGrokBotPage() {
           >
             How SwarmHub and Grok Bot compare
           </h2>
-          <p className="mt-3 text-sm text-muted sm:text-base">
-            Updated for SwarmHub v0.8.162 (workspace 0.2.70)—covering pricing,
-            runtimes, hosting, Browser Box, parallel worktree helpers,
-            approvals, and migration.
+          <p className="mt-3 max-w-[62ch] text-sm text-muted sm:text-base">
+            Updated for SwarmHub {version}—covering pricing, runtimes, hosting,
+            Browser Box, parallel worktree helpers, approvals, and migration.
           </p>
         </div>
 
@@ -162,13 +177,13 @@ export function VsGrokBotPage() {
             className="pastel-card-surface rounded-[20px] p-7"
             style={{ backgroundColor: 'var(--sh-pastel-lavender)' }}
           >
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#141414]/72">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#141414]/84">
               1-click migration
             </p>
             <h3 className="mt-2 text-xl font-semibold text-[#141414]">
               Bringing a bot to SwarmHub?
             </h3>
-            <p className="mt-2.5 text-sm leading-relaxed text-[#141414]/78">
+            <p className="mt-2.5 text-sm leading-relaxed text-[#141414]/85">
               Choose <strong className="text-[#141414]">Bring my Grok bot</strong>{' '}
               during setup. SwarmHub imports your bot’s existing instructions
               and preserves available local chat history as a readable archive
@@ -210,6 +225,13 @@ export function VsGrokBotPage() {
 
       {/* ==================== DOWNLOAD BAND (#download) ==================== */}
       <DownloadBand secondaryHref="/setup/" secondaryLabel="Setup guide" />
+
+      <ScreenLightbox
+        screens={ALL_SCREENS}
+        activeIndex={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        onSelect={setLightboxIndex}
+      />
     </>
   );
 }

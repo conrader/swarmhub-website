@@ -1,13 +1,18 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   ExternalLink,
+  Maximize2,
   Smartphone,
   Terminal,
   Wrench,
 } from 'lucide-react';
 import { DownloadButton } from '@/components/layout';
 import { AuroraBackdrop, SpotlightCard } from '@/components/reactbits';
+import {
+  ALL_SCREENS,
+  ScreenLightbox,
+} from '@/components/screens';
 import {
   AI_RUNTIMES,
   BROWSER_BOX_ENABLE_COMMAND,
@@ -65,6 +70,13 @@ export function SetupPage() {
   const { detail, installInstructions, releaseNotesUrl, version } =
     useReleases();
   const [activeId, setActiveId] = useState<string>('install');
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  const screenIndexById = useMemo(() => {
+    const map = new Map<string, number>();
+    ALL_SCREENS.forEach((screen, idx) => map.set(screen.id, idx));
+    return map;
+  }, []);
 
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return;
@@ -113,7 +125,7 @@ export function SetupPage() {
           {/* Compact mobile jump nav */}
           <nav
             aria-label="Setup sections (mobile)"
-            className="mt-7 flex gap-2 overflow-x-auto pb-1 lg:hidden"
+            className="mt-7 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:hidden"
           >
             {TOC_ITEMS.map((item) => (
               <a
@@ -262,7 +274,14 @@ export function SetupPage() {
                 </div>
               </div>
 
-              <div className="overflow-hidden rounded-[22px] border border-line-strong bg-frame p-2 md:col-span-5">
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxIndex(screenIndexById.get('setup-where') ?? 0)
+                }
+                aria-label="Inspect full-size screenshot: Setup where bots run"
+                className="group relative overflow-hidden rounded-[22px] border border-line-strong bg-frame p-2 text-left transition-colors hover:border-line-strong md:col-span-5"
+              >
                 <img
                   src={`/assets/screens/${theme}/setup-where.webp`}
                   width={1240}
@@ -270,9 +289,13 @@ export function SetupPage() {
                   loading="lazy"
                   decoding="async"
                   alt="SwarmHub setup window asking where bots should run: This Mac, A server, or Advanced."
-                  className="h-auto w-full rounded-[16px]"
+                  className="block h-auto w-full rounded-[16px]"
                 />
-              </div>
+                <span className="pointer-events-none absolute right-4 bottom-4 inline-flex items-center gap-1 rounded-full border border-line-strong bg-card/95 px-2.5 py-1 text-[11px] font-medium text-ink opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <Maximize2 className="h-3 w-3" aria-hidden="true" />
+                  Zoom
+                </span>
+              </button>
             </div>
           </section>
 
@@ -358,7 +381,7 @@ export function SetupPage() {
                   <h3 className="text-sm font-semibold text-[#141414]">
                     Moving from Grok Bot?
                   </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#141414]/78">
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#141414]/85">
                     Choose <strong className="text-[#141414]">Bring my Grok bot</strong>{' '}
                     during setup. SwarmHub imports its instructions and
                     preserves available local chat history as a readable archive
@@ -375,7 +398,14 @@ export function SetupPage() {
                 </div>
               </div>
 
-              <div className="overflow-hidden rounded-[22px] border border-line-strong bg-frame p-2 md:col-span-5">
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxIndex(screenIndexById.get('setup-main-bot') ?? 0)
+                }
+                aria-label="Inspect full-size screenshot: Setup main bot"
+                className="group relative overflow-hidden rounded-[22px] border border-line-strong bg-frame p-2 text-left md:col-span-5"
+              >
                 <img
                   src={`/assets/screens/${theme}/setup-main-bot.webp`}
                   width={1240}
@@ -383,9 +413,13 @@ export function SetupPage() {
                   loading="lazy"
                   decoding="async"
                   alt="SwarmHub setup screen configuring Jarvis, the main bot, its AI runtime, and model."
-                  className="h-auto w-full rounded-[16px]"
+                  className="block h-auto w-full rounded-[16px]"
                 />
-              </div>
+                <span className="pointer-events-none absolute right-4 bottom-4 inline-flex items-center gap-1 rounded-full border border-line-strong bg-card/95 px-2.5 py-1 text-[11px] font-medium text-ink opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <Maximize2 className="h-3 w-3" aria-hidden="true" />
+                  Zoom
+                </span>
+              </button>
             </div>
           </section>
 
@@ -394,32 +428,77 @@ export function SetupPage() {
             id="iphone"
             className="scroll-mt-24 border-t border-line pt-12"
           >
-            <div className="flex items-center gap-3">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-pastel-sky text-[#141414]">
-                <Smartphone className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <h2 className="text-heading text-2xl text-ink sm:text-3xl">
-                Connect your iPhone
-              </h2>
+            <div className="grid gap-8 md:grid-cols-12 md:items-center">
+              <div className="md:col-span-7">
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-pastel-sky text-[#141414]">
+                    <Smartphone className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <h2 className="text-heading text-2xl text-ink sm:text-3xl">
+                    Connect your iPhone
+                  </h2>
+                </div>
+                <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
+                  Enable{' '}
+                  <strong className="text-ink">One-click iPhone access</strong> in
+                  Mac Settings over Tailscale. The native iOS 18+ companion
+                  connects directly to your workspace server so you can check
+                  agent chats, follow threads, and handle Approvals away from
+                  your desk.
+                </p>
+                <p className="mt-4">
+                  <a
+                    href="https://github.com/conrader/swarmhub/blob/main/Apps/iOS/README.md#connect"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
+                  >
+                    iPhone connection instructions
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </p>
+              </div>
+
+              <div className="flex justify-center md:col-span-5">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setLightboxIndex(screenIndexById.get('chats') ?? 0)
+                  }
+                  aria-label="Inspect full-size iPhone companion screenshots"
+                  className="group relative flex items-center justify-center gap-3 rounded-[22px] border border-line-strong bg-frame p-4"
+                >
+                  <div className="rounded-[24px] border-[4px] border-[#2c2c2e] bg-[#0b0b0c] p-0.5 shadow-xl">
+                    <div className="overflow-hidden rounded-[19px]">
+                      <img
+                        src={`/assets/mobile/chats-${theme}.png`}
+                        width={1206}
+                        height={2622}
+                        loading="lazy"
+                        decoding="async"
+                        alt="SwarmHub iPhone companion Chats screen listing your agents."
+                        className="block h-[230px] w-auto object-contain"
+                      />
+                    </div>
+                  </div>
+                  <div className="rounded-[24px] border-[4px] border-[#2c2c2e] bg-[#0b0b0c] p-0.5 shadow-xl">
+                    <div className="overflow-hidden rounded-[19px]">
+                      <img
+                        src={`/assets/mobile/approvals-${theme}.png`}
+                        width={1206}
+                        height={2622}
+                        loading="lazy"
+                        decoding="async"
+                        alt="SwarmHub iPhone companion Approvals screen showing a pending request."
+                        className="block h-[230px] w-auto object-contain"
+                      />
+                    </div>
+                  </div>
+                  <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-full border border-line-strong bg-card/95 px-2.5 py-1 text-[11px] font-medium text-ink opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                    <Maximize2 className="h-3 w-3" aria-hidden="true" />
+                    Zoom
+                  </span>
+                </button>
+              </div>
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
-              Enable{' '}
-              <strong className="text-ink">One-click iPhone access</strong> in
-              Mac Settings over Tailscale. The iOS 18+ companion connects
-              directly to your workspace server and mirrors your Mac sidebar’s
-              pins, sections, animated BotAvatarsKit avatars, live working
-              states, helpers, Fleet Todos, and inline Needs Attention
-              approvals—including 5-second Burst-Hold coalescing.
-            </p>
-            <p className="mt-4">
-              <a
-                href="https://github.com/conrader/swarmhub/blob/main/Apps/iOS/README.md#connect"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
-              >
-                iPhone connection instructions
-                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            </p>
           </section>
 
           {/* 6. #browser-box */}
@@ -702,6 +781,13 @@ export function SetupPage() {
       <DownloadBand
         secondaryHref="/features/"
         secondaryLabel="Explore features"
+      />
+
+      <ScreenLightbox
+        screens={ALL_SCREENS}
+        activeIndex={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        onSelect={setLightboxIndex}
       />
     </>
   );

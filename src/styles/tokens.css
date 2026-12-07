@@ -54,8 +54,8 @@
 
   --sh-ink: #ffffff;
   --sh-ink-secondary: #dcdcdc;
-  --sh-muted: #979797;
-  --sh-subtle: #8e8e93;
+  --sh-muted: #a1a1a6;
+  --sh-subtle: #98989d;
 
   --sh-line: rgba(255, 255, 255, 0.08);
   --sh-line-strong: rgba(255, 255, 255, 0.16);
@@ -123,8 +123,8 @@
 
   --sh-ink: #141414;
   --sh-ink-secondary: #3a3a3c;
-  --sh-muted: #6b6b70;
-  --sh-subtle: #5c5c63;
+  --sh-muted: #5c5c63;
+  --sh-subtle: #525259;
 
   --sh-line: rgba(20, 20, 20, 0.09);
   --sh-line-strong: rgba(20, 20, 20, 0.16);
@@ -208,6 +208,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
     background-color: var(--sh-bg);
     color: var(--sh-ink);
     font-family: var(--font-sans);
@@ -392,6 +393,12 @@
   background-size: 20px 20px;
 }
 
+/* High-contrast focus ring on matte pastel surfaces (avoids low-contrast blue on sky) */
+.pastel-card-surface :focus-visible {
+  outline: 2.5px solid #141414;
+  outline-offset: 2px;
+}
+
 /* Hero Line Stagger Reveal (immediate opacity for fast LCP) */
 @keyframes landing-hero-in {
   0% {
@@ -407,59 +414,6 @@
 .landing-hero-line {
   animation: landing-hero-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: var(--hero-delay, 0ms);
-}
-
-/* Subtle network pulse travel */
-@keyframes sh-pulse-dot {
-  0%, 100% {
-    opacity: 0.35;
-    transform: scale(0.9);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.18);
-  }
-}
-
-.sh-network-pulse {
-  animation: sh-pulse-dot 2.4s ease-in-out infinite;
-}
-
-/* Keyframes for React Bits primitives */
-@keyframes sh-shimmer {
-  0% {
-    background-position: 180% 0;
-  }
-  100% {
-    background-position: -180% 0;
-  }
-}
-
-@keyframes sh-star-orbit {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-.sh-shiny-text {
-  background-image: linear-gradient(
-    110deg,
-    var(--sh-muted) 25%,
-    var(--sh-ink) 50%,
-    var(--sh-muted) 75%
-  );
-  background-size: 240% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: sh-shimmer 4.5s linear infinite;
-}
-
-.sh-star-border-ring {
-  animation: sh-star-orbit 5.5s linear infinite;
 }
 
 /* Global reduced-motion enforcement */
@@ -479,16 +433,5 @@
     animation: none !important;
     transform: none !important;
     filter: none !important;
-  }
-
-  .sh-shiny-text {
-    animation: none;
-    background-image: none;
-    color: var(--sh-ink-secondary);
-  }
-
-  .sh-star-border-ring,
-  .sh-network-pulse {
-    animation: none !important;
   }
 }

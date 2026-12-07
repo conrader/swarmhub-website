@@ -76,7 +76,7 @@ export function SiteHeader({ activeRoute }: SiteHeaderProps) {
               href={releaseNotesUrl}
               data-release-notes=""
               data-version=""
-              className="hidden rounded-full border border-line bg-elevated/80 px-2 py-0.5 font-mono text-[10px] font-medium text-muted transition-colors hover:border-line-strong hover:text-ink lg:inline-flex"
+              className="font-mono-tabular hidden rounded-full border border-line bg-elevated/80 px-2 py-0.5 text-[10px] font-medium text-muted transition-colors hover:border-line-strong hover:text-ink lg:inline-flex"
               title="View release notes on GitHub"
             >
               {version}
@@ -103,7 +103,7 @@ export function SiteHeader({ activeRoute }: SiteHeaderProps) {
                 >
                   <span>{item.label}</span>
                   {item.id === 'github' && stars && (
-                    <span className="inline-flex items-center gap-0.5 rounded-full bg-elevated px-1.5 py-0.5 font-mono text-[10px] text-ink-secondary">
+                    <span className="font-mono-tabular inline-flex items-center gap-0.5 rounded-full bg-elevated px-1.5 py-0.5 text-[10px] text-ink-secondary">
                       <Star
                         className="h-2.5 w-2.5 text-amber"
                         aria-hidden="true"

@@ -26,7 +26,7 @@ During setup, “Bring my Grok bot” imports your bot’s instructions and pres
 
 ## Documentation & Routes
 
-- [SwarmHub](https://swarmhub.org/): Product overview, interactive workspace showcase, Browser Box spotlight, and Mac/iPhone screens.
+- [SwarmHub](https://swarmhub.org/): Product overview, real macOS & iPhone screenshots, Browser Box spotlight, and architecture.
 - [Features](https://swarmhub.org/features/): Browser Box, `v0.8.155`–`v0.8.162` release timeline, workflow matrix, and everyday controls.
 - [Setup guide](https://swarmhub.org/setup/): Installation, local Mac vs SSH server, 4 AI runtimes, one-click iPhone setup, Browser Box, updates, and build from source.
 - [SwarmHub vs Grok Bot](https://swarmhub.org/vs/grok-bot/): Pricing, runtimes, hosting, Browser Box, parallel worktree helpers, approvals, and migration.

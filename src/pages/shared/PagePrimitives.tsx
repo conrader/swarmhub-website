@@ -270,7 +270,6 @@ export function ThemeDiagram({
         <img
           src={src}
           alt={alt}
-          loading="lazy"
           decoding="async"
           className="mx-auto h-auto w-full max-w-4xl"
         />
@@ -296,7 +295,7 @@ export function ColorBlockDownloadGrid() {
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {/* 1. macOS App (.dmg) — Lavender #d6adf2 */}
       <article
-        className="pastel-card-surface flex flex-col justify-between rounded-[20px] p-6 transition-transform duration-200 hover:-translate-y-1"
+        className="pastel-card-surface flex min-w-0 flex-col justify-between rounded-[20px] p-6 transition-transform duration-200 hover:-translate-y-1"
         style={{ backgroundColor: 'var(--sh-pastel-lavender)' }}
       >
         <div>
@@ -332,7 +331,7 @@ export function ColorBlockDownloadGrid() {
 
       {/* 2. Homebrew Cask — Mint #61c985 */}
       <article
-        className="pastel-card-surface flex flex-col justify-between rounded-[20px] p-6 transition-transform duration-200 hover:-translate-y-1"
+        className="pastel-card-surface flex min-w-0 flex-col justify-between rounded-[20px] p-6 transition-transform duration-200 hover:-translate-y-1"
         style={{ backgroundColor: 'var(--sh-pastel-mint)' }}
       >
         <div>
@@ -387,7 +386,7 @@ export function ColorBlockDownloadGrid() {
 
       {/* 3. Linux SSH Host — Warm Gold #e3b866 */}
       <article
-        className="pastel-card-surface flex flex-col justify-between rounded-[20px] p-6 transition-transform duration-200 hover:-translate-y-1"
+        className="pastel-card-surface flex min-w-0 flex-col justify-between rounded-[20px] p-6 transition-transform duration-200 hover:-translate-y-1"
         style={{ backgroundColor: 'var(--sh-pastel-gold)' }}
       >
         <div>
@@ -396,7 +395,7 @@ export function ColorBlockDownloadGrid() {
               <Server className="h-4 w-4" aria-hidden="true" />
             </span>
             <span className="rounded-full border border-[#141414]/15 bg-[#141414]/8 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#141414]">
-              musl · 0.2.70
+              Linux · musl
             </span>
           </div>
           <h3 className="mt-5 text-xl font-semibold tracking-tight text-[#141414]">
@@ -424,7 +423,7 @@ export function ColorBlockDownloadGrid() {
 
       {/* 4. iPhone Companion — Sky #74b9ff */}
       <article
-        className="pastel-card-surface flex flex-col justify-between rounded-[20px] p-6 transition-transform duration-200 hover:-translate-y-1"
+        className="pastel-card-surface flex min-w-0 flex-col justify-between rounded-[20px] p-6 transition-transform duration-200 hover:-translate-y-1"
         style={{ backgroundColor: 'var(--sh-pastel-sky)' }}
       >
         <div>
@@ -475,19 +474,19 @@ export function DownloadBand({
     <section
       id="download"
       aria-labelledby="download-heading"
-      className="mx-auto max-w-6xl scroll-mt-24 px-4 py-20 sm:px-6 sm:py-28"
+      className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-22"
     >
       <div className="mx-auto mb-12 max-w-2xl text-center">
-        <span className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-card px-3.5 py-1 font-mono text-xs font-medium text-ink-secondary">
+        <p className="font-mono text-xs font-medium uppercase tracking-widest text-muted">
           $0 · Free forever · MIT open source
-        </span>
+        </p>
         <h2
           id="download-heading"
-          className="text-section-heading mt-4 text-ink"
+          className="text-section-heading mt-3 text-ink"
         >
           Install SwarmHub everywhere you work.
         </h2>
-        <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
+        <p className="mx-auto mt-4 max-w-[58ch] text-sm leading-relaxed text-muted sm:text-base">
           Bring your existing Claude Code, Codex, Antigravity CLI, or OpenCode
           subscriptions. Zero SwarmHub subscription fee, zero token markup.
         </p>
