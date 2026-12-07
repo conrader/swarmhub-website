@@ -140,7 +140,7 @@ export function WorkspaceShowcase({
 
   return (
     <div
-      className={`overflow-hidden rounded-2xl border border-line-strong bg-card ${className}`}
+      className={`overflow-hidden rounded-[20px] border border-line bg-card ${className}`}
       style={{ boxShadow: 'var(--sh-shadow-lg)' }}
     >
       {/* Persistent macOS Window Titlebar */}
@@ -154,8 +154,8 @@ export function WorkspaceShowcase({
           </div>
           <div className="flex items-center gap-2">
             <span className="text-xs font-semibold text-ink">SwarmHub</span>
-            <span className="hidden rounded-md border border-line bg-card px-1.5 py-0.5 font-mono text-[10px] text-muted sm:inline-block">
-              v0.8.161
+            <span className="hidden rounded-full border border-line bg-elevated px-2 py-0.5 font-mono text-[10px] text-muted sm:inline-block">
+              v0.8.162
             </span>
           </div>
         </div>

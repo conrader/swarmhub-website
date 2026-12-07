@@ -1,9 +1,18 @@
 import { useState } from 'react';
-import { Check, Copy, Star, Terminal } from 'lucide-react';
-import { DownloadButton } from '@/components/layout';
+import {
+  ArrowUpRight,
+  Check,
+  Copy,
+  Server,
+  Smartphone,
+  Star,
+  Terminal,
+} from 'lucide-react';
+import { AppleIcon, DownloadButton } from '@/components/layout';
 import { Magnet } from '@/components/reactbits';
 import { useReleases } from '@/lib/releases';
 import { useTheme } from '@/lib/theme';
+import { trackDownload } from '@/lib/stats';
 import { HOMEBREW_COMMAND, type RuntimeId } from '@/data/features';
 
 export function GitHubIcon({ className = 'h-4 w-4' }: { className?: string }) {
@@ -93,7 +102,7 @@ export function RuntimeIcon({
   );
 }
 
-function useCopyText(text: string) {
+export function useCopyText(text: string) {
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -102,7 +111,6 @@ function useCopyText(text: string) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Fallback for restricted clipboard contexts
       const textarea = document.createElement('textarea');
       textarea.value = text;
       textarea.setAttribute('readonly', '');
@@ -136,19 +144,19 @@ export function CopyCodeCard({
 
   return (
     <div
-      className={`overflow-hidden rounded-xl border border-line-strong bg-surface ${className}`}
+      className={`overflow-hidden rounded-[20px] border border-line bg-card ${className}`}
       style={{ boxShadow: 'var(--sh-shadow-sm)' }}
     >
-      <div className="flex items-center justify-between gap-3 border-b border-line px-3.5 py-2">
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted">
-          <Terminal className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+      <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-2.5">
+        <span className="inline-flex items-center gap-2 text-xs font-medium text-muted">
+          <Terminal className="h-3.5 w-3.5 text-ink-secondary" aria-hidden="true" />
           {label}
         </span>
         <button
           type="button"
           onClick={copy}
           aria-label={copied ? `Copied ${label}` : `Copy ${label}`}
-          className="inline-flex items-center gap-1.5 rounded-md border border-line-strong bg-card px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-card-hover"
+          className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-elevated px-3 py-1 text-xs font-medium text-ink transition-colors hover:bg-card-hover"
         >
           {copied ? (
             <>
@@ -163,7 +171,7 @@ export function CopyCodeCard({
           )}
         </button>
       </div>
-      <pre className="overflow-x-auto px-3.5 py-3 text-xs leading-relaxed text-ink sm:text-[13px]">
+      <pre className="overflow-x-auto bg-frame-inset/70 px-4 py-3.5 text-xs leading-relaxed text-ink sm:text-[13px]">
         <code>{code}</code>
       </pre>
       <span className="sr-only" aria-live="polite">
@@ -185,13 +193,13 @@ export function HomebrewChip({ className = '' }: { className?: string }) {
           ? 'Homebrew install command copied'
           : 'Copy Homebrew install command'
       }
-      className={`group inline-flex max-w-full items-center gap-2.5 rounded-xl border border-line-strong bg-surface px-3.5 py-2 text-left font-mono text-xs text-ink transition-colors hover:border-accent-border hover:bg-card ${className}`}
+      className={`group inline-flex max-w-full items-center gap-2.5 rounded-full border border-line-strong bg-card px-4 py-2 text-left font-mono text-xs text-ink transition-colors hover:border-line-strong hover:bg-card-hover ${className}`}
     >
-      <span className="select-none text-accent" aria-hidden="true">
+      <span className="select-none text-muted" aria-hidden="true">
         $
       </span>
       <code className="truncate text-ink-secondary">{HOMEBREW_COMMAND}</code>
-      <span className="ml-auto inline-flex shrink-0 items-center gap-1 rounded-md border border-line bg-card px-2 py-0.5 font-sans text-[11px] font-medium text-ink">
+      <span className="ml-auto inline-flex shrink-0 items-center gap-1 rounded-full border border-line bg-elevated px-2.5 py-0.5 font-sans text-[11px] font-medium text-ink">
         {copied ? (
           <>
             <Check className="h-3 w-3 text-sage" aria-hidden="true" />
@@ -217,29 +225,31 @@ export function HomebrewChip({ className = '' }: { className?: string }) {
 export function GitHubStarLink({
   className = '',
   withMagnet = false,
+  label = 'Star on GitHub',
 }: {
   className?: string;
   withMagnet?: boolean;
+  label?: string;
 }) {
   const { stars } = useReleases();
 
   const link = (
     <a
       href="https://github.com/conrader/swarmhub"
-      className={`inline-flex items-center gap-2 rounded-xl border border-line-strong bg-card px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-card-hover ${className}`}
+      className={`btn-pill-glass inline-flex items-center gap-2 px-5 py-3 text-sm ${className}`}
     >
       <GitHubIcon className="h-4 w-4 text-ink" />
-      <span>Star on GitHub</span>
+      <span>{label}</span>
       {stars && (
-        <span className="inline-flex items-center gap-1 rounded-md border border-line bg-surface px-1.5 py-0.5 font-mono text-xs text-ink-secondary">
+        <span className="inline-flex items-center gap-1 rounded-full border border-line bg-elevated/80 px-2 py-0.5 font-mono text-[11px] text-ink-secondary">
           <Star className="h-3 w-3 text-amber" aria-hidden="true" />
-          {stars}
+          {stars.replace(/\s+stars?$/i, '')}
         </span>
       )}
     </a>
   );
 
-  return withMagnet ? <Magnet maxPull={6}>{link}</Magnet> : link;
+  return withMagnet ? <Magnet maxPull={5}>{link}</Magnet> : link;
 }
 
 export function ThemeDiagram({
@@ -255,7 +265,7 @@ export function ThemeDiagram({
   const src = `/assets/diagrams/${name}-${theme}.svg`;
 
   return (
-    <figure className="overflow-hidden rounded-2xl border border-line bg-surface p-4 sm:p-6">
+    <figure className="overflow-hidden rounded-[20px] border border-line bg-card p-5 sm:p-6">
       <div className="overflow-x-auto">
         <img
           src={src}
@@ -266,11 +276,186 @@ export function ThemeDiagram({
         />
       </div>
       {caption && (
-        <figcaption className="mt-3 text-center text-xs text-muted">
+        <figcaption className="mt-4 text-center text-xs text-muted">
           {caption}
         </figcaption>
       )}
     </figure>
+  );
+}
+
+/**
+ * OpenBot-style 4-card Matte Pastel Color-Block Download & Install Grid.
+ * Every pastel surface is paired with crisp #141414 ink for WCAG AAA readability.
+ */
+export function ColorBlockDownloadGrid() {
+  const { downloadUrl, version } = useReleases();
+  const { copied, copy } = useCopyText(HOMEBREW_COMMAND);
+
+  return (
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* 1. macOS App (.dmg) — Lavender #d6adf2 */}
+      <article
+        className="pastel-card-surface flex flex-col justify-between rounded-[20px] p-6 transition-transform duration-200 hover:-translate-y-1"
+        style={{ backgroundColor: 'var(--sh-pastel-lavender)' }}
+      >
+        <div>
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#141414] text-white">
+              <AppleIcon className="h-4 w-4" />
+            </span>
+            <span className="rounded-full border border-[#141414]/15 bg-[#141414]/8 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#141414]">
+              {version}
+            </span>
+          </div>
+          <h3 className="mt-5 text-xl font-semibold tracking-tight text-[#141414]">
+            macOS App (.dmg)
+          </h3>
+          <p className="mt-2 text-sm leading-relaxed text-[#141414]/75">
+            Universal Apple Silicon &amp; Intel build for macOS 14+. Signed with
+            Developer ID and notarized by Apple.
+          </p>
+        </div>
+
+        <div className="mt-6 pt-2">
+          <a
+            href={downloadUrl}
+            data-download=""
+            onClick={() => trackDownload(version)}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#141414] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#262626]"
+          >
+            <AppleIcon className="h-4 w-4" />
+            <span data-download-label="">Download .dmg</span>
+          </a>
+        </div>
+      </article>
+
+      {/* 2. Homebrew Cask — Mint #61c985 */}
+      <article
+        className="pastel-card-surface flex flex-col justify-between rounded-[20px] p-6 transition-transform duration-200 hover:-translate-y-1"
+        style={{ backgroundColor: 'var(--sh-pastel-mint)' }}
+      >
+        <div>
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#141414] text-white">
+              <Terminal className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <span className="rounded-full border border-[#141414]/15 bg-[#141414]/8 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#141414]">
+              1-line CLI
+            </span>
+          </div>
+          <h3 className="mt-5 text-xl font-semibold tracking-tight text-[#141414]">
+            Homebrew Cask
+          </h3>
+          <p className="mt-2 text-sm leading-relaxed text-[#141414]/75">
+            Install and keep SwarmHub updated from Terminal with a single
+            Homebrew command.
+          </p>
+          <div className="mt-3 overflow-hidden rounded-xl border border-[#141414]/14 bg-[#141414]/10 px-3 py-2 font-mono text-[11px] text-[#141414]">
+            <code className="block truncate">{HOMEBREW_COMMAND}</code>
+          </div>
+        </div>
+
+        <div className="mt-5 pt-1">
+          <button
+            type="button"
+            onClick={copy}
+            aria-label={
+              copied
+                ? 'Homebrew command copied'
+                : 'Copy Homebrew install command'
+            }
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#141414] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#262626]"
+          >
+            {copied ? (
+              <>
+                <Check className="h-4 w-4 text-[#61c985]" aria-hidden="true" />
+                <span>Copied command</span>
+              </>
+            ) : (
+              <>
+                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Copy brew install</span>
+              </>
+            )}
+          </button>
+          <span className="sr-only" aria-live="polite">
+            {copied ? 'Homebrew command copied to clipboard' : ''}
+          </span>
+        </div>
+      </article>
+
+      {/* 3. Linux SSH Host — Warm Gold #e3b866 */}
+      <article
+        className="pastel-card-surface flex flex-col justify-between rounded-[20px] p-6 transition-transform duration-200 hover:-translate-y-1"
+        style={{ backgroundColor: 'var(--sh-pastel-gold)' }}
+      >
+        <div>
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#141414] text-white">
+              <Server className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <span className="rounded-full border border-[#141414]/15 bg-[#141414]/8 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#141414]">
+              musl · 0.2.70
+            </span>
+          </div>
+          <h3 className="mt-5 text-xl font-semibold tracking-tight text-[#141414]">
+            Linux SSH Host
+          </h3>
+          <p className="mt-2 text-sm leading-relaxed text-[#141414]/75">
+            Run headless{' '}
+            <code className="rounded bg-[#141414]/10 px-1 py-0.5 text-xs font-semibold text-[#141414]">
+              swarmhub-herdr
+            </code>{' '}
+            static musl binaries on always-on Linux or Mac SSH servers.
+          </p>
+        </div>
+
+        <div className="mt-6 pt-2">
+          <a
+            href="/setup/#connect"
+            className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#141414] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#262626]"
+          >
+            <span>Server setup guide</span>
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+      </article>
+
+      {/* 4. iPhone Companion — Sky #74b9ff */}
+      <article
+        className="pastel-card-surface flex flex-col justify-between rounded-[20px] p-6 transition-transform duration-200 hover:-translate-y-1"
+        style={{ backgroundColor: 'var(--sh-pastel-sky)' }}
+      >
+        <div>
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#141414] text-white">
+              <Smartphone className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <span className="rounded-full border border-[#141414]/15 bg-[#141414]/8 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#141414]">
+              iOS 18+
+            </span>
+          </div>
+          <h3 className="mt-5 text-xl font-semibold tracking-tight text-[#141414]">
+            iPhone Companion
+          </h3>
+          <p className="mt-2 text-sm leading-relaxed text-[#141414]/75">
+            Monitor bots, track Fleet Todos, approve Needs Attention cards, and
+            chat over Tailscale from anywhere.
+          </p>
+        </div>
+
+        <div className="mt-6 pt-2">
+          <a
+            href="/setup/#iphone"
+            className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#141414] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#262626]"
+          >
+            <span>Pair over Tailscale</span>
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+      </article>
+    </div>
   );
 }
 
@@ -290,81 +475,56 @@ export function DownloadBand({
     <section
       id="download"
       aria-labelledby="download-heading"
-      className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20"
+      className="mx-auto max-w-6xl scroll-mt-24 px-4 py-20 sm:px-6 sm:py-28"
     >
-      <div
-        className="relative overflow-hidden rounded-3xl border border-line-strong bg-surface p-6 sm:p-10"
-        style={{ boxShadow: 'var(--sh-shadow-md)' }}
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-0 h-64 w-80 rounded-full opacity-[0.09] blur-[90px] dark:opacity-[0.16]"
-          style={{
-            background:
-              'radial-gradient(circle, #5b93ff 0%, rgba(62, 207, 142, 0.5) 60%, transparent 75%)',
-          }}
-        />
-        <div className="relative z-10 grid gap-8 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-7">
-            <div className="mb-3 inline-flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center rounded-full border border-accent-border bg-accent-soft px-3 py-1 font-mono text-xs font-semibold text-accent">
-                $0 · Free forever
-              </span>
-              <span className="inline-flex items-center rounded-full border border-line-strong bg-card px-3 py-1 text-xs font-medium text-ink-secondary">
-                MIT open source
-              </span>
-            </div>
-            <h2
-              id="download-heading"
-              className="text-heading text-2xl text-ink sm:text-3xl"
-            >
-              Download SwarmHub for Mac
-            </h2>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
-              Use your own login or API key for Claude Code, Codex, Antigravity
-              CLI (beta), or OpenCode. Your provider handles billing—SwarmHub
-              charges no subscription fee and no token markup.
-            </p>
-            <p
-              data-release-detail=""
-              className="mt-4 font-mono text-xs text-ink-secondary"
-            >
-              {detail}
-            </p>
-            {showInstallInstructions && (
-              <p className="mt-1.5 text-xs text-muted">
-                <span data-install-instructions="">{installInstructions}</span>{' '}
-                Signed with Developer ID and notarized by Apple.{' '}
-                <a
-                  href={releaseNotesUrl}
-                  data-release-notes=""
-                  className="font-medium text-accent underline decoration-accent/40 hover:decoration-accent"
-                >
-                  Release notes ({version})
-                </a>
-                .
-              </p>
-            )}
-          </div>
+      <div className="mx-auto mb-12 max-w-2xl text-center">
+        <span className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-card px-3.5 py-1 font-mono text-xs font-medium text-ink-secondary">
+          $0 · Free forever · MIT open source
+        </span>
+        <h2
+          id="download-heading"
+          className="text-section-heading mt-4 text-ink"
+        >
+          Install SwarmHub everywhere you work.
+        </h2>
+        <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
+          Bring your existing Claude Code, Codex, Antigravity CLI, or OpenCode
+          subscriptions. Zero SwarmHub subscription fee, zero token markup.
+        </p>
+      </div>
 
-          <div className="flex flex-col gap-4 lg:col-span-5">
-            <div className="flex flex-wrap items-center gap-3">
-              <DownloadButton variant="primary" />
+      <ColorBlockDownloadGrid />
+
+      <div className="mt-8 flex flex-col items-center justify-between gap-4 rounded-[20px] border border-line bg-card px-5 py-4 sm:flex-row">
+        <div className="text-center sm:text-left">
+          <p
+            data-release-detail=""
+            className="font-mono text-xs text-ink-secondary"
+          >
+            {detail}
+          </p>
+          {showInstallInstructions && (
+            <p className="mt-1 text-xs text-muted">
+              <span data-install-instructions="">{installInstructions}</span>{' '}
               <a
-                href={secondaryHref}
-                className="inline-flex items-center justify-center rounded-xl border border-line-strong bg-card px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-card-hover"
+                href={releaseNotesUrl}
+                data-release-notes=""
+                className="font-medium text-accent hover:underline"
               >
-                {secondaryLabel}
+                Release notes ({version})
               </a>
-            </div>
-            <CopyCodeCard
-              label="Install with Homebrew"
-              code={HOMEBREW_COMMAND}
-            />
-            <div className="flex flex-wrap items-center gap-3">
-              <GitHubStarLink className="w-full justify-center sm:w-auto" />
-            </div>
-          </div>
+            </p>
+          )}
+        </div>
+
+        <div className="flex flex-wrap items-center justify-center gap-2.5">
+          <a
+            href={secondaryHref}
+            className="btn-pill-glass inline-flex items-center justify-center px-4 py-2 text-xs font-medium"
+          >
+            {secondaryLabel}
+          </a>
+          <DownloadButton variant="compact" label={`Download ${version}`} />
         </div>
       </div>
     </section>

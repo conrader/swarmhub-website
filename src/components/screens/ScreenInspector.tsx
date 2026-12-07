@@ -199,8 +199,8 @@ export function ScreenInspector({ className = '' }: ScreenInspectorProps) {
 
   return (
     <div
-      className={`overflow-hidden rounded-2xl border border-line-strong bg-card ${className}`}
-      style={{ boxShadow: 'var(--sh-shadow-lg)' }}
+      className={`overflow-hidden rounded-[20px] border border-line bg-card ${className}`}
+      style={{ boxShadow: 'var(--sh-shadow-md)' }}
     >
       {/* Inspector Bar: Platform Switcher + Inline Synchronized Dark/Light Toggle */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-surface px-4 py-3">
@@ -227,7 +227,7 @@ export function ScreenInspector({ className = '' }: ScreenInspectorProps) {
                 ? 'Switch screenshots and site to light theme'
                 : 'Switch screenshots and site to dark theme'
             }
-            className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-card px-2.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-line-strong"
+            className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-line-strong"
           >
             {theme === 'dark' ? (
               <>
@@ -246,7 +246,7 @@ export function ScreenInspector({ className = '' }: ScreenInspectorProps) {
             type="button"
             onClick={() => setLightboxOpen(true)}
             aria-label={`Open full-size lightbox for ${activeScreen.title}`}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong bg-elevated px-2.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-accent-border"
+            className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-elevated px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-accent-border"
           >
             <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
             <span className="hidden sm:inline">Inspect</span>

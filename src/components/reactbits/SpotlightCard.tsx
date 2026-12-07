@@ -9,8 +9,8 @@ export interface SpotlightCardProps {
 }
 
 /**
- * Cursor-tracking radial spotlight card calibrated for Dark (#16161b) and Light (#ffffff).
- * Disables dynamic tracking under prefers-reduced-motion.
+ * Tactile 20px-radius card calibrated for Warm Charcoal (#212121) and Light (#ffffff).
+ * Subtle neutral cursor sheen; disables dynamic tracking under prefers-reduced-motion.
  */
 export function SpotlightCard({
   children,
@@ -38,7 +38,7 @@ export function SpotlightCard({
       onMouseMove={handleMouseMove}
       onMouseEnter={() => !prefersReducedMotion && setVisible(true)}
       onMouseLeave={() => setVisible(false)}
-      className={`group relative overflow-hidden rounded-2xl border border-line bg-card transition-colors duration-200 hover:border-line-strong ${className}`}
+      className={`group relative overflow-hidden rounded-[20px] border border-line bg-card transition-colors duration-200 hover:border-line-strong ${className}`}
       style={{ boxShadow: 'var(--sh-shadow-sm)' }}
     >
       {!prefersReducedMotion && (

@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 import { useReleases } from '@/lib/releases';
 import { trackDownload } from '@/lib/stats';
-import { Magnet, StarBorder } from '@/components/reactbits';
+import { Magnet } from '@/components/reactbits';
 
 export interface DownloadButtonProps {
-  variant?: 'primary' | 'secondary' | 'compact';
+  variant?: 'primary' | 'secondary' | 'compact' | 'pastel';
   label?: string;
   showIcon?: boolean;
   withStarBorder?: boolean;
@@ -27,34 +27,33 @@ export function AppleIcon({ className = 'h-4 w-4' }: { className?: string }) {
 }
 
 /**
- * Dynamic Mac download CTA wired to useReleases() and cookieless trackDownload().
+ * Dynamic Mac download pill CTA wired to useReleases() and cookieless trackDownload().
  */
 export function DownloadButton({
   variant = 'primary',
   label = 'Download for Mac',
   showIcon = true,
-  withStarBorder,
-  withMagnet,
+  withMagnet = false,
   className = '',
   children,
 }: DownloadButtonProps) {
   const { downloadUrl, version } = useReleases();
-  const useBorder = withStarBorder ?? variant === 'primary';
-  const useMagnet = withMagnet ?? variant === 'primary';
 
   const variantClasses =
     variant === 'primary'
-      ? 'bg-accent text-accent-ink hover:bg-accent-hover px-5 py-2.5 text-sm font-semibold rounded-[11px]'
+      ? 'btn-pill-primary px-6 py-3 text-sm'
       : variant === 'compact'
-        ? 'bg-accent text-accent-ink hover:bg-accent-hover px-3.5 py-1.5 text-xs font-semibold rounded-lg'
-        : 'border border-line-strong bg-card text-ink hover:bg-card-hover px-4 py-2.5 text-sm font-medium rounded-xl';
+        ? 'btn-pill-primary px-4 py-1.5 text-xs'
+        : variant === 'pastel'
+          ? 'rounded-full bg-[#141414] px-5 py-2.5 text-sm font-semibold text-white transition-all duration-150 hover:bg-[#262626] hover:-translate-y-px'
+          : 'btn-pill-glass px-5 py-2.5 text-sm';
 
   const link = (
     <a
       href={downloadUrl}
       data-download=""
       onClick={() => trackDownload(version)}
-      className={`inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors duration-150 ${variantClasses} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 whitespace-nowrap ${variantClasses} ${className}`}
     >
       {showIcon && (
         <AppleIcon className={variant === 'compact' ? 'h-3.5 w-3.5' : 'h-4 w-4'} />
@@ -63,11 +62,5 @@ export function DownloadButton({
     </a>
   );
 
-  const bordered = useBorder ? (
-    <StarBorder roundedClassName="rounded-xl">{link}</StarBorder>
-  ) : (
-    link
-  );
-
-  return useMagnet ? <Magnet maxPull={6}>{bordered}</Magnet> : bordered;
+  return withMagnet ? <Magnet maxPull={5}>{link}</Magnet> : link;
 }

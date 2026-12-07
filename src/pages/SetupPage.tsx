@@ -7,11 +7,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { DownloadButton } from '@/components/layout';
-import {
-  AuroraBackdrop,
-  BlurText,
-  SpotlightCard,
-} from '@/components/reactbits';
+import { AuroraBackdrop, SpotlightCard } from '@/components/reactbits';
 import {
   AI_RUNTIMES,
   BROWSER_BOX_ENABLE_COMMAND,
@@ -44,15 +40,18 @@ const TOC_ITEMS = [
 const COMPATIBILITY_ROWS = [
   {
     component: 'Desktop app',
-    supported: 'Apple silicon or Intel Mac, macOS 14 or later (Universal, signed & notarized)',
+    supported:
+      'Apple silicon or Intel Mac, macOS 14 or later (Universal, signed & notarized)',
   },
   {
     component: 'iPhone companion',
-    supported: 'iOS 18 or later over Tailscale (one-click pairing from Mac Settings)',
+    supported:
+      'iOS 18 or later over Tailscale (one-click pairing from Mac Settings)',
   },
   {
     component: 'Workspace service',
-    supported: 'Apple silicon or Intel macOS, or x86_64 Linux (local 127.0.0.1:8787 or SSH)',
+    supported:
+      'Apple silicon or Intel macOS, or x86_64 Linux (local 127.0.0.1:8787 or SSH)',
   },
   {
     component: 'Browser & alerts',
@@ -97,17 +96,15 @@ export function SetupPage() {
     <>
       {/* ==================== PAGE HEADER ==================== */}
       <AuroraBackdrop className="border-b border-line">
-        <section className="mx-auto max-w-6xl px-4 pt-14 pb-12 sm:px-6 sm:pt-18 sm:pb-14">
-          <div className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface/90 px-3.5 py-1 font-mono text-xs font-medium text-ink-secondary">
-            <Wrench className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+        <section className="mx-auto max-w-6xl px-4 pt-16 pb-14 sm:px-6 sm:pt-24 sm:pb-16">
+          <div className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-card px-4 py-1.5 font-mono text-xs font-medium text-ink-secondary">
+            <Wrench className="h-3.5 w-3.5 text-ink" aria-hidden="true" />
             Setup guide · {version}
           </div>
-          <BlurText
-            as="h1"
-            text="Set up SwarmHub in minutes."
-            className="text-display mt-5 max-w-3xl text-3xl text-ink sm:text-5xl"
-          />
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+          <h1 className="text-display mt-6 max-w-3xl text-4xl text-ink sm:text-5xl lg:text-6xl">
+            Set up SwarmHub in minutes.
+          </h1>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
             Install the signed macOS 14+ app, choose your Mac or an SSH server,
             connect your AI runtimes, and enable Browser Box or one-click iPhone
             access.
@@ -116,15 +113,15 @@ export function SetupPage() {
           {/* Compact mobile jump nav */}
           <nav
             aria-label="Setup sections (mobile)"
-            className="mt-6 flex gap-2 overflow-x-auto pb-1 lg:hidden"
+            className="mt-7 flex gap-2 overflow-x-auto pb-1 lg:hidden"
           >
             {TOC_ITEMS.map((item) => (
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className={`shrink-0 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+                className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
                   activeId === item.id
-                    ? 'border-accent-border bg-accent-soft text-accent'
+                    ? 'border-line-strong bg-ink text-canvas'
                     : 'border-line-strong bg-card text-ink-secondary hover:text-ink'
                 }`}
               >
@@ -136,14 +133,14 @@ export function SetupPage() {
       </AuroraBackdrop>
 
       {/* ==================== STICKY TOC + GUIDE CONTENT ==================== */}
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:grid lg:grid-cols-12 lg:gap-10 lg:py-16">
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:grid lg:grid-cols-12 lg:gap-10 lg:py-20">
         {/* Desktop sticky sidebar TOC */}
         <aside className="hidden lg:col-span-3 lg:block">
           <nav
             aria-label="On this page"
-            className="sticky top-24 rounded-2xl border border-line bg-surface p-4"
+            className="sticky top-24 rounded-[20px] border border-line bg-card p-4"
           >
-            <p className="mb-3 px-2.5 font-mono text-xs font-semibold uppercase tracking-wider text-muted">
+            <p className="mb-3 px-3 font-mono text-xs font-semibold uppercase tracking-wider text-muted">
               On this page
             </p>
             <ul className="space-y-1">
@@ -154,10 +151,10 @@ export function SetupPage() {
                     <a
                       href={`#${item.id}`}
                       aria-current={isActive ? 'true' : undefined}
-                      className={`block rounded-lg px-2.5 py-1.5 text-sm transition-colors ${
+                      className={`block rounded-full px-3 py-1.5 text-sm transition-colors ${
                         isActive
-                          ? 'bg-accent-soft font-semibold text-accent'
-                          : 'text-muted hover:bg-card hover:text-ink'
+                          ? 'bg-card-hover font-semibold text-ink'
+                          : 'text-muted hover:bg-elevated/60 hover:text-ink'
                       }`}
                     >
                       {item.label}
@@ -187,7 +184,7 @@ export function SetupPage() {
               <a
                 href={releaseNotesUrl}
                 data-release-notes=""
-                className="inline-flex items-center gap-1.5 rounded-xl border border-line-strong bg-card px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-card-hover"
+                className="btn-pill-glass inline-flex items-center gap-1.5 px-5 py-3 text-sm"
               >
                 Release notes ({version})
                 <ExternalLink
@@ -226,7 +223,7 @@ export function SetupPage() {
             </h2>
             <div className="mt-6 grid gap-6 md:grid-cols-12 md:items-start">
               <div className="space-y-4 md:col-span-7">
-                <div className="rounded-2xl border border-line bg-card p-5">
+                <div className="rounded-[20px] border border-line bg-card p-6">
                   <h3 className="text-base font-semibold text-ink">
                     On this Mac
                   </h3>
@@ -241,7 +238,7 @@ export function SetupPage() {
                     . Keep your Mac awake for scheduled work.
                   </p>
                 </div>
-                <div className="rounded-2xl border border-line bg-card p-5">
+                <div className="rounded-[20px] border border-line bg-card p-6">
                   <h3 className="text-base font-semibold text-ink">
                     On an SSH server (always-on)
                   </h3>
@@ -265,7 +262,7 @@ export function SetupPage() {
                 </div>
               </div>
 
-              <div className="overflow-hidden rounded-2xl border border-line bg-surface p-2 md:col-span-5">
+              <div className="overflow-hidden rounded-[22px] border border-line-strong bg-frame p-2 md:col-span-5">
                 <img
                   src={`/assets/screens/${theme}/setup-where.webp`}
                   width={1240}
@@ -273,7 +270,7 @@ export function SetupPage() {
                   loading="lazy"
                   decoding="async"
                   alt="SwarmHub setup window asking where bots should run: This Mac, A server, or Advanced."
-                  className="h-auto w-full rounded-xl"
+                  className="h-auto w-full rounded-[16px]"
                 />
               </div>
             </div>
@@ -298,21 +295,21 @@ export function SetupPage() {
 
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               {AI_RUNTIMES.map((rt) => (
-                <SpotlightCard key={rt.id} as="article" className="p-5">
+                <SpotlightCard key={rt.id} as="article" className="p-6">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5 text-ink">
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line-strong bg-surface text-accent">
+                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-elevated text-ink">
                         <RuntimeIcon id={rt.id} className="h-4 w-4" />
                       </span>
                       <h3 className="text-base font-semibold">{rt.name}</h3>
                     </div>
                     {rt.badge && (
-                      <span className="rounded-md border border-accent-border bg-accent-soft px-2 py-0.5 font-mono text-[11px] font-semibold text-accent">
+                      <span className="rounded-full bg-pastel-lavender px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#141414]">
                         {rt.badge}
                       </span>
                     )}
                   </div>
-                  <p className="mt-2 font-mono text-xs text-ink-secondary">
+                  <p className="mt-2.5 font-mono text-xs text-ink-secondary">
                     {rt.tagline}
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -354,12 +351,15 @@ export function SetupPage() {
                   with every bot, and can create new specialist bots as your
                   workflow grows.
                 </p>
-                <div className="rounded-2xl border border-accent-border bg-accent-soft/60 p-5">
-                  <h3 className="text-sm font-semibold text-ink">
+                <div
+                  className="pastel-card-surface rounded-[20px] p-5"
+                  style={{ backgroundColor: 'var(--sh-pastel-lavender)' }}
+                >
+                  <h3 className="text-sm font-semibold text-[#141414]">
                     Moving from Grok Bot?
                   </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
-                    Choose <strong className="text-ink">Bring my Grok bot</strong>{' '}
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#141414]/78">
+                    Choose <strong className="text-[#141414]">Bring my Grok bot</strong>{' '}
                     during setup. SwarmHub imports its instructions and
                     preserves available local chat history as a readable archive
                     on your Mac with automatic secret filtering and
@@ -367,15 +367,15 @@ export function SetupPage() {
                   </p>
                   <a
                     href="/vs/grok-bot/"
-                    className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline"
+                    className="mt-3.5 inline-flex items-center gap-1.5 rounded-full bg-[#141414] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#262626]"
                   >
                     Compare SwarmHub vs Grok Bot
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 </div>
               </div>
 
-              <div className="overflow-hidden rounded-2xl border border-line bg-surface p-2 md:col-span-5">
+              <div className="overflow-hidden rounded-[22px] border border-line-strong bg-frame p-2 md:col-span-5">
                 <img
                   src={`/assets/screens/${theme}/setup-main-bot.webp`}
                   width={1240}
@@ -383,7 +383,7 @@ export function SetupPage() {
                   loading="lazy"
                   decoding="async"
                   alt="SwarmHub setup screen configuring Jarvis, the main bot, its AI runtime, and model."
-                  className="h-auto w-full rounded-xl"
+                  className="h-auto w-full rounded-[16px]"
                 />
               </div>
             </div>
@@ -394,16 +394,15 @@ export function SetupPage() {
             id="iphone"
             className="scroll-mt-24 border-t border-line pt-12"
           >
-            <div className="flex items-center gap-2.5">
-              <Smartphone
-                className="h-5 w-5 text-accent"
-                aria-hidden="true"
-              />
+            <div className="flex items-center gap-3">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-pastel-sky text-[#141414]">
+                <Smartphone className="h-4 w-4" aria-hidden="true" />
+              </span>
               <h2 className="text-heading text-2xl text-ink sm:text-3xl">
                 Connect your iPhone
               </h2>
             </div>
-            <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+            <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
               Enable{' '}
               <strong className="text-ink">One-click iPhone access</strong> in
               Mac Settings over Tailscale. The iOS 18+ companion connects
@@ -559,13 +558,13 @@ export function SetupPage() {
             <h2 className="text-heading text-2xl text-ink sm:text-3xl">
               Platform compatibility
             </h2>
-            <div className="mt-5 overflow-x-auto rounded-2xl border border-line bg-card">
+            <div className="mt-5 overflow-x-auto rounded-[20px] border border-line bg-card">
               <table className="w-full min-w-[480px] border-collapse text-left text-sm">
                 <caption className="sr-only">
                   SwarmHub platform compatibility matrix
                 </caption>
                 <thead>
-                  <tr className="border-b border-line bg-surface">
+                  <tr className="border-b border-line bg-elevated/60">
                     <th
                       scope="col"
                       className="px-5 py-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-muted"
@@ -608,28 +607,28 @@ export function SetupPage() {
               How the pieces fit
             </h2>
             <div
-              className="mt-5 flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-surface px-4 py-3 font-mono text-xs text-ink"
+              className="mt-5 flex flex-wrap items-center gap-2 rounded-[20px] border border-line bg-card px-4 py-3.5 font-mono text-xs text-ink"
               aria-label="Message flow"
             >
-              <span className="rounded-lg border border-line-strong bg-card px-2.5 py-1">
+              <span className="rounded-full border border-line-strong bg-elevated px-3 py-1">
                 SwarmHub Mac / iPhone
               </span>
-              <span className="text-accent" aria-hidden="true">
+              <span className="text-muted" aria-hidden="true">
                 →
               </span>
-              <span className="rounded-lg border border-line-strong bg-card px-2.5 py-1">
+              <span className="rounded-full border border-line-strong bg-elevated px-3 py-1">
                 Local / SSH / Tailscale
               </span>
-              <span className="text-accent" aria-hidden="true">
+              <span className="text-muted" aria-hidden="true">
                 →
               </span>
-              <span className="rounded-lg border border-line-strong bg-card px-2.5 py-1">
+              <span className="rounded-full border border-line-strong bg-elevated px-3 py-1">
                 Herdr Core &amp; Workspace
               </span>
-              <span className="text-accent" aria-hidden="true">
+              <span className="text-muted" aria-hidden="true">
                 →
               </span>
-              <span className="rounded-lg border border-line-strong bg-card px-2.5 py-1">
+              <span className="rounded-full border border-line-strong bg-elevated px-3 py-1">
                 Your Agent CLI
               </span>
             </div>
@@ -667,13 +666,15 @@ export function SetupPage() {
             id="build"
             className="scroll-mt-24 border-t border-line pt-12"
           >
-            <div className="flex items-center gap-2.5">
-              <Terminal className="h-5 w-5 text-accent" aria-hidden="true" />
+            <div className="flex items-center gap-3">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-pastel-gold text-[#141414]">
+                <Terminal className="h-4 w-4" aria-hidden="true" />
+              </span>
               <h2 className="text-heading text-2xl text-ink sm:text-3xl">
                 Build from source
               </h2>
             </div>
-            <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+            <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
               On a Mac with Xcode and Swift 6, clone the repository (or check
               out any release tag) and run the local build script.
             </p>

@@ -6,17 +6,21 @@ export function SiteFooter() {
   const { releaseNotesUrl, version } = useReleases();
 
   return (
-    <footer className="mt-20 border-t border-line bg-surface/60">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <footer className="mt-24 border-t border-line bg-frame-inset/70">
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand & Open Source note */}
-          <div className="space-y-3">
+          <div className="space-y-3.5">
             <a
               href="/"
-              className="inline-flex items-center gap-2.5 text-sm font-semibold text-ink"
+              className="inline-flex items-center gap-2.5 text-sm font-semibold tracking-tight text-ink"
             >
               <img
-                src={theme === 'light' ? '/assets/icon-light.svg' : '/assets/icon-dark.svg'}
+                src={
+                  theme === 'light'
+                    ? '/assets/icon-light.svg'
+                    : '/assets/icon-dark.svg'
+                }
                 alt=""
                 width={20}
                 height={20}
@@ -25,7 +29,8 @@ export function SiteFooter() {
               <span>SwarmHub</span>
             </a>
             <p className="text-xs leading-relaxed text-muted">
-              Open-source native Mac &amp; iPhone app for AI agent teams. Free forever under the{' '}
+              Open-source native Mac &amp; iPhone app for AI agent teams. Free
+              forever under the{' '}
               <a
                 href="https://github.com/conrader/swarmhub/blob/main/LICENSE"
                 className="text-ink-secondary underline decoration-line-strong hover:text-ink"
@@ -51,24 +56,30 @@ export function SiteFooter() {
             <h2 className="text-xs font-semibold uppercase tracking-wider text-ink">
               Product
             </h2>
-            <ul className="mt-3 space-y-2 text-sm text-muted">
+            <ul className="mt-3.5 space-y-2.5 text-sm text-muted">
               <li>
-                <a href="/features/" className="hover:text-ink">
+                <a href="/features/" className="transition-colors hover:text-ink">
                   Features
                 </a>
               </li>
               <li>
-                <a href="/features/#browser-box" className="hover:text-ink">
+                <a
+                  href="/features/#browser-box"
+                  className="transition-colors hover:text-ink"
+                >
                   Browser Box
                 </a>
               </li>
               <li>
-                <a href="/setup/" className="hover:text-ink">
+                <a href="/setup/" className="transition-colors hover:text-ink">
                   Setup guide
                 </a>
               </li>
               <li>
-                <a href="/vs/grok-bot/" className="hover:text-ink">
+                <a
+                  href="/vs/grok-bot/"
+                  className="transition-colors hover:text-ink"
+                >
                   SwarmHub vs Grok Bot
                 </a>
               </li>
@@ -80,11 +91,11 @@ export function SiteFooter() {
             <h2 className="text-xs font-semibold uppercase tracking-wider text-ink">
               Documentation
             </h2>
-            <ul className="mt-3 space-y-2 text-sm text-muted">
+            <ul className="mt-3.5 space-y-2.5 text-sm text-muted">
               <li>
                 <a
                   href="https://github.com/conrader/swarmhub/blob/main/docs/guide.md"
-                  className="hover:text-ink"
+                  className="transition-colors hover:text-ink"
                 >
                   User guide
                 </a>
@@ -92,7 +103,7 @@ export function SiteFooter() {
               <li>
                 <a
                   href="https://github.com/conrader/swarmhub/blob/main/docs/architecture.md"
-                  className="hover:text-ink"
+                  className="transition-colors hover:text-ink"
                 >
                   Architecture
                 </a>
@@ -100,7 +111,7 @@ export function SiteFooter() {
               <li>
                 <a
                   href="https://github.com/conrader/swarmhub/blob/main/docs/approvals.md"
-                  className="hover:text-ink"
+                  className="transition-colors hover:text-ink"
                 >
                   Approvals &amp; autonomy
                 </a>
@@ -109,7 +120,7 @@ export function SiteFooter() {
                 <a
                   href={releaseNotesUrl}
                   data-release-notes=""
-                  className="hover:text-ink"
+                  className="transition-colors hover:text-ink"
                 >
                   Releases
                 </a>
@@ -122,11 +133,11 @@ export function SiteFooter() {
             <h2 className="text-xs font-semibold uppercase tracking-wider text-ink">
               Open Source &amp; Privacy
             </h2>
-            <ul className="mt-3 space-y-2 text-sm text-muted">
+            <ul className="mt-3.5 space-y-2.5 text-sm text-muted">
               <li>
                 <a
                   href="https://github.com/conrader/swarmhub"
-                  className="hover:text-ink"
+                  className="transition-colors hover:text-ink"
                 >
                   GitHub repository
                 </a>
@@ -134,20 +145,23 @@ export function SiteFooter() {
               <li>
                 <a
                   href="https://github.com/conrader/swarmhub/issues"
-                  className="hover:text-ink"
+                  className="transition-colors hover:text-ink"
                 >
                   Issues &amp; feedback
                 </a>
               </li>
               <li>
-                <a href="/#open-source" className="hover:text-ink">
+                <a
+                  href="/#open-source"
+                  className="transition-colors hover:text-ink"
+                >
                   Cookieless privacy &amp; stats
                 </a>
               </li>
               <li>
                 <a
                   href="https://github.com/conrader/swarmhub/blob/main/LICENSE"
-                  className="hover:text-ink"
+                  className="transition-colors hover:text-ink"
                 >
                   MIT license
                 </a>
@@ -156,7 +170,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-line pt-6 text-xs text-subtle sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-line pt-6 text-xs text-subtle sm:flex-row sm:items-center">
           <p>
             SwarmHub · MIT Open Source · Avatars inspired by{' '}
             <a
