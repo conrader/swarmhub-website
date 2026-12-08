@@ -4,7 +4,14 @@ import { useTheme } from '@/lib/theme';
 import { useReleases } from '@/lib/releases';
 import { DownloadButton } from './DownloadButton';
 
-export type NavRouteId = 'home' | 'features' | 'setup' | 'vs-grok-bot' | 'not-found';
+export type NavRouteId =
+  | 'home'
+  | 'features'
+  | 'setup'
+  | 'vs-grok-bot'
+  | 'privacy'
+  | 'terms'
+  | 'not-found';
 
 export interface SiteHeaderProps {
   activeRoute: NavRouteId;

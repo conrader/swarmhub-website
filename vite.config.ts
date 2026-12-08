@@ -21,6 +21,8 @@ export default defineConfig({
         features: resolve(__dirname, 'features/index.html'),
         setup: resolve(__dirname, 'setup/index.html'),
         vsGrokBot: resolve(__dirname, 'vs/grok-bot/index.html'),
+        privacy: resolve(__dirname, 'privacy/index.html'),
+        terms: resolve(__dirname, 'terms/index.html'),
         notFound: resolve(__dirname, '404.html'),
       },
     },

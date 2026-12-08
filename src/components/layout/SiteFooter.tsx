@@ -152,10 +152,18 @@ export function SiteFooter() {
               </li>
               <li>
                 <a
-                  href="/#open-source"
+                  href="/privacy/"
                   className="transition-colors hover:text-ink"
                 >
-                  Cookieless privacy &amp; stats
+                  Privacy policy
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/terms/"
+                  className="transition-colors hover:text-ink"
+                >
+                  Terms of service
                 </a>
               </li>
               <li>
