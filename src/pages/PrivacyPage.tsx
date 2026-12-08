@@ -15,8 +15,18 @@ const PRIVACY_SECTIONS: LegalSection[] = [
       <>
         SwarmHub (including the <strong className="font-medium text-ink">swarmhub.org</strong>{' '}
         website, the SwarmHub macOS and iOS apps, and the SwarmHub workspace server) is
-        published by <strong className="font-medium text-ink">DMT sp. z o.o.</strong>{' '}
+        published by{' '}
+        <strong className="font-medium text-ink">
+          DMT SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ (DMT sp. z o.o.)
+        </strong>{' '}
         (Konrad Sierzputowski).
+      </>,
+      <>
+        Registered office: ul. Budowlanych 1A, 62-081 Baranowo, Poland
+        <br />
+        <span className="font-mono text-xs text-ink-secondary sm:text-sm">
+          KRS: 0000836521 | NIP: 7812007881 | REGON: 385877414
+        </span>
       </>,
       <>
         For privacy questions, data requests, or security reports, email{' '}
