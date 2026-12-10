@@ -266,6 +266,7 @@
 .home-text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 .home-install {
+  position: relative;
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
@@ -275,6 +276,8 @@
   border-radius: 20px;
   background: var(--sh-card);
 }
+
+.home-install > .home-anchor { position: absolute; inset: 0 auto auto 0; }
 
 .home-install h2 { margin: 0; font-size: clamp(25px, 3vw, 38px); text-wrap: pretty; }
 .home-install p { margin-top: 8px; max-width: 55ch; color: var(--sh-muted); }

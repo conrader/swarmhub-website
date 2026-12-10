@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowRight, Bell, CalendarDays, Check, Clipboard, ClipboardList, Megaphone, MessageSquare } from 'lucide-react';
 import { DownloadButton } from '@/components/layout';
 import './home.css';
@@ -16,13 +16,8 @@ const helpers = [
 
 type Day = 'Tuesday' | 'Wednesday';
 
-function VenueDemo() {
-  const [day, setDay] = useState<Day | null>(null);
+function ReplyDraft({ draft }: { draft: string }) {
   const [copyStatus, setCopyStatus] = useState('');
-  const venue = day === 'Tuesday' ? venues[0] : venues[1];
-  const draft = day
-    ? `Hi ${venue.name} team, could you hold ${day} for our 30-person workshop at the quoted rate of ${venue.price}? Please confirm the step-free entrance and let us know how long you can hold the date. Thanks!`
-    : '';
 
   async function copyDraft() {
     try {
@@ -32,6 +27,23 @@ function VenueDemo() {
       setCopyStatus('Select the draft text to copy it manually.');
     }
   }
+
+  return (
+    <div className="demo-draft">
+      <h4>Reply draft for your review</h4>
+      <p>{draft}</p>
+      <button type="button" onClick={copyDraft}><Clipboard size={16} aria-hidden="true" /> Copy draft</button>
+      <span role="status">{copyStatus}</span>
+    </div>
+  );
+}
+
+function VenueDemo() {
+  const [day, setDay] = useState<Day | null>(null);
+  const venue = day === 'Tuesday' ? venues[0] : venues[1];
+  const draft = day
+    ? `Hi ${venue.name} team, could you hold ${day} for our 30-person workshop at the quoted rate of ${venue.price}? Please confirm the step-free entrance and let us know how long you can hold the date. Thanks!`
+    : '';
 
   return (
     <section className="venue-demo home-width" id="how-it-works" aria-labelledby="demo-heading" tabIndex={-1}>
@@ -93,7 +105,7 @@ function VenueDemo() {
               <div className="demo-options">
                 {(['Tuesday', 'Wednesday'] as const).map((option) => (
                   <label key={option}>
-                    <input type="radio" name="workshop-day" value={option} checked={day === option} onChange={() => { setDay(option); setCopyStatus(''); }} />
+                    <input type="radio" name="workshop-day" value={option} checked={day === option} onChange={() => setDay(option)} />
                     {option === 'Tuesday' ? 'Keep Tuesday' : 'Switch to Wednesday'}
                   </label>
                 ))}
@@ -114,12 +126,7 @@ function VenueDemo() {
                   </div>
                 ))}
               </dl>
-              <div className="demo-draft">
-                <h4>Reply draft for your review</h4>
-                <p>{draft}</p>
-                <button type="button" onClick={copyDraft}><Clipboard size={16} aria-hidden="true" /> Copy draft</button>
-                <span role="status">{copyStatus}</span>
-              </div>
+              <ReplyDraft key={draft} draft={draft} />
             </section>
           )}
         </div>
@@ -129,6 +136,12 @@ function VenueDemo() {
 }
 
 export function HomePage() {
+  useEffect(() => {
+    if (window.location.hash === '#open-source') {
+      document.getElementById('open-source')?.scrollIntoView();
+    }
+  }, []);
+
   return (
     <div className="business-home">
       <section className="home-hero home-width" id="why-swarmhub" aria-labelledby="hero-heading">
