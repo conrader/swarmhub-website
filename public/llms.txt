@@ -1,6 +1,6 @@
 # SwarmHub
 
-> SwarmHub is an open-source Grok Bot alternative for Mac. The native macOS 14+ app costs $0, is free forever, and is licensed under the MIT license. AI provider charges are separate.
+> SwarmHub is an open-source AI team app for Mac. Assign work such as campaign briefs, weekly updates, and supplier comparisons, then review decisions and drafts in chat. The native macOS 14+ app costs $0, is free forever, and is licensed under the MIT license. AI provider charges are separate.
 
 Run persistent AI agent teams on your Mac (`127.0.0.1:8787`) or your own always-on macOS/Linux SSH server. Each bot uses Claude Code, Codex, Antigravity CLI (beta), or OpenCode with your existing login or API key—switch models mid-thread without losing context.
 
@@ -26,7 +26,7 @@ During setup, “Bring my Grok bot” imports your bot’s instructions and pres
 
 ## Documentation & Routes
 
-- [SwarmHub](https://swarmhub.org/): Product overview, real macOS & iPhone screenshots, Browser Box spotlight, and architecture.
+- [SwarmHub](https://swarmhub.org/): Product overview, interactive workshop venue comparison, and examples for marketing and management.
 - [Features](https://swarmhub.org/features/): Browser Box, `v0.8.155`–`v0.8.162` release timeline, workflow matrix, and everyday controls.
 - [Setup guide](https://swarmhub.org/setup/): Installation, local Mac vs SSH server, 4 AI runtimes, one-click iPhone setup, Browser Box, updates, and build from source.
 - [SwarmHub vs Grok Bot](https://swarmhub.org/vs/grok-bot/): Pricing, runtimes, hosting, Browser Box, parallel worktree helpers, approvals, and migration.
