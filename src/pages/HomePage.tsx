@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowDown, ArrowRight, Bell, CalendarDays, Check, Clipboard, ClipboardList, Megaphone, MessageSquare } from 'lucide-react';
+import { ArrowDown, ArrowRight, Bell, Calendar, CalendarDays, Check, Clipboard, ClipboardList, FolderOpen, Mail, Megaphone, MessageSquare, ShieldCheck } from 'lucide-react';
 import { DownloadButton } from '@/components/layout';
 import './home.css';
 
@@ -172,6 +172,42 @@ export function HomePage() {
           </article>
         </div>
         <a className="home-text-link" href="/features/">Explore SwarmHub features <ArrowRight size={17} aria-hidden="true" /></a>
+      </section>
+
+      <section className="home-integrations home-width" id="google-workspace" aria-labelledby="integrations-heading">
+        <div className="integrations-panel">
+          <p className="integrations-kicker"><span /> Optional Google Workspace integrations</p>
+          <h2 id="integrations-heading">Connect Gmail, Drive, and Calendar—only when you want to.</h2>
+          <p className="integrations-lead">
+            SwarmHub works locally out of the box with no cloud accounts required. If you choose to connect Google Workspace, your AI team can help with mail, documents, and scheduling while you keep final approval.
+          </p>
+
+          <div className="integrations-grid">
+            <article className="integration-card">
+              <h3><Mail size={18} aria-hidden="true" /> Gmail</h3>
+              <p>Read and search email messages and threads inside your workspace, and draft or send emails only with your explicit human approval.</p>
+            </article>
+            <article className="integration-card">
+              <h3><FolderOpen size={18} aria-hidden="true" /> Google Drive</h3>
+              <p>Read and search Google Drive files you reference, and create or update only files created or explicitly opened by SwarmHub.</p>
+            </article>
+            <article className="integration-card">
+              <h3><Calendar size={18} aria-hidden="true" /> Google Calendar</h3>
+              <p>View your schedule and create, update, or manage calendar events when you ask.</p>
+            </article>
+          </div>
+
+          <div className="integrations-privacy">
+            <ShieldCheck size={20} aria-hidden="true" />
+            <div>
+              <h3>Local-first storage &amp; stateless OAuth broker</h3>
+              <p>
+                When you connect Google Workspace, <code>oauth.swarmhub.org</code> acts strictly as a stateless OAuth redirect and token-exchange broker (<code>no-store</code>)—it never logs, stores, or proxies your mail, files, or calendar data. Google tokens and fetched workspace data stay strictly on your Mac or self-hosted workspace server, are never stored on SwarmHub servers, and are never used to train AI or ML models.
+              </p>
+              <a className="home-text-link" href="/privacy/">Read our Privacy Policy &amp; Google API disclosures <ArrowRight size={17} aria-hidden="true" /></a>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section className="home-install home-width" id="download" aria-labelledby="install-heading">

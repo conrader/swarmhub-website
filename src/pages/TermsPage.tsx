@@ -4,7 +4,7 @@ import {
   type LegalSection,
 } from './shared/LegalDocumentPage';
 
-const LAST_UPDATED = 'December 8, 2026';
+const LAST_UPDATED = '2026-12-17';
 
 const TERMS_SECTIONS: LegalSection[] = [
   {
@@ -48,8 +48,53 @@ const TERMS_SECTIONS: LegalSection[] = [
     ],
     bullets: [
       'AI model providers and CLI runtimes you connect (such as OpenAI/Codex, Anthropic/Claude, Google/Antigravity, or OpenCode).',
+      <>
+        Optional Google Workspace APIs (Gmail, Google Drive, and Google Calendar),
+        governed by Google&apos;s Terms of Service and Privacy Policy and handled by
+        SwarmHub in accordance with our{' '}
+        <a
+          href="/privacy/#google-api"
+          className="text-ink underline decoration-line-strong hover:opacity-80"
+        >
+          Privacy Policy
+        </a>{' '}
+        and the Google API Services User Data Policy Limited Use requirements.
+      </>,
       'GitHub (source hosting, issue tracking, GitHub Pages, and GitHub Releases).',
       'Apple TestFlight (for iOS beta distribution) and Sparkle (for optional macOS release manifest checks).',
+    ],
+    subsections: [
+      {
+        heading: 'Optional Google Workspace integrations & oauth.swarmhub.org',
+        paragraphs: [
+          <>
+            Connecting Google Workspace is entirely optional. When enabled,{' '}
+            <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-xs text-ink">
+              oauth.swarmhub.org
+            </code>{' '}
+            operates strictly as a stateless OAuth redirect and PKCE/token-exchange broker
+            (never storing or proxying your Gmail, Drive, or Calendar content).
+          </>,
+          <>
+            You remain solely responsible for reviewing and authorizing actions performed
+            through your connected Google accounts—including reading or searching mail
+            and files, sending emails, creating or editing Drive files, and modifying
+            calendar events. Access is revocable at any time in{' '}
+            <strong className="font-medium text-ink">
+              SwarmHub Settings → Integrations
+            </strong>{' '}
+            or directly in your Google Account settings at{' '}
+            <a
+              href="https://myaccount.google.com/permissions"
+              className="text-ink underline decoration-line-strong hover:opacity-80"
+              rel="noopener noreferrer"
+            >
+              https://myaccount.google.com/permissions
+            </a>
+            .
+          </>,
+        ],
+      },
     ],
   },
   {

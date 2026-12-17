@@ -6,17 +6,17 @@
   <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f5f5f6" media="(prefers-color-scheme: light)">
   <title>Privacy Policy | SwarmHub</title>
-  <meta name="description" content="How SwarmHub handles data: local-first macOS/iOS app and workspace server, zero ad trackers, cookieless website stats, and GitHub Releases updates.">
+  <meta name="description" content="SwarmHub Privacy Policy: local-first macOS/iOS app and workspace server, Google API Services User Data Policy (Limited Use) disclosures, stateless oauth.swarmhub.org broker, zero AI/ML training, and zero ad trackers.">
   <link rel="canonical" href="https://swarmhub.org/privacy/">
   <meta name="robots" content="index, follow">
   <meta property="og:title" content="Privacy Policy | SwarmHub">
-  <meta property="og:description" content="Local-first privacy policy for SwarmHub (macOS/iOS app, workspace server, and swarmhub.org).">
+  <meta property="og:description" content="Local-first privacy policy for SwarmHub, including Google API Services User Data Policy (Limited Use) disclosures and stateless oauth.swarmhub.org broker details.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://swarmhub.org/privacy/">
   <meta property="og:image" content="https://swarmhub.org/assets/share-crew.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Privacy Policy | SwarmHub">
-  <meta name="twitter:description" content="Local-first privacy policy for SwarmHub (macOS/iOS app, workspace server, and swarmhub.org).">
+  <meta name="twitter:description" content="Local-first privacy policy for SwarmHub, including Google API Services User Data Policy (Limited Use) disclosures and stateless oauth.swarmhub.org broker details.">
   <meta name="twitter:image" content="https://swarmhub.org/assets/share-crew.jpg">
   <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 
@@ -28,6 +28,26 @@
 </head>
 <body>
   <div id="root"></div>
+  <noscript>
+    <main style="max-width:760px;margin:40px auto;padding:0 20px;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;">
+      <h1>SwarmHub Privacy Policy</h1>
+      <p>Last updated: 2026-12-17 · Publisher: DMT SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ (DMT sp. z o.o.), ul. Budowlanych 1A, 62-081 Baranowo, Poland (KRS: 0000836521 | NIP: 7812007881 | REGON: 385877414) · Contact: <a href="mailto:hello@swarmhub.org">hello@swarmhub.org</a></p>
+      <h2>Google API Services &amp; Workspace Data</h2>
+      <p>SwarmHub’s use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+      <ul>
+        <li><code>userinfo.email</code> — identify the connected Google account in SwarmHub.</li>
+        <li><code>gmail.readonly</code> — read and search email messages and threads requested by the user inside their local SwarmHub workspace.</li>
+        <li><code>gmail.send</code> — send emails only when explicitly initiated or approved by the user (human-in-the-loop approval).</li>
+        <li><code>drive.readonly</code> — read and search Google Drive files referenced by the user in their workspace.</li>
+        <li><code>drive.file</code> — create or update only files created or explicitly opened by SwarmHub.</li>
+        <li><code>calendar.readonly</code> &amp; <code>calendar.events</code> — view, create, update, and manage calendar events requested by the user.</li>
+      </ul>
+      <p><strong>Stateless OAuth broker &amp; local storage:</strong> <code>oauth.swarmhub.org</code> strictly handles OAuth authorization redirects and PKCE/token exchange (no-store, stateless) and never logs, stores, or proxies Gmail, Drive, or Calendar content. OAuth tokens and fetched Google data stay strictly in your local macOS Keychain and/or your own workspace server storage with zero retention on SwarmHub or DMT sp. z o.o. servers.</p>
+      <p><strong>Zero AI/ML model training &amp; strict transfer limits:</strong> Google Workspace API data is never used to develop, improve, or train generalized or non-personalized AI or ML models, is never sold or used for advertising, is never read by DMT sp. z o.o. humans, and is only sent per-request to your own configured AI model provider when you explicitly invoke an action on that data.</p>
+      <p><strong>Deletion &amp; revocation:</strong> Disconnect and wipe local credentials/data anytime in SwarmHub Settings &rarr; Integrations, revoke Google access anytime at <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>, or contact <a href="mailto:hello@swarmhub.org">hello@swarmhub.org</a>.</p>
+      <p><a href="https://swarmhub.org/">SwarmHub Home</a> · <a href="https://swarmhub.org/terms/">Terms of Service</a></p>
+    </main>
+  </noscript>
   <script type="module" src="/src/entries/privacy.tsx"></script>
 </body>
 </html>

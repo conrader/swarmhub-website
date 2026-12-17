@@ -28,6 +28,19 @@
 </head>
 <body>
   <div id="root"></div>
+  <noscript>
+    <main style="max-width:760px;margin:40px auto;padding:0 20px;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;">
+      <h1>SwarmHub</h1>
+      <p>SwarmHub is a local-first, open-source AI team app for macOS (published by DMT sp. z o.o.) that lets you coordinate AI helpers in one conversation while keeping the final say.</p>
+      <h2>Optional Google Workspace Integrations</h2>
+      <p>SwarmHub optionally integrates with Google Workspace (Gmail, Google Drive, and Google Calendar) so you can read and search email messages and files, draft or send emails with explicit human approval, and view or manage calendar events inside your local workspace.</p>
+      <p>When you connect Google Workspace, <code>oauth.swarmhub.org</code> acts strictly as a stateless OAuth redirect and token-exchange broker (no-store)—it never logs, stores, or proxies your Gmail, Drive, or Calendar content. OAuth tokens and fetched Google data remain strictly local on your Mac or self-hosted workspace server, are never stored on SwarmHub servers, and are never used to train AI or ML models.</p>
+      <p>
+        <a href="https://swarmhub.org/privacy/">Privacy Policy</a> ·
+        <a href="https://swarmhub.org/terms/">Terms of Service</a>
+      </p>
+    </main>
+  </noscript>
   <script type="module" src="/src/entries/home.tsx"></script>
 </body>
 </html>

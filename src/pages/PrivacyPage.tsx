@@ -4,7 +4,7 @@ import {
   type LegalSection,
 } from './shared/LegalDocumentPage';
 
-const LAST_UPDATED = 'December 8, 2026';
+const LAST_UPDATED = '2026-12-17';
 
 const PRIVACY_SECTIONS: LegalSection[] = [
   {
@@ -52,7 +52,16 @@ const PRIVACY_SECTIONS: LegalSection[] = [
     eyebrow: '02 · Desktop, Mobile & Workspace Server',
     title: 'Local-first architecture',
     paragraphs: [
-      'SwarmHub is built as local-first software. There is no SwarmHub cloud account, no hosted SwarmHub relay for your chats, and no central database storing your prompts or code.',
+      <>
+        SwarmHub is built as local-first software. There is no SwarmHub cloud account, no
+        hosted SwarmHub relay for your chats, and no central database storing your
+        prompts, code, or workspace data. When you optionally connect Google Workspace,{' '}
+        <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-xs text-ink">
+          oauth.swarmhub.org
+        </code>{' '}
+        is used solely as a stateless OAuth redirect and token-exchange broker and never
+        logs, stores, or proxies your Google data (see Section 03 below).
+      </>,
     ],
     bullets: [
       <>
@@ -76,13 +85,202 @@ const PRIVACY_SECTIONS: LegalSection[] = [
       <>
         <strong className="font-medium text-ink">iPhone companion:</strong> The iOS app
         connects directly to your Mac or workspace server over your own Tailscale
-        network—not through SwarmHub servers.
+        network—not through any SwarmHub chat or data relay server.
       </>,
     ],
   },
   {
+    id: 'google-api',
+    eyebrow: '03 · Google API Services',
+    title: 'Google API Services & Workspace Data',
+    callout: (
+      <>
+        SwarmHub’s use and transfer to any other app of information received from Google
+        APIs will adhere to the{' '}
+        <a
+          href="https://developers.google.com/terms/api-services-user-data-policy"
+          className="text-ink underline decoration-line-strong hover:opacity-80"
+          rel="noopener noreferrer"
+        >
+          Google API Services User Data Policy
+        </a>
+        , including the Limited Use requirements.
+      </>
+    ),
+    paragraphs: [
+      'Connecting Google Workspace (Gmail, Google Drive, and Google Calendar) in SwarmHub is completely optional. SwarmHub requests access only when you explicitly enable an integration and only for the specific scopes required for the actions you invoke.',
+    ],
+    subsections: [
+      {
+        heading: 'Requested Google OAuth scopes',
+        bullets: [
+          <>
+            <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-xs text-ink">
+              userinfo.email
+            </code>{' '}
+            (
+            <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-xs text-ink">
+              https://www.googleapis.com/auth/userinfo.email
+            </code>
+            ) — identify the connected Google account in SwarmHub.
+          </>,
+          <>
+            <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-xs text-ink">
+              gmail.readonly
+            </code>{' '}
+            (
+            <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-xs text-ink">
+              https://www.googleapis.com/auth/gmail.readonly
+            </code>
+            ) — read and search email messages and threads requested by the user inside
+            their local SwarmHub workspace.
+          </>,
+          <>
+            <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-xs text-ink">
+              gmail.send
+            </code>{' '}
+            (
+            <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-xs text-ink">
+              https://www.googleapis.com/auth/gmail.send
+            </code>
+            ) — send emails only when explicitly initiated or approved by the user
+            (human-in-the-loop approval).
+          </>,
+          <>
+            <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-xs text-ink">
+              drive.readonly
+            </code>{' '}
+            (
+            <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-xs text-ink">
+              https://www.googleapis.com/auth/drive.readonly
+            </code>
+            ) — read and search Google Drive files referenced by the user in their
+            workspace.
+          </>,
+          <>
+            <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-xs text-ink">
+              drive.file
+            </code>{' '}
+            (
+            <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-xs text-ink">
+              https://www.googleapis.com/auth/drive.file
+            </code>
+            ) — create or update only files created or explicitly opened by SwarmHub.
+          </>,
+          <>
+            <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-xs text-ink">
+              calendar.readonly
+            </code>{' '}
+            (
+            <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-xs text-ink">
+              https://www.googleapis.com/auth/calendar.readonly
+            </code>
+            ) &amp;{' '}
+            <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-xs text-ink">
+              calendar.events
+            </code>{' '}
+            (
+            <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-xs text-ink">
+              https://www.googleapis.com/auth/calendar.events
+            </code>
+            ) — view, create, update, and manage calendar events requested by the user.
+          </>,
+        ],
+      },
+      {
+        heading: 'Stateless OAuth broker (oauth.swarmhub.org) & local storage',
+        paragraphs: [
+          <>
+            When you authorize a Google account,{' '}
+            <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-xs text-ink">
+              oauth.swarmhub.org
+            </code>{' '}
+            strictly handles OAuth authorization redirects and PKCE/token exchange with{' '}
+            <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-xs text-ink">
+              no-store
+            </code>{' '}
+            responses. It is completely stateless and never logs, persists, caches, or
+            proxies OAuth tokens or any Gmail, Google Drive, or Google Calendar messages,
+            files, events, or metadata.
+          </>,
+          'After token exchange completes, your local SwarmHub Mac app or self-hosted workspace server communicates directly with Google APIs. All OAuth tokens and fetched Google data stay strictly on hardware you control.',
+        ],
+      },
+      {
+        heading: 'Zero AI/ML model training & strict transfer limits',
+        bullets: [
+          <>
+            <strong className="font-medium text-ink">No AI or ML training:</strong>{' '}
+            Google Workspace API data is never used to develop, improve, or train
+            generalized or non-personalized AI or machine learning models.
+          </>,
+          <>
+            <strong className="font-medium text-ink">No sale, ads, or human review:</strong>{' '}
+            Google data is never sold, rented, or used for advertising, marketing, or
+            profiling, and is never read or accessed by DMT sp. z o.o. humans.
+          </>,
+          <>
+            <strong className="font-medium text-ink">Per-request model transfer only:</strong>{' '}
+            Google data is never transferred to third parties, except per-request to the
+            AI model provider you configure directly when you explicitly invoke an action
+            on that data inside your local workspace (governed by your own account and
+            that provider&apos;s privacy policy), or where necessary to comply with
+            applicable law.
+          </>,
+        ],
+      },
+      {
+        heading: 'Storage, retention, deletion & revocation',
+        bullets: [
+          <>
+            <strong className="font-medium text-ink">
+              Local storage &amp; zero server retention:
+            </strong>{' '}
+            OAuth tokens and fetched Google Workspace data are stored exclusively in your
+            local macOS Keychain and/or your own workspace server storage—with zero
+            retention on SwarmHub or DMT sp. z o.o. servers.
+          </>,
+          <>
+            <strong className="font-medium text-ink">
+              Disconnect &amp; wipe local data:
+            </strong>{' '}
+            You can disconnect Google Workspace and wipe stored local credentials and
+            cached data at any time in{' '}
+            <strong className="font-medium text-ink">
+              SwarmHub Settings → Integrations
+            </strong>
+            .
+          </>,
+          <>
+            <strong className="font-medium text-ink">Revoke Google access:</strong> You
+            can revoke SwarmHub&apos;s access to your Google account at any time at{' '}
+            <a
+              href="https://myaccount.google.com/permissions"
+              className="text-ink underline decoration-line-strong hover:opacity-80"
+              rel="noopener noreferrer"
+            >
+              https://myaccount.google.com/permissions
+            </a>
+            .
+          </>,
+          <>
+            <strong className="font-medium text-ink">Contact for data requests:</strong>{' '}
+            For any privacy or deletion questions, email{' '}
+            <a
+              href="mailto:hello@swarmhub.org"
+              className="text-ink underline decoration-line-strong hover:opacity-80"
+            >
+              hello@swarmhub.org
+            </a>{' '}
+            (DMT sp. z o.o., KRS 0000836521).
+          </>,
+        ],
+      },
+    ],
+  },
+  {
     id: 'website',
-    eyebrow: '03 · swarmhub.org',
+    eyebrow: '04 · swarmhub.org',
     title: 'Website data & cookieless stats',
     paragraphs: [
       <>
@@ -146,7 +344,7 @@ const PRIVACY_SECTIONS: LegalSection[] = [
   },
   {
     id: 'updates',
-    eyebrow: '04 · App Updates & Optional Telemetry',
+    eyebrow: '05 · App Updates & Optional Telemetry',
     title: 'Sparkle updates & opt-in daily count',
     paragraphs: [
       'The macOS desktop app includes optional automatic update checks powered by Sparkle. When enabled, the app fetches a GitHub-hosted appcast pointing to Ed25519-signed update archives on GitHub Releases. You can disable automatic update checks at any time in SwarmHub Settings.',
@@ -156,7 +354,7 @@ const PRIVACY_SECTIONS: LegalSection[] = [
   },
   {
     id: 'rights',
-    eyebrow: '05 · Your Rights',
+    eyebrow: '06 · Your Rights',
     title: 'GDPR, CCPA & contact',
     paragraphs: [
       <>
@@ -183,7 +381,7 @@ export function PrivacyPage() {
       badge="Privacy Policy"
       icon={ShieldCheck}
       title="Local-first by design."
-      lead="Your conversations, project files, credentials, and agent runs stay on your Mac and your own SSH servers, sent only to the AI providers or optional alert endpoints you configure. Here is an exact, plain-language summary of what SwarmHub and swarmhub.org do—and do not do—with data."
+      lead="Your conversations, project files, credentials, and agent runs stay on your Mac and your own SSH servers, sent only to the AI providers, optional Google Workspace APIs, or optional alert endpoints you configure. Here is an exact, plain-language summary of what SwarmHub and swarmhub.org do—and do not do—with data."
       lastUpdated={LAST_UPDATED}
       crossLinkLabel="Terms of Service"
       crossLinkHref="/terms/"
