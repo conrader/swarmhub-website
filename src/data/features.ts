@@ -285,7 +285,7 @@ export const HOME_QUESTIONS: FaqItem[] = [
   {
     question: 'What platforms are supported?',
     answer:
-      'The native SwiftUI desktop app runs on macOS 14+ (Apple silicon & Intel, signed and Apple-notarized). The Herdr workspace service runs on macOS and x86_64 Linux, paired with an iOS 18+ iPhone companion over Tailscale and ntfy/Slack alerts when SwarmHub is closed.',
+      'The native SwiftUI desktop app runs on macOS 14+ (Apple silicon & Intel, signed and Apple-notarized). The Herdr workspace service runs on macOS and x86_64 Linux, paired with an iOS 18+ iPhone companion over Tailscale (built from source with Xcode for now; not on the App Store or TestFlight yet) and ntfy/Slack alerts when SwarmHub is closed.',
   },
 ];
 
@@ -328,7 +328,7 @@ export const EVERYDAY_CONTROLS: FaqItem[] = [
   {
     question: 'Continue from your iPhone over Tailscale',
     answer:
-      'Set up iPhone access in one click over Tailscale. The iOS 18+ companion mirrors your Mac sidebar’s pins, sections, animated BotAvatarsKit avatars, working states, helpers, Fleet Todos, and inline approvals.',
+      'Build the iOS 18+ companion from source with Xcode for now (it isn’t on the App Store or TestFlight yet), then pair it in one click over Tailscale. It mirrors your Mac sidebar’s pins, sections, animated BotAvatarsKit avatars, working states, helpers, Fleet Todos, and inline approvals. Without Xcode, you can still get one-way alerts in the free ntfy app.',
   },
   {
     question: 'Share a Fleet Note or batch chat triggers',

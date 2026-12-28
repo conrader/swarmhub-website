@@ -440,7 +440,8 @@ export function ColorBlockDownloadGrid() {
           </h3>
           <p className="mt-2 text-sm leading-relaxed text-[#141414]/85">
             Monitor bots, track Fleet Todos, approve Needs Attention cards, and
-            chat over Tailscale from anywhere.
+            chat over Tailscale from anywhere. Built with Xcode for now; not on
+            the App Store or TestFlight yet.
           </p>
         </div>
 
@@ -449,7 +450,7 @@ export function ColorBlockDownloadGrid() {
             href="/setup/#iphone"
             className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#141414] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#262626]"
           >
-            <span>Pair over Tailscale</span>
+            <span>Install and pair</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
