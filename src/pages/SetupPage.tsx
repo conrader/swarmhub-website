@@ -51,7 +51,7 @@ const COMPATIBILITY_ROWS = [
   {
     component: 'iPhone companion',
     supported:
-      'iOS 18 or later over Tailscale (one-click pairing from Mac Settings)',
+      'iOS 18 or later over Tailscale (built with Xcode for now; one-click pairing from Mac Settings)',
   },
   {
     component: 'Workspace service',
@@ -438,15 +438,35 @@ export function SetupPage() {
                     Connect your iPhone
                   </h2>
                 </div>
-                <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
-                  Enable{' '}
-                  <strong className="text-ink">One-click iPhone access</strong> in
-                  Mac Settings over Tailscale. The native iOS 18+ companion
-                  connects directly to your workspace server so you can check
-                  agent chats, follow threads, and handle Approvals away from
-                  your desk.
-                </p>
-                <p className="mt-4">
+                <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted sm:text-base">
+                  <p>
+                    The native iOS 18+ companion connects directly to your
+                    workspace server over Tailscale, so you can check agent
+                    chats, follow threads, and handle Approvals away from your
+                    desk.
+                  </p>
+                  <p>
+                    <strong className="text-ink">Get the app:</strong> It isn’t
+                    on the App Store or TestFlight yet, so for now you build it
+                    from source with Xcode on a Mac.
+                  </p>
+                  <p>
+                    <strong className="text-ink">Pair it:</strong> In SwarmHub
+                    for Mac, choose{' '}
+                    <strong className="text-ink">
+                      Settings → Servers → Enable iPhone access
+                    </strong>
+                    , then scan the QR code with your iPhone.
+                  </p>
+                </div>
+                <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+                  <a
+                    href="https://github.com/conrader/swarmhub/blob/main/Apps/iOS/README.md#install-it-on-your-iphone"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
+                  >
+                    Install with Xcode
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
                   <a
                     href="https://github.com/conrader/swarmhub/blob/main/Apps/iOS/README.md#connect"
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
@@ -454,6 +474,24 @@ export function SetupPage() {
                     iPhone connection instructions
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
+                </p>
+                <p className="mt-6 text-sm leading-relaxed text-muted">
+                  <strong className="text-ink">No Xcode?</strong> Your iPhone can
+                  still get one-way alerts. Install the free{' '}
+                  <a
+                    href="https://docs.ntfy.sh/subscribe/phone/"
+                    className="font-semibold text-accent hover:underline"
+                  >
+                    ntfy app
+                  </a>
+                  , subscribe to a topic with a hard-to-guess name, and enter
+                  its address on the Mac under{' '}
+                  <strong className="text-ink">
+                    Settings → Servers → Alerts when SwarmHub is closed
+                  </strong>
+                  . You answer on the Mac. The bot’s name and the start of its
+                  message pass through the ntfy server, and anyone who knows the
+                  topic’s name can read them.
                 </p>
               </div>
 

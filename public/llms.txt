@@ -17,7 +17,7 @@ During setup, “Bring my Grok bot” imports your bot’s instructions and pres
 - **Project Notes Second Brain:** Bots propose structured project-scoped notes with operator review, immutable revisions, and fast native SQLite FTS5 BM25 + `snippet()` full-text search.
 - **Responsive Chat & Swarm Comms:** 5-second typing-aware Burst-Hold coalescing on Mac & iOS (with Send now / Cancel), Quick-Ack, `Tab` suggestions, `reply_to` threading, direct `@` mentions, native multi-message selection, collapsible `Wakes bot` vs `For bot info` inter-bot cards, Fleet Notes, 0–600s quiet period batching, and quiet context rotation at 100k busy / 90k idle tokens.
 - **Zero-Token Triggers, `/goal` Loops & Missions:** Poll GitHub checks, service health, HMAC webhooks (GitHub, Sentry, Linear, PagerDuty, MS Teams), IMAP email, and web/JSON/RSS-Atom diffs without spending tokens while healthy; run server-kept `/goal` fan-out loops and recurring Missions with daily budgets; receive ntfy or Slack alerts when SwarmHub is closed.
-- **Native macOS & iPhone Companion:** macOS menu bar icon & 3 Dock visibility modes, branded bot-avatar notifications, unified AI Usage Limits + Server Load popover, one-click iPhone access over Tailscale (iOS 18+ companion mirroring pins, sections, animated avatars, helpers, Fleet Todos, and approvals), Sparkle app updates, and self-updating Rust `swarmhub-herdr` servers.
+- **Native macOS & iPhone Companion:** macOS menu bar icon & 3 Dock visibility modes, branded bot-avatar notifications, unified AI Usage Limits + Server Load popover, one-click iPhone pairing over Tailscale (iOS 18+ companion mirroring pins, sections, animated avatars, helpers, Fleet Todos, and approvals; [built from source with Xcode](https://github.com/conrader/swarmhub/blob/main/Apps/iOS/README.md#install-it-on-your-iphone) for now, not on the App Store or TestFlight yet; without Xcode, one-way alerts through the free ntfy app), Sparkle app updates, and self-updating Rust `swarmhub-herdr` servers.
 
 ## Install
 
@@ -28,6 +28,6 @@ During setup, “Bring my Grok bot” imports your bot’s instructions and pres
 
 - [SwarmHub](https://swarmhub.org/): Product overview, interactive workshop venue comparison, and examples for marketing and management.
 - [Features](https://swarmhub.org/features/): Browser Box, `v0.8.155`–`v0.8.162` release timeline, workflow matrix, and everyday controls.
-- [Setup guide](https://swarmhub.org/setup/): Installation, local Mac vs SSH server, 4 AI runtimes, one-click iPhone setup, Browser Box, updates, and build from source.
+- [Setup guide](https://swarmhub.org/setup/): Installation, local Mac vs SSH server, 4 AI runtimes, iPhone companion (Xcode build, one-click pairing), Browser Box, updates, and build from source.
 - [SwarmHub vs Grok Bot](https://swarmhub.org/vs/grok-bot/): Pricing, runtimes, hosting, Browser Box, parallel worktree helpers, approvals, and migration.
 - [GitHub repository](https://github.com/conrader/swarmhub): Source code (MIT license), documentation, and releases.
