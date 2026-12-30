@@ -219,11 +219,11 @@ export function HomePage() {
           <div className="integrations-grid">
             <article className="integration-card">
               <h3><Mail size={18} aria-hidden="true" /> Gmail</h3>
-              <p>Read and search email messages and threads inside your workspace, and draft or send emails only with your explicit human approval.</p>
+              <p>Read and search email messages and threads inside your workspace, create drafts, and send emails only with your explicit human approval.</p>
             </article>
             <article className="integration-card">
               <h3><FolderOpen size={18} aria-hidden="true" /> Google Drive</h3>
-              <p>Read and search Google Drive files you reference, and create or update only files created or explicitly opened by SwarmHub.</p>
+              <p>Read, search, create, update, and manage Google Drive files you request inside your workspace.</p>
             </article>
             <article className="integration-card">
               <h3><Calendar size={18} aria-hidden="true" /> Google Calendar</h3>
@@ -236,7 +236,10 @@ export function HomePage() {
             <div>
               <h3>Local-first storage &amp; stateless OAuth broker</h3>
               <p>
-                When you connect Google Workspace, <code>oauth.swarmhub.org</code> acts strictly as a stateless OAuth redirect and token-exchange broker (<code>no-store</code>)—it never logs, stores, or proxies your mail, files, or calendar data. Google tokens and fetched workspace data stay strictly on your Mac or self-hosted workspace server, are never stored on SwarmHub servers, and are never used to train AI or ML models.
+                Requested scopes cover Gmail (<code>gmail.readonly</code>, <code>gmail.compose</code>, <code>gmail.send</code>), Google Drive (<code>drive.readonly</code>, <code>drive</code>), Google Calendar (<code>calendar.readonly</code>, <code>calendar.events</code>), and <code>userinfo.email</code>.
+              </p>
+              <p>
+                When you connect Google Workspace, <code>oauth.swarmhub.org</code> acts strictly as a stateless OAuth redirect and token-exchange broker (<code>no-store</code>): it exchanges and processes OAuth tokens strictly in transit to return them to your own workspace and never stores, logs, or retains token values or your mail, files, or calendar content. Google tokens and fetched workspace data stay strictly on your Mac or self-hosted workspace server, are never stored on SwarmHub servers, and are never used to train AI or ML models.
               </p>
               <a className="home-text-link" href="/privacy/">Read our Privacy Policy &amp; Google API disclosures <ArrowRight size={17} aria-hidden="true" /></a>
             </div>

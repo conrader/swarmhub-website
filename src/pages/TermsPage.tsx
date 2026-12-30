@@ -72,18 +72,23 @@ const TERMS_SECTIONS: LegalSection[] = [
             <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-xs text-ink">
               oauth.swarmhub.org
             </code>{' '}
-            operates strictly as a stateless OAuth redirect and PKCE/token-exchange broker
-            (never storing or proxying your Gmail, Drive, or Calendar content).
+            operates strictly as a stateless OAuth redirect and PKCE/token-exchange broker:
+            it exchanges and processes OAuth tokens strictly in transit to return them to
+            your own workspace and never stores, logs, or retains token values or Google
+            user content.
           </>,
           <>
             You remain solely responsible for reviewing and authorizing actions performed
             through your connected Google accounts—including reading or searching mail
-            and files, sending emails, creating or editing Drive files, and modifying
-            calendar events. Access is revocable at any time in{' '}
+            and files, creating drafts or sending emails, creating or editing Drive files,
+            and modifying calendar events. You can disconnect Google Workspace and delete
+            locally stored OAuth tokens at any time in{' '}
             <strong className="font-medium text-ink">
               SwarmHub Settings → Integrations
             </strong>{' '}
-            or directly in your Google Account settings at{' '}
+            (this does not automatically revoke the grant inside Google or retroactively
+            delete earlier local conversation transcripts). To revoke SwarmHub&apos;s
+            access at Google, visit{' '}
             <a
               href="https://myaccount.google.com/permissions"
               className="text-ink underline decoration-line-strong hover:opacity-80"

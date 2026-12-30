@@ -37,14 +37,15 @@
       <ul>
         <li><code>userinfo.email</code> — identify the connected Google account in SwarmHub.</li>
         <li><code>gmail.readonly</code> — read and search email messages and threads requested by the user inside their local SwarmHub workspace.</li>
+        <li><code>gmail.compose</code> — create and update email drafts requested by the user inside their local SwarmHub workspace.</li>
         <li><code>gmail.send</code> — send emails only when explicitly initiated or approved by the user (human-in-the-loop approval).</li>
         <li><code>drive.readonly</code> — read and search Google Drive files referenced by the user in their workspace.</li>
-        <li><code>drive.file</code> — create or update only files created or explicitly opened by SwarmHub.</li>
+        <li><code>drive</code> — create, update, and manage Google Drive files requested by the user in their workspace.</li>
         <li><code>calendar.readonly</code> &amp; <code>calendar.events</code> — view, create, update, and manage calendar events requested by the user.</li>
       </ul>
-      <p><strong>Stateless OAuth broker &amp; local storage:</strong> <code>oauth.swarmhub.org</code> strictly handles OAuth authorization redirects and PKCE/token exchange (no-store, stateless) and never logs, stores, or proxies Gmail, Drive, or Calendar content. OAuth tokens and fetched Google data stay strictly in your local macOS Keychain and/or your own workspace server storage with zero retention on SwarmHub or DMT sp. z o.o. servers.</p>
+      <p><strong>Stateless OAuth broker &amp; local storage:</strong> <code>oauth.swarmhub.org</code> strictly handles OAuth authorization redirects and PKCE/token exchange (no-store, stateless)—it exchanges and processes OAuth tokens strictly in transit to return them to your own workspace and never stores, logs, or retains token values or Gmail, Drive, or Calendar content. OAuth tokens and fetched Google data stay strictly in your local macOS Keychain and/or your own workspace server storage with zero retention on SwarmHub or DMT sp. z o.o. servers.</p>
       <p><strong>Zero AI/ML model training &amp; strict transfer limits:</strong> Google Workspace API data is never used to develop, improve, or train generalized or non-personalized AI or ML models, is never sold or used for advertising, is never read by DMT sp. z o.o. humans, and is only sent per-request to your own configured AI model provider when you explicitly invoke an action on that data.</p>
-      <p><strong>Deletion &amp; revocation:</strong> Disconnect and wipe local credentials/data anytime in SwarmHub Settings &rarr; Integrations, revoke Google access anytime at <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>, or contact <a href="mailto:hello@swarmhub.org">hello@swarmhub.org</a>.</p>
+      <p><strong>Deletion &amp; revocation:</strong> Disconnect and delete locally stored OAuth tokens anytime in SwarmHub Settings &rarr; Integrations (this does not automatically revoke the grant inside Google or retroactively delete earlier local conversation transcripts). To revoke SwarmHub&rsquo;s access at Google, visit <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>. For privacy or deletion questions, contact <a href="mailto:hello@swarmhub.org">hello@swarmhub.org</a>.</p>
       <p><a href="https://swarmhub.org/">SwarmHub Home</a> · <a href="https://swarmhub.org/terms/">Terms of Service</a></p>
     </main>
   </noscript>

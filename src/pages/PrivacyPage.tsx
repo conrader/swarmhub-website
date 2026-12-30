@@ -59,8 +59,10 @@ const PRIVACY_SECTIONS: LegalSection[] = [
         <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-xs text-ink">
           oauth.swarmhub.org
         </code>{' '}
-        is used solely as a stateless OAuth redirect and token-exchange broker and never
-        logs, stores, or proxies your Google data (see Section 03 below).
+        is used solely as a stateless OAuth redirect and token-exchange broker that
+        exchanges and processes OAuth tokens strictly in transit to return them to your
+        own workspace, and never stores, logs, or retains token values or Google user
+        content (see Section 03 below).
       </>,
     ],
     bullets: [
@@ -137,6 +139,17 @@ const PRIVACY_SECTIONS: LegalSection[] = [
           </>,
           <>
             <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-xs text-ink">
+              gmail.compose
+            </code>{' '}
+            (
+            <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-xs text-ink">
+              https://www.googleapis.com/auth/gmail.compose
+            </code>
+            ) — create and update email drafts requested by the user inside their local
+            SwarmHub workspace.
+          </>,
+          <>
+            <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-xs text-ink">
               gmail.send
             </code>{' '}
             (
@@ -159,13 +172,14 @@ const PRIVACY_SECTIONS: LegalSection[] = [
           </>,
           <>
             <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-xs text-ink">
-              drive.file
+              drive
             </code>{' '}
             (
             <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-xs text-ink">
-              https://www.googleapis.com/auth/drive.file
+              https://www.googleapis.com/auth/drive
             </code>
-            ) — create or update only files created or explicitly opened by SwarmHub.
+            ) — create, update, and manage Google Drive files requested by the user in
+            their workspace.
           </>,
           <>
             <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-xs text-ink">
@@ -199,9 +213,10 @@ const PRIVACY_SECTIONS: LegalSection[] = [
             <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-xs text-ink">
               no-store
             </code>{' '}
-            responses. It is completely stateless and never logs, persists, caches, or
-            proxies OAuth tokens or any Gmail, Google Drive, or Google Calendar messages,
-            files, events, or metadata.
+            responses. It is completely stateless: it exchanges and processes OAuth tokens
+            strictly in transit to return them to your own workspace, and never stores,
+            logs, caches, or retains token values or any Gmail, Google Drive, or Google
+            Calendar messages, files, events, or metadata.
           </>,
           'After token exchange completes, your local SwarmHub Mac app or self-hosted workspace server communicates directly with Google APIs. All OAuth tokens and fetched Google data stay strictly on hardware you control.',
         ],
@@ -242,14 +257,16 @@ const PRIVACY_SECTIONS: LegalSection[] = [
           </>,
           <>
             <strong className="font-medium text-ink">
-              Disconnect &amp; wipe local data:
+              Disconnect &amp; delete local tokens:
             </strong>{' '}
-            You can disconnect Google Workspace and wipe stored local credentials and
-            cached data at any time in{' '}
+            You can disconnect Google Workspace and delete locally stored OAuth tokens at
+            any time in{' '}
             <strong className="font-medium text-ink">
               SwarmHub Settings → Integrations
             </strong>
-            .
+            . Disconnecting removes stored tokens from your workspace; it does not
+            automatically revoke the grant inside Google or retroactively delete earlier
+            local conversation transcripts that already referenced fetched content.
           </>,
           <>
             <strong className="font-medium text-ink">Revoke Google access:</strong> You
