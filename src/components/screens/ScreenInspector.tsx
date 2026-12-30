@@ -15,6 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { PhoneMockup, type PhoneScreen } from '@/components/workspace';
 import { useTheme, type Theme } from '@/lib/theme';
 
 export type ScreenPlatform = 'mac' | 'iphone';
@@ -158,25 +159,25 @@ export const IPHONE_SCREENS: ScreenItem[] = [
   {
     id: 'chats',
     platform: 'iphone',
-    tabLabel: 'Chats',
-    title: 'iPhone Companion · Chats',
+    tabLabel: 'Bots',
+    title: 'iPhone Companion · Bots',
     caption:
-      'Browse your agent roster (Atlas, Mira, Patch, Scout), search threads, and see pending approval badges right in the native iOS app.',
-    alt: 'SwarmHub iPhone companion Chats screen listing Atlas, Mira, Patch, and Scout with an Approvals badge in the bottom tab bar.',
-    width: 1206,
-    height: 2622,
+      'Illustration. See who is working, who waits for you, and the helpers under each bot, as in the Mac sidebar.',
+    alt: 'Illustration of the SwarmHub iPhone app: the Bots list with Jarvis and two working helpers, Patch, Scout and Legal.',
+    width: 432,
+    height: 920,
     framing: 'iphone',
   },
   {
     id: 'conversation',
     platform: 'iphone',
-    tabLabel: 'Conversation',
-    title: 'iPhone Companion · Conversation',
+    tabLabel: 'Chat',
+    title: 'iPhone Companion · Chat',
     caption:
-      'Read agent replies cleanly and follow up directly from your phone in a focused native SwiftUI thread.',
-    alt: 'SwarmHub iPhone companion conversation thread with Atlas displaying messages and composer.',
-    width: 1206,
-    height: 2622,
+      'Illustration. Follow a bot’s plan step by step and write back from your phone.',
+    alt: 'Illustration of the SwarmHub iPhone app: a chat with Jarvis showing a five-step plan with two steps done.',
+    width: 432,
+    height: 920,
     framing: 'iphone',
   },
   {
@@ -185,10 +186,10 @@ export const IPHONE_SCREENS: ScreenItem[] = [
     tabLabel: 'Approvals',
     title: 'iPhone Companion · Approvals',
     caption:
-      'Review pending approval cards from your bots—like Mira asking before sending the launch announcement to team@example.com.',
-    alt: 'SwarmHub iPhone companion Approvals screen showing a pending request from Mira to send the launch announcement.',
-    width: 1206,
-    height: 2622,
+      'Illustration. Check an email before it is sent, or allow a bot to use a saved login once.',
+    alt: 'Illustration of the SwarmHub iPhone app: the Approvals tab with an email draft from Legal and a Vault request from Scout.',
+    width: 432,
+    height: 920,
     framing: 'iphone',
   },
   {
@@ -197,21 +198,19 @@ export const IPHONE_SCREENS: ScreenItem[] = [
     tabLabel: 'Settings',
     title: 'iPhone Companion · Settings',
     caption:
-      'Manage connected agent profiles, display name, and Dark/Light appearance directly from iOS Settings.',
-    alt: 'SwarmHub iPhone companion Settings screen showing connected profiles and appearance preferences.',
-    width: 1206,
-    height: 2622,
+      'Illustration. Check the workspace connection, appearance, avatar motion and notifications.',
+    alt: 'Illustration of the SwarmHub iPhone app: Settings with the workspace connection, appearance and notifications.',
+    width: 432,
+    height: 920,
     framing: 'iphone',
   },
 ];
 
 export const ALL_SCREENS: ScreenItem[] = [...MAC_SCREENS, ...IPHONE_SCREENS];
 
+/** Mac screens are captures; the iPhone ones are drawn by `PhoneMockup`. */
 export function getScreenSrc(item: ScreenItem, theme: Theme): string {
-  if (item.platform === 'mac') {
-    return `/assets/screens/${theme}/${item.id}.webp`;
-  }
-  return `/assets/mobile/${item.id}-${theme}.png`;
+  return `/assets/screens/${theme}/${item.id}.webp`;
 }
 
 export interface ScreenLightboxProps {
@@ -294,7 +293,7 @@ export function ScreenLightbox({
           className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
           role="dialog"
           aria-modal="true"
-          aria-label={`${activeScreen.title} full-size screenshot`}
+          aria-label={`${activeScreen.title}, full size`}
         >
           <motion.div
             initial={{ opacity: 0 }}
@@ -403,17 +402,11 @@ export function ScreenLightbox({
             {/* Lightbox Stage */}
             <div className="flex flex-1 items-center justify-center overflow-auto bg-frame-inset p-4 sm:p-8">
               {activeScreen.framing === 'iphone' ? (
-                <div className="rounded-[40px] border-[5px] border-[#2c2c2e] bg-[#0b0b0c] p-1.5 shadow-2xl">
-                  <div className="overflow-hidden rounded-[32px]">
-                    <img
-                      src={getScreenSrc(activeScreen, theme)}
-                      alt={activeScreen.alt}
-                      width={activeScreen.width}
-                      height={activeScreen.height}
-                      className="block max-h-[72vh] w-auto object-contain"
-                    />
-                  </div>
-                </div>
+                <PhoneMockup
+                  screen={activeScreen.id as PhoneScreen}
+                  alt={activeScreen.alt}
+                  height="min(68vh, 175vw)"
+                />
               ) : (
                 <img
                   src={getScreenSrc(activeScreen, theme)}
@@ -614,7 +607,7 @@ export function ScreenInspector({
       <div className="border-b border-line bg-surface/60 px-3 py-2.5 sm:px-5">
         <div
           role="tablist"
-          aria-label="SwarmHub real app screenshots"
+          aria-label="SwarmHub app screens"
           className="flex items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {CURATED_TABS.map((tab) => {
@@ -668,19 +661,13 @@ export function ScreenInspector({
                     type="button"
                     onClick={() => setLightboxIndex(activeIndex)}
                     aria-label={`Open full-size preview of ${activeScreen.title}`}
-                    className="group relative block rounded-[40px] border-[5px] border-[#2c2c2e] bg-[#0b0b0c] p-1.5 shadow-2xl transition-transform duration-200 hover:scale-[1.01]"
+                    className="group relative block transition-transform duration-200 hover:scale-[1.01]"
                   >
-                    <div className="overflow-hidden rounded-[32px]">
-                      <img
-                        src={activeSrc}
-                        alt={activeScreen.alt}
-                        width={activeScreen.width}
-                        height={activeScreen.height}
-                        loading="eager"
-                        decoding="async"
-                        className="block max-h-[410px] w-auto object-contain sm:max-h-[460px]"
-                      />
-                    </div>
+                    <PhoneMockup
+                      screen={activeScreen.id as PhoneScreen}
+                      alt={activeScreen.alt}
+                      height="520px"
+                    />
                     <span className="pointer-events-none absolute bottom-4 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 rounded-full border border-line-strong bg-card/95 px-2.5 py-1 text-[11px] font-medium text-ink opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                       <Maximize2 className="h-3 w-3" aria-hidden="true" />
                       Zoom

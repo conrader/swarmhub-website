@@ -66,6 +66,11 @@
 }
 
 .home-hero .home-actions { margin-top: 27px; }
+.home-hero { padding-bottom: clamp(40px, 5vw, 64px); }
+
+.home-workspace { padding-bottom: clamp(56px, 8vw, 96px); }
+.workspace-heading { max-width: 62ch; margin: 0 auto 26px; text-align: center; }
+.workspace-heading p { margin-top: 10px; color: var(--sh-ink-secondary); line-height: 1.6; text-wrap: pretty; }
 
 .home-primary,
 .home-download {
@@ -114,6 +119,7 @@
 .home-kicker span { width: 8px; height: 8px; border-radius: 50%; background: #d6adf2; }
 
 .demo-heading h2,
+.workspace-heading h2,
 .home-examples h2,
 .home-install h2 {
   margin-top: 8px;
@@ -126,7 +132,13 @@
 
 .demo-heading > p:last-child { margin-top: 10px; color: #ddd2e8; }
 
+/* This section is dark in both themes, so its headings and marks take the dark tokens too. */
+.venue-demo { --sh-ink: #f6f1fa; }
 .demo-window {
+  --sh-accent: #42a0ff;
+  --sh-sage: #61c985;
+  --sh-amber: #e3b866;
+  --sh-card: #221d2b;
   border: 1px solid #61536f;
   border-radius: 19px;
   background: #1c1824;
@@ -178,8 +190,6 @@
 }
 
 .avatar-you { background: #b7caff; }
-.avatar-mint { background: #a4e2bf; }
-.avatar-lavender { background: #dabefa; }
 
 .demo-chat blockquote {
   margin: 10px 0;
@@ -198,7 +208,7 @@
 .demo-decision legend { display: flex; align-items: center; gap: 8px; font-weight: 700; }
 .demo-checklist h3 svg { color: #dbc0f6; }
 .demo-checklist ul { margin-top: 10px; }
-.demo-checklist li { display: flex; gap: 9px; align-items: center; padding: 8px 0; }
+.demo-checklist li { display: flex; gap: 14px; align-items: center; padding: 8px 0; }
 .demo-checklist small { display: block; color: #cbbdd5; font-size: .8125rem; }
 .demo-check { flex: 0 0 17px; margin-left: auto; color: #a4e2bf; }
 

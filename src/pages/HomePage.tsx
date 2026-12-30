@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowRight, Bell, Calendar, CalendarDays, Check, Clipboard, ClipboardList, FolderOpen, Mail, Megaphone, MessageSquare, ShieldCheck } from 'lucide-react';
+import { useReducedMotion } from 'motion/react';
 import { DownloadButton } from '@/components/layout';
+import { type BotActivity, BotMark, BotStatusMark, CAST, WorkspaceDemo } from '@/components/workspace';
 import './home.css';
 
 const venues = [
@@ -10,8 +12,8 @@ const venues = [
 ] as const;
 
 const helpers = [
-  { name: 'Sam', initial: 'S', task: 'Compare costs', detail: 'Checked prices and inclusions', color: 'mint' },
-  { name: 'Priya', initial: 'P', task: 'Check requirements', detail: 'Checked capacity, dates and access', color: 'lavender' },
+  { bot: CAST.scout, task: 'Compare costs', detail: 'Checked prices and inclusions' },
+  { bot: CAST.legal, task: 'Check requirements', detail: 'Checked capacity, dates and access' },
 ] as const;
 
 type Day = 'Tuesday' | 'Wednesday';
@@ -38,8 +40,25 @@ function ReplyDraft({ draft }: { draft: string }) {
   );
 }
 
+const DRAFT_MS = 1400;
+
 function VenueDemo() {
+  const reducedMotion = useReducedMotion();
   const [day, setDay] = useState<Day | null>(null);
+  const [drafting, setDrafting] = useState(false);
+  const jarvis: BotActivity = drafting ? 'working' : day ? 'answered' : 'needsYou';
+
+  useEffect(() => {
+    if (!drafting) return;
+    const timer = window.setTimeout(() => setDrafting(false), DRAFT_MS);
+    return () => window.clearTimeout(timer);
+  }, [drafting, day]);
+
+  function choose(next: Day) {
+    setDay(next);
+    setDrafting(!reducedMotion);
+  }
+
   const venue = day === 'Tuesday' ? venues[0] : venues[1];
   const draft = day
     ? `Hi ${venue.name} team, could you hold ${day} for our 30-person workshop at the quoted rate of ${venue.price}? Please confirm the step-free entrance and let us know how long you can hold the date. Thanks!`
@@ -47,8 +66,6 @@ function VenueDemo() {
 
   return (
     <section className="venue-demo home-width" id="how-it-works" aria-labelledby="demo-heading" tabIndex={-1}>
-      <div id="screens" className="home-anchor" />
-      <div id="workspace" className="home-anchor" />
       <div className="demo-heading">
         <p className="home-kicker"><span /> Interactive example</p>
         <h2 id="demo-heading">Choose a venue for a team workshop.</h2>
@@ -77,11 +94,11 @@ function VenueDemo() {
             </details>
 
             <div className="demo-byline">
-              <img src="/assets/app-icon-light.png" alt="" width={28} height={28} />
-              SwarmHub
+              <BotMark {...CAST.jarvis.look} size={28} facesText />
+              {CAST.jarvis.name}
             </div>
-            <p className="demo-message">Sam checked the costs and Priya verified the requirements. Two venues meet the brief, on different days.</p>
-            <p className="sr-only" role="status">{day ? `Recommended ${venue.name} on ${day} for ${venue.price}. Reply draft ready to review below.` : ''}</p>
+            <p className="demo-message">Scout checked the costs and Legal verified the requirements. Two venues meet the brief, on different days.</p>
+            <p className="sr-only" role="status">{day && !drafting ? `Recommended ${venue.name} on ${day} for ${venue.price}. Reply draft ready to review below.` : ''}</p>
           </div>
 
           <aside className="demo-sidebar" aria-label="Team progress and decision">
@@ -89,13 +106,21 @@ function VenueDemo() {
               <h3><ClipboardList size={17} aria-hidden="true" /> Team checklist</h3>
               <ul>
                 {helpers.map((helper) => (
-                  <li key={helper.name}>
-                    <span className={`demo-avatar avatar-${helper.color}`} aria-hidden="true">{helper.initial}</span>
-                    <div><strong>{helper.name} · {helper.task}</strong><small>{helper.detail}</small></div>
+                  <li key={helper.bot.name}>
+                    <BotStatusMark look={helper.bot.look} activity="answered" size={28} />
+                    <div><strong>{helper.bot.name} · {helper.task}</strong><small>{helper.detail}</small></div>
                     <Check size={17} className="demo-check" aria-hidden="true" />
                     <span className="sr-only">Complete</span>
                   </li>
                 ))}
+                <li>
+                  <BotStatusMark look={CAST.jarvis.look} activity={jarvis} size={28} />
+                  <div>
+                    <strong>{CAST.jarvis.name} · Write the reply</strong>
+                    <small>{drafting ? 'Writing the reply…' : day ? 'Ready for you to check' : 'Waits for your choice'}</small>
+                  </div>
+                  {day && !drafting && <Check size={17} className="demo-check" aria-hidden="true" />}
+                </li>
               </ul>
             </div>
 
@@ -105,7 +130,7 @@ function VenueDemo() {
               <div className="demo-options">
                 {(['Tuesday', 'Wednesday'] as const).map((option) => (
                   <label key={option}>
-                    <input type="radio" name="workshop-day" value={option} checked={day === option} onChange={() => setDay(option)} />
+                    <input type="radio" name="workshop-day" value={option} checked={day === option} onChange={() => choose(option)} />
                     {option === 'Tuesday' ? 'Keep Tuesday' : 'Switch to Wednesday'}
                   </label>
                 ))}
@@ -113,7 +138,7 @@ function VenueDemo() {
             </fieldset>
           </aside>
 
-          {day && (
+          {day && !drafting && (
             <section className="demo-result" aria-labelledby="recommendation">
               <h3 id="recommendation">Recommend {venue.name} for {day}</h3>
               <p>{venue.price} · {venue.seats} seats · Step-free access</p>
@@ -148,10 +173,19 @@ export function HomePage() {
         <h1 id="hero-heading">Give your AI team a job.<br className="hero-break" /> <em>Keep the final say.</em></h1>
         <p>Ask your team to pull together a weekly update, prepare a campaign brief, or compare supplier quotes. Follow the work in one conversation and make the decisions that need you.</p>
         <div className="home-actions">
-          <a className="home-primary" href="#how-it-works">See how it works <ArrowDown size={17} aria-hidden="true" /></a>
+          <a className="home-primary" href="#workspace">See how it works <ArrowDown size={17} aria-hidden="true" /></a>
           <DownloadButton variant="secondary" className="home-download" />
         </div>
         <p className="setup-note">macOS 14+ · Bring your AI provider login or API key. <a href="/setup/#models">See supported providers</a></p>
+      </section>
+
+      <section className="home-workspace home-width" id="workspace" aria-labelledby="workspace-heading" tabIndex={-1}>
+        <div id="screens" className="home-anchor" />
+        <div className="workspace-heading">
+          <h2 id="workspace-heading">See who is working, and on what.</h2>
+          <p>Pick a bot, peek into a helper’s terminal, or answer a request. This is a working sample of the app with made-up data.</p>
+        </div>
+        <WorkspaceDemo />
       </section>
 
       <VenueDemo />

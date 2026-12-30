@@ -107,6 +107,36 @@ export const BROWSER_BOX_PILLARS: BrowserBoxPillar[] = [
   },
 ];
 
+export type LivePreviewId = 'helpers' | 'steps' | 'approvals';
+
+export interface LivePreview {
+  id: LivePreviewId;
+  title: string;
+  description: string;
+}
+
+/** The working previews on the features page; `LivePreviews` draws each one. */
+export const LIVE_PREVIEWS: LivePreview[] = [
+  {
+    id: 'helpers',
+    title: 'Helpers and scripts, under their bot',
+    description:
+      'A dotted ring turns round every helper at work. Each row shows its state, model and running time, and one button opens its terminal. Scripts left running on a server are listed too.',
+  },
+  {
+    id: 'steps',
+    title: 'A plan that ticks itself off',
+    description:
+      'A bot posts its plan in the chat and marks each step as it goes, so you can see what is done, what it is doing now and what is left.',
+  },
+  {
+    id: 'approvals',
+    title: 'You approve what leaves the workspace',
+    description:
+      'Check an email before it goes out, or allow a saved login once. Browser Box fills the login, and the bot never sees the password.',
+  },
+];
+
 export interface CapabilityBentoItem {
   id: string;
   eyebrow: string;
@@ -147,7 +177,7 @@ export const CAPABILITIES_BENTO: CapabilityBentoItem[] = [
     eyebrow: 'Human in the loop',
     title: 'Needs Attention inline approvals & autonomy',
     description:
-      'Answer single-choice cards (with the bot’s Recommended pick), multi-select prompts, email reviews, and drafts directly in Needs Attention. Safe defaults fire once at deadline and never grant consent.',
+      'Answer single-choice cards (with the bot’s Recommended pick), multi-select prompts, email reviews, and drafts directly in Needs Attention. Nothing is ever answered for you: a card waits until you decide.',
     highlights: [
       'Dismiss, Hide until changed, Clear All + Undo',
       'Asks first · Asks when it matters · Does not ask',
@@ -311,9 +341,9 @@ export const EVERYDAY_CONTROLS: FaqItem[] = [
       'Bots propose structured project-scoped notes with operator review and immutable revisions. Search across all approved notes with native SQLite FTS5 BM25 ranking and highlighted snippets.',
   },
   {
-    question: 'Answer inline choices & set safe deadlines',
+    question: 'Answer choices, emails and Vault requests in one place',
     answer:
-      'Resolve single-choice cards (with the bot’s Recommended option highlighted), multi-select prompts, email reviews, and drafts directly in Needs Attention. If unanswered by deadline, the server fires the explicit safe default once—a default never grants consent.',
+      'Resolve single-choice cards (with the bot’s Recommended option highlighted), multi-select prompts, email reviews, and drafts directly in Needs Attention. SwarmHub never answers a card for you.',
   },
   {
     question: 'Open a chat at the first unread reply',
@@ -406,7 +436,7 @@ export const GROK_BOT_COMPARISON: ComparisonRow[] = [
   {
     category: 'Needs Attention & autonomy',
     swarmhub:
-      'Unified Needs Attention inbox with inline single/multi-choice cards, Recommended picks, safe deadlines (never granting consent), Dismiss/Clear All + Undo, and 3 per-bot autonomy levels with an automatic command reviewer.',
+      'Unified Needs Attention inbox with inline single/multi-choice cards, Recommended picks, cards that are never answered for you, Dismiss/Clear All + Undo, and 3 per-bot autonomy levels with an automatic command reviewer.',
     grokBot:
       'Auto-review rules let you require approval for sensitive actions such as sending an email on the cloud computer.',
     grokLink: {

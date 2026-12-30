@@ -13,14 +13,15 @@ export interface PageShellProps {
 }
 
 function PageviewBeacon() {
-  const { version } = useReleases();
+  const { version, loading } = useReleases();
   const sentRef = useRef(false);
 
   useEffect(() => {
-    if (sentRef.current) return;
+    // Until the lookup ends, `version` is only the built-in fallback.
+    if (loading || sentRef.current) return;
     sentRef.current = true;
     trackPageview(version);
-  }, [version]);
+  }, [loading, version]);
 
   return null;
 }

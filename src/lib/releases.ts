@@ -7,6 +7,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
+import { LATEST_SHIPPED_VERSION } from '@/data/releases';
 
 // Faithful TypeScript port of dist/app.js lines 150–259
 export const LATEST_RELEASE_PAGE =
@@ -16,7 +17,8 @@ export const LATEST_RELEASE_API =
 export const GITHUB_STARS_API =
   'https://img.shields.io/github/stars/conrader/swarmhub.json';
 
-export const DEFAULT_VERSION = 'v0.8.163';
+/** Shown until GitHub answers, and when it does not. */
+export const DEFAULT_VERSION = LATEST_SHIPPED_VERSION;
 export const DEFAULT_DETAIL = 'macOS 14+ · Latest stable release on GitHub';
 export const DEFAULT_INSTALL_INSTRUCTIONS =
   'Open the DMG or unzip the download, move SwarmHub to Applications, and launch the app.';

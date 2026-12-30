@@ -11,8 +11,10 @@ import { DownloadButton } from '@/components/layout';
 import { AuroraBackdrop, SpotlightCard } from '@/components/reactbits';
 import {
   ALL_SCREENS,
+  IPHONE_SCREENS,
   ScreenLightbox,
 } from '@/components/screens';
+import { PhoneMockup, type PhoneScreen } from '@/components/workspace';
 import {
   AI_RUNTIMES,
   BROWSER_BOX_ENABLE_COMMAND,
@@ -501,35 +503,19 @@ export function SetupPage() {
                   onClick={() =>
                     setLightboxIndex(screenIndexById.get('chats') ?? 0)
                   }
-                  aria-label="Inspect full-size iPhone companion screenshots"
+                  aria-label="Open the iPhone app illustrations full size"
                   className="group relative flex items-center justify-center gap-3 rounded-[22px] border border-line-strong bg-frame p-4"
                 >
-                  <div className="rounded-[24px] border-[4px] border-[#2c2c2e] bg-[#0b0b0c] p-0.5 shadow-xl">
-                    <div className="overflow-hidden rounded-[19px]">
-                      <img
-                        src={`/assets/mobile/chats-${theme}.png`}
-                        width={1206}
-                        height={2622}
-                        loading="lazy"
-                        decoding="async"
-                        alt="SwarmHub iPhone companion Chats screen listing your agents."
-                        className="block h-[230px] w-auto object-contain"
-                      />
-                    </div>
-                  </div>
-                  <div className="rounded-[24px] border-[4px] border-[#2c2c2e] bg-[#0b0b0c] p-0.5 shadow-xl">
-                    <div className="overflow-hidden rounded-[19px]">
-                      <img
-                        src={`/assets/mobile/approvals-${theme}.png`}
-                        width={1206}
-                        height={2622}
-                        loading="lazy"
-                        decoding="async"
-                        alt="SwarmHub iPhone companion Approvals screen showing a pending request."
-                        className="block h-[230px] w-auto object-contain"
-                      />
-                    </div>
-                  </div>
+                  {IPHONE_SCREENS.filter(
+                    ({ id }) => id === 'chats' || id === 'approvals',
+                  ).map((item) => (
+                    <PhoneMockup
+                      key={item.id}
+                      screen={item.id as PhoneScreen}
+                      alt={item.alt}
+                      height="min(270px, 74vw)"
+                    />
+                  ))}
                   <span className="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-full border border-line-strong bg-card/95 px-2.5 py-1 text-[11px] font-medium text-ink opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                     <Maximize2 className="h-3 w-3" aria-hidden="true" />
                     Zoom

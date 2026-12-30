@@ -1,3 +1,4 @@
+import { type ReactNode } from 'react';
 import {
   ArrowRight,
   ChevronDown,
@@ -13,11 +14,24 @@ import {
 import { AuroraBackdrop, SpotlightCard } from '@/components/reactbits';
 import { ScreenInspector } from '@/components/screens';
 import {
+  ApprovalCard,
+  BotStatusMark,
+  CAST,
+  HelperTree,
+  JARVIS_HELPERS,
+  JARVIS_SCRIPTS,
+  SIGNUP_STEPS,
+  StepChecklist,
+  useDemoClock,
+} from '@/components/workspace';
+import {
   BROWSER_BOX_PILLARS,
   CAPABILITIES_BENTO,
   EVERYDAY_CONTROLS,
+  LIVE_PREVIEWS,
+  type LivePreviewId,
 } from '@/data/features';
-import { RELEASE_TIMELINE } from '@/data/releases';
+import { RELEASE_TIMELINE, type ReleaseEntry } from '@/data/releases';
 import { useReleases } from '@/lib/releases';
 import { DownloadBand } from './shared/PagePrimitives';
 
@@ -38,6 +52,110 @@ const BROWSER_BOX_PASTELS = [
   'var(--sh-pastel-coral)',
   'var(--sh-pastel-mint)',
 ];
+
+/** Releases shown at once; the rest fold away below them. */
+const RECENT_RELEASES = 6;
+const FIRST_VERSION = RELEASE_TIMELINE[RELEASE_TIMELINE.length - 1].version;
+
+function ReleaseList({ entries }: { entries: ReleaseEntry[] }) {
+  return (
+    <ol className="relative space-y-5 border-l border-line-strong pl-5 sm:pl-7">
+      {entries.map((entry) => (
+        <li key={entry.version} className="relative">
+          <span
+            aria-hidden="true"
+            className={`absolute -left-[26px] top-6 h-3 w-3 rounded-full border-2 border-canvas sm:-left-[34px] ${
+              entry.badge ? 'bg-pastel-mint' : 'bg-line-strong'
+            }`}
+          />
+          <article
+            className="rounded-[20px] border border-line bg-card p-6"
+            style={{ boxShadow: 'var(--sh-shadow-sm)' }}
+          >
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <h3 className="font-mono text-lg font-semibold text-ink">
+                    SwarmHub {entry.version}
+                  </h3>
+                  {entry.badge && (
+                    <span className="rounded-full bg-pastel-mint px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#141414]">
+                      {entry.badge}
+                    </span>
+                  )}
+                </div>
+                <p className="mt-1 font-mono text-xs text-muted">
+                  {entry.meta}
+                </p>
+              </div>
+              <a
+                href={entry.releaseUrl}
+                className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-elevated px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-card-hover"
+              >
+                Release notes
+                <ExternalLink
+                  className="h-3 w-3 text-muted"
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
+
+            <p className="mt-3.5 text-sm leading-relaxed text-ink-secondary">
+              {entry.summary}
+            </p>
+
+            <ul className="mt-4 grid gap-3 border-t border-line pt-4 sm:grid-cols-2">
+              {entry.highlights.map((item) => (
+                <li key={item.label} className="text-sm text-muted">
+                  <strong className="font-semibold text-ink">
+                    {item.label}.
+                  </strong>{' '}
+                  {item.detail}
+                </li>
+              ))}
+            </ul>
+          </article>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function HelperPreview() {
+  const seconds = useDemoClock();
+  const { look, name } = CAST.jarvis;
+  return (
+    <div className="rounded-[14px] border border-line-strong bg-frame-inset py-2">
+      <div className="ws-bot">
+        <BotStatusMark look={look} activity="working" size={30} />
+        <span className="ws-bot-text">
+          <span className="ws-bot-name">{name}</span>
+          <span className="ws-bot-line">Its helpers are working</span>
+        </span>
+      </div>
+      <HelperTree
+        look={look}
+        parentName={name}
+        helpers={JARVIS_HELPERS}
+        scripts={JARVIS_SCRIPTS}
+        seconds={seconds}
+      />
+    </div>
+  );
+}
+
+const PREVIEWS: Record<LivePreviewId, () => ReactNode> = {
+  helpers: () => <HelperPreview />,
+  steps: () => (
+    <StepChecklist title="Finish the signup page" steps={SIGNUP_STEPS} />
+  ),
+  approvals: () => (
+    <div className="grid items-start gap-4 lg:grid-cols-2">
+      <ApprovalCard kind="email" />
+      <ApprovalCard kind="vault" />
+    </div>
+  ),
+};
 
 export function FeaturesPage() {
   const { version, releaseNotesUrl } = useReleases();
@@ -65,6 +183,7 @@ export function FeaturesPage() {
             className="mt-8 flex flex-wrap gap-2"
           >
             {[
+              { href: '#live-previews', label: 'Live previews' },
               { href: '#browser-box', label: 'Browser Box' },
               { href: '#recent-releases', label: 'Recent releases' },
               { href: '#team-title', label: 'Team & screens' },
@@ -83,6 +202,37 @@ export function FeaturesPage() {
           </nav>
         </section>
       </AuroraBackdrop>
+
+      {/* ==================== LIVE PREVIEWS (#live-previews) ==================== */}
+      <section
+        id="live-previews"
+        aria-labelledby="live-previews-title"
+        className="mx-auto max-w-6xl scroll-mt-24 px-4 pt-16 sm:px-6 sm:pt-24"
+      >
+        <h2 id="live-previews-title" className="text-section-heading text-ink">
+          Try the workspace
+        </h2>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+          These are working samples of the app’s own rows and cards, with
+          made-up data. Press anything.
+        </p>
+        <div className="mt-10 grid gap-x-8 gap-y-12 lg:grid-cols-2">
+          {LIVE_PREVIEWS.map((preview) => (
+            <article
+              key={preview.id}
+              className={preview.id === 'approvals' ? 'lg:col-span-2' : ''}
+            >
+              <h3 className="text-lg font-semibold text-ink">
+                {preview.title}
+              </h3>
+              <p className="mt-2 mb-5 max-w-[64ch] text-sm leading-relaxed text-muted">
+                {preview.description}
+              </p>
+              {PREVIEWS[preview.id]()}
+            </article>
+          ))}
+        </div>
+      </section>
 
       {/* ==================== BROWSER BOX (#browser-box) ==================== */}
       <section
@@ -159,7 +309,7 @@ export function FeaturesPage() {
           <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <p className="font-mono-tabular text-xs font-medium uppercase tracking-widest text-muted">
-                Release timeline · v0.8.155 → {version}
+                Release timeline · {FIRST_VERSION} → {version}
               </p>
               <h2
                 id="recent-releases-title"
@@ -185,65 +335,19 @@ export function FeaturesPage() {
             </a>
           </div>
 
-          <ol className="relative space-y-5 border-l border-line-strong pl-5 sm:pl-7">
-            {RELEASE_TIMELINE.map((entry) => (
-              <li key={entry.version} className="relative">
-                <span
-                  aria-hidden="true"
-                  className={`absolute -left-[26px] top-6 h-3 w-3 rounded-full border-2 border-canvas sm:-left-[34px] ${
-                    entry.badge ? 'bg-pastel-mint' : 'bg-line-strong'
-                  }`}
-                />
-                <article
-                  className="rounded-[20px] border border-line bg-card p-6"
-                  style={{ boxShadow: 'var(--sh-shadow-sm)' }}
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2.5">
-                        <h3 className="font-mono text-lg font-semibold text-ink">
-                          SwarmHub {entry.version}
-                        </h3>
-                        {entry.badge && (
-                          <span className="rounded-full bg-pastel-mint px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#141414]">
-                            {entry.badge}
-                          </span>
-                        )}
-                      </div>
-                      <p className="mt-1 font-mono text-xs text-muted">
-                        {entry.meta}
-                      </p>
-                    </div>
-                    <a
-                      href={entry.releaseUrl}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-elevated px-3.5 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-card-hover"
-                    >
-                      Release notes
-                      <ExternalLink
-                        className="h-3 w-3 text-muted"
-                        aria-hidden="true"
-                      />
-                    </a>
-                  </div>
-
-                  <p className="mt-3.5 text-sm leading-relaxed text-ink-secondary">
-                    {entry.summary}
-                  </p>
-
-                  <ul className="mt-4 grid gap-3 border-t border-line pt-4 sm:grid-cols-2">
-                    {entry.highlights.map((item) => (
-                      <li key={item.label} className="text-sm text-muted">
-                        <strong className="font-semibold text-ink">
-                          {item.label}.
-                        </strong>{' '}
-                        {item.detail}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              </li>
-            ))}
-          </ol>
+          <ReleaseList entries={RELEASE_TIMELINE.slice(0, RECENT_RELEASES)} />
+          <details className="group mt-6">
+            <summary className="btn-pill-glass inline-flex list-none items-center gap-2 px-5 py-2.5 text-sm [&::-webkit-details-marker]:hidden">
+              Earlier releases
+              <ChevronDown
+                className="h-4 w-4 text-muted transition-transform duration-200 group-open:rotate-180"
+                aria-hidden="true"
+              />
+            </summary>
+            <div className="mt-6">
+              <ReleaseList entries={RELEASE_TIMELINE.slice(RECENT_RELEASES)} />
+            </div>
+          </details>
         </div>
       </section>
 
