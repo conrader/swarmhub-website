@@ -5,8 +5,12 @@ import React, {
   useEffect,
   useLayoutEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
+
+const useIsomorphicLayoutEffect =
+  typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 export type Theme = 'dark' | 'light';
 
@@ -58,13 +62,20 @@ export function ThemeProvider({
 }): React.ReactElement {
   // Pages are prerendered in the dark theme, so the first render must be dark too.
   const [theme, setThemeState] = useState<Theme>('dark');
+  const hydrated = useRef(false);
 
   // Then take up the visitor's own theme before the browser paints.
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const initial = getInitialTheme();
+    hydrated.current = true;
     setThemeState(initial);
     applyThemeToDocument(initial);
   }, []);
+
+  useEffect(() => {
+    if (!hydrated.current) return;
+    applyThemeToDocument(theme);
+  }, [theme]);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return;

@@ -33,8 +33,8 @@ const PAGES: PrerenderPage[] = [
     minText: 3000,
     mustContain: 'table',
   },
-  { file: 'privacy/index.html', route: 'privacy', page: <PrivacyPage /> },
-  { file: 'terms/index.html', route: 'terms', page: <TermsPage /> },
+  { file: 'privacy/index.html', route: 'privacy', page: <PrivacyPage />, minText: 3000 },
+  { file: 'terms/index.html', route: 'terms', page: <TermsPage />, minText: 3000 },
   { file: '404.html', route: 'not-found', page: <NotFoundPage /> },
 ];
 

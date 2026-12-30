@@ -227,9 +227,9 @@ export function VsGrokBotPage() {
       <section
         id="faq"
         aria-labelledby="faq-heading"
-        className="border-t border-line bg-frame-inset/50"
+        className="scroll-mt-24 border-t border-line bg-frame-inset/50"
       >
-        <div className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
           <h2 id="faq-heading" className="text-section-heading text-ink">
             Common questions
           </h2>
