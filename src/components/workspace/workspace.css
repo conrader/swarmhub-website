@@ -36,7 +36,8 @@
 [data-paused] .ws-ring,
 [data-paused] .ws-spin,
 [data-paused] .ws-eye,
-[data-paused] .ws-mark .ws-mark-body { animation-play-state: paused; }
+[data-paused] .ws-mark .ws-mark-body,
+[data-paused] .ws-composer-status [data-waking] { animation-play-state: paused; }
 
 /* Window */
 .ws-demo {
@@ -82,7 +83,7 @@
 .ws-bot-name { display: flex; align-items: center; gap: 5px; font-weight: 650; }
 .ws-bot-name svg { width: 12px; height: 12px; fill: var(--sh-amber); color: var(--sh-amber); }
 .ws-bot-line { display: block; overflow: hidden; color: var(--sh-muted); font-size: .8125rem; text-overflow: ellipsis; white-space: nowrap; }
-.ws-bot-line[data-activity="needsYou"] { color: var(--sh-amber); }
+.ws-bot-line[data-activity="needsYou"] { color: color-mix(in srgb, var(--sh-amber) 75%, var(--sh-ink)); }
 .ws-time { flex: none; color: var(--sh-muted); font-family: var(--font-mono); font-size: .6875rem; font-variant-numeric: tabular-nums; }
 
 /* Helper tree */

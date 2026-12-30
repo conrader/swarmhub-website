@@ -44,7 +44,7 @@ export function StepChecklist({ title, steps, initialDone = 1, paused, className
         <span className="ws-steps-count">
           {Math.min(done, steps.length)} of {steps.length}
         </span>
-        {(paused === undefined || finished) && (
+        {(paused === undefined || (finished && !paused)) && (
           <button
             type="button"
             className="ws-icon-button"

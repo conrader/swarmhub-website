@@ -15,6 +15,8 @@ export interface PageShellProps {
 function PageviewBeacon() {
   const { version, loading } = useReleases();
   const sentRef = useRef(false);
+  const versionRef = useRef(version);
+  versionRef.current = version;
 
   useEffect(() => {
     // Until the lookup ends, `version` is only the built-in fallback.
@@ -22,6 +24,17 @@ function PageviewBeacon() {
     sentRef.current = true;
     trackPageview(version);
   }, [loading, version]);
+
+  useEffect(() => {
+    // Flush once on quick navigation away so early exits are still counted.
+    const flush = () => {
+      if (sentRef.current) return;
+      sentRef.current = true;
+      trackPageview(versionRef.current);
+    };
+    window.addEventListener('pagehide', flush);
+    return () => window.removeEventListener('pagehide', flush);
+  }, []);
 
   return null;
 }

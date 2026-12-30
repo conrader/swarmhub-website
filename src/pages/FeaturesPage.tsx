@@ -1,4 +1,5 @@
 import { type ReactNode } from 'react';
+import { useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
   ChevronDown,
@@ -122,10 +123,14 @@ function ReleaseList({ entries }: { entries: ReleaseEntry[] }) {
 }
 
 function HelperPreview() {
-  const seconds = useDemoClock();
+  const reducedMotion = useReducedMotion();
+  const seconds = useDemoClock(Boolean(reducedMotion));
   const { look, name } = CAST.jarvis;
   return (
-    <div className="rounded-[14px] border border-line-strong bg-frame-inset py-2">
+    <div
+      className="rounded-[14px] border border-line-strong bg-frame-inset py-2"
+      data-paused={reducedMotion ? '' : undefined}
+    >
       <div className="ws-bot">
         <BotStatusMark look={look} activity="working" size={30} />
         <span className="ws-bot-text">
