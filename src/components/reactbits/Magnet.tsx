@@ -1,5 +1,6 @@
 import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion, useSpring } from 'motion/react';
+import { motion, useSpring } from 'motion/react';
+import { useReducedMotion } from '@/lib/useReducedMotion';
 
 export interface MagnetProps {
   children: ReactNode;

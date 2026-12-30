@@ -1,6 +1,6 @@
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { ArrowUp, Pause, Play, RotateCcw, Star } from 'lucide-react';
-import { useReducedMotion } from 'motion/react';
+import { useReducedMotion } from '@/lib/useReducedMotion';
 import { ActivityRing, type BotActivity, BotStatusMark } from './ActivityRing';
 import { ApprovalCard, type ApprovalDecision } from './ApprovalCard';
 import { BotMark } from './BotMark';

@@ -6,7 +6,7 @@ Run persistent AI agent teams on your Mac (`127.0.0.1:8787`) or your own always-
 
 During setup, “Bring my Grok bot” imports your bot’s instructions and preserves available local chat history as a readable archive on your Mac with automatic secret filtering and summarization.
 
-## SwarmHub v0.8.275 (Workspace server 0.2.195)
+## SwarmHub v0.8.277 (Workspace server 0.2.197)
 
 [Latest release](https://github.com/conrader/swarmhub/releases/latest) · [Release timeline](https://swarmhub.org/features/#recent-releases)
 
@@ -29,7 +29,8 @@ During setup, “Bring my Grok bot” imports your bot’s instructions and pres
 ## Documentation & Routes
 
 - [SwarmHub](https://swarmhub.org/): Product overview, interactive sample workspace, workshop venue comparison, and examples for marketing and management.
-- [Features](https://swarmhub.org/features/): live previews of helpers, checklists and approvals, Browser Box, `v0.8.155`–`v0.8.275` release timeline, workflow matrix, and everyday controls.
+- [Features](https://swarmhub.org/features/): live previews of helpers, checklists and approvals, Browser Box, `v0.8.155`–`v0.8.277` release timeline, workflow matrix, and everyday controls.
 - [Setup guide](https://swarmhub.org/setup/): Installation, local Mac vs SSH server, 4 AI runtimes, iPhone companion (Xcode build, one-click pairing), Browser Box, updates, and build from source.
 - [SwarmHub vs Grok Bot](https://swarmhub.org/vs/grok-bot/): Pricing, runtimes, hosting, Browser Box, parallel worktree helpers, approvals, and migration.
+- [Full reference for AI assistants](https://swarmhub.org/llms-full.txt): Requirements, installation, servers, permissions, Browser Box, Missions, helpers, and comparisons in one text file.
 - [GitHub repository](https://github.com/conrader/swarmhub): Source code (MIT license), documentation, and releases.

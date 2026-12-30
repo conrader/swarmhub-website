@@ -122,11 +122,8 @@ export function updateDownloadMetadata(url: string, version?: string): void {
           const record = node as Record<string, unknown>;
           if (record['@type'] === 'SoftwareApplication') {
             record.downloadUrl = url;
-            if (version) {
-              record.softwareVersion = version;
-            } else {
-              delete record.softwareVersion;
-            }
+            // Without an answer from GitHub, the version from the build stays.
+            if (version) record.softwareVersion = version.replace(/^v/, '');
           }
           if (record.about) {
             if (Array.isArray(record.about)) {

@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react';
-import { useReducedMotion } from 'motion/react';
+import { useReducedMotion } from '@/lib/useReducedMotion';
 import {
   ArrowRight,
   ChevronDown,

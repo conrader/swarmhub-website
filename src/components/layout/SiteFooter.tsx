@@ -180,7 +180,7 @@ export function SiteFooter() {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-line pt-6 text-xs text-subtle sm:flex-row sm:items-center">
           <p>
-            SwarmHub · MIT Open Source · Avatars inspired by{' '}
+            SwarmHub · MIT Open Source · Published by DMT sp. z o.o. · Avatars inspired by{' '}
             <a
               href="https://github.com/Jakubantalik/Libraries.dev"
               className="text-muted underline decoration-line hover:text-ink"

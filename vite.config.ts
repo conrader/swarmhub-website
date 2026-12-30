@@ -3,7 +3,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
@@ -12,7 +12,9 @@ export default defineConfig({
   },
   publicDir: 'public',
   build: {
-    outDir: 'dist',
+    // The second build in `npm run build` only feeds scripts/prerender.mjs.
+    outDir: isSsrBuild ? 'dist-ssr' : 'dist',
+    copyPublicDir: !isSsrBuild,
     emptyOutDir: true,
     target: 'es2022',
     rollupOptions: {
@@ -27,4 +29,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

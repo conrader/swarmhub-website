@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Check, Circle, LoaderCircle, Pause, Play, RotateCcw } from 'lucide-react';
-import { useReducedMotion } from 'motion/react';
+import { useReducedMotion } from '@/lib/useReducedMotion';
 
 export interface StepChecklistProps {
   title: string;

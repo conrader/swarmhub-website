@@ -459,3 +459,52 @@ export const GROK_BOT_COMPARISON: ComparisonRow[] = [
       'Native to the xAI / Grok Bot ecosystem; no local open-source export server.',
   },
 ];
+
+/** Shown on the comparison page and published there as FAQPage data. */
+export const GROK_BOT_QUESTIONS: FaqItem[] = [
+  {
+    question: 'What does SwarmHub cost compared with Grok Bot?',
+    answer:
+      'SwarmHub costs $0. You pay only your own AI provider, through a login or API key you already have. Grok Bot is included with eligible X, SuperGrok and Grok Business plans, plus some legacy Cursor plans, and its weekly usage allowance depends on the plan.',
+    link: {
+      label: 'See eligible Grok Bot plans',
+      href: 'https://docs.x.ai/grok-bot/get-started',
+    },
+  },
+  {
+    question: 'Is SwarmHub open source?',
+    answer:
+      'Yes. The Mac app, the iPhone companion and the workspace server are published on GitHub under the MIT license, so you can read, build and change them. Grok Bot is a managed service from xAI.',
+    link: {
+      label: 'Browse the source',
+      href: 'https://github.com/conrader/swarmhub',
+    },
+  },
+  {
+    question: 'Which AI models can I use?',
+    answer:
+      'In SwarmHub you choose Claude Code, Codex, Antigravity CLI (beta) or OpenCode for each bot, and you can switch models in the middle of a conversation. Grok Bot manages the runtime and selects a model for each task.',
+    link: { label: 'Set up models', href: '/setup/#models' },
+  },
+  {
+    question: 'Where do my files and chats live?',
+    answer:
+      'With SwarmHub they stay on your Mac or on your own SSH server. Your agent CLI still sends what it works on to the model provider you chose. Grok Bot keeps workspace files and conversation memory on its managed cloud computer.',
+    link: { label: 'Read the privacy policy', href: '/privacy/' },
+  },
+  {
+    question: 'Can I move my Grok bot to SwarmHub?',
+    answer:
+      'Yes. Choose Bring my Grok bot during setup. SwarmHub imports the bot’s instructions and keeps the chat history available on your Mac as a readable archive. Secrets are filtered out and the history is summarized before the new bot receives it.',
+    link: { label: 'Open the setup guide', href: '/setup/#agents' },
+  },
+  {
+    question: 'When is Grok Bot the better choice?',
+    answer:
+      'Choose Grok Bot if you want a managed cloud computer and do not want to install agent CLIs or look after a server. SwarmHub needs a Mac with macOS 14 or later, and bots that run on that Mac stop while it sleeps unless you connect an always-on server.',
+    link: {
+      label: 'Read the Grok Bot FAQ',
+      href: 'https://docs.x.ai/grok-bot/faq',
+    },
+  },
+];

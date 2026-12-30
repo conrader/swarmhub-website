@@ -7,9 +7,15 @@ Static multi-page React 19 + TypeScript + Vite 6 + Tailwind CSS v4 site for [swa
 ```sh
 npm ci
 npm run dev      # local Vite dev server
-npm run build    # tsc --noEmit && vite build -> dist/
+npm run build    # type check, vite build -> dist/, then prerender every page into it
 npm run preview  # preview built dist/
 ```
+
+## Prerendering & structured data
+
+`npm run build` renders every page to static HTML, so crawlers and readers without JavaScript get the full text. The second Vite build compiles `src/prerender.tsx` to `dist-ssr/`, and `scripts/prerender.mjs` writes its output into `dist/`. It fails the build when a page has no single `<h1>` or too little text. The browser then hydrates that HTML (`src/entries/mount.tsx`), so the first render must not depend on the theme, the clock or anything else only the browser knows.
+
+The JSON-LD of `/`, `/features/`, `/setup/` and `/vs/grok-bot/` comes from `src/seo/structuredData.ts`. Its `softwareVersion` is `LATEST_SHIPPED_VERSION` in `src/data/releases.ts`.
 
 ## Mac download & analytics
 

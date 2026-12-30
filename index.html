@@ -20,7 +20,7 @@
   <meta name="twitter:description" content="SwarmHub is an open-source AI team app for Mac. Prepare campaign briefs, compile weekly updates, and compare supplier quotes with your decisions in one conversation.">
   <meta name="twitter:image" content="https://swarmhub.org/assets/share-crew.jpg">
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://swarmhub.org/#website","url":"https://swarmhub.org/","name":"SwarmHub"},{"@type":"SoftwareApplication","@id":"https://swarmhub.org/#app","name":"SwarmHub","url":"https://swarmhub.org/","description":"SwarmHub is an open-source AI team app for Mac. Prepare campaign briefs, compile weekly updates, and compare supplier quotes with your decisions in one conversation.","applicationCategory":"ProductivityApplication","operatingSystem":"macOS","isAccessibleForFree":true,"license":"https://github.com/conrader/swarmhub/blob/main/LICENSE","downloadUrl":"https://github.com/conrader/swarmhub/releases/latest","screenshot":["https://swarmhub.org/assets/screens/dark/chat-main-bot.webp","https://swarmhub.org/assets/screens/light/chat-main-bot.webp"]},{"@type":"SoftwareSourceCode","name":"SwarmHub source code","codeRepository":"https://github.com/conrader/swarmhub","programmingLanguage":"Swift","license":"https://github.com/conrader/swarmhub/blob/main/LICENSE","targetProduct":{"@id":"https://swarmhub.org/#app"}}]}</script>
+  <!--structured-data-->
 
   <link rel="preload" as="font" type="font/woff2" href="/assets/type/inter-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff" href="/assets/type/instrument-italic.woff" crossorigin>
@@ -28,20 +28,6 @@
 </head>
 <body>
   <div id="root"></div>
-  <noscript>
-    <main style="max-width:760px;margin:40px auto;padding:0 20px;font-family:system-ui,-apple-system,sans-serif;line-height:1.6;">
-      <h1>SwarmHub</h1>
-      <p>SwarmHub is a local-first, open-source AI team app for macOS (published by DMT sp. z o.o.) that lets you coordinate AI helpers in one conversation while keeping the final say.</p>
-      <h2>Optional Google Workspace Integrations</h2>
-      <p>SwarmHub optionally integrates with Google Workspace (Gmail, Google Drive, and Google Calendar) so you can read and search email messages, create drafts or send emails with explicit human approval, read, search, create, update, and manage Google Drive files, and view or manage calendar events inside your local workspace.</p>
-      <p>Requested scopes cover Gmail (<code>gmail.readonly</code>, <code>gmail.compose</code>, <code>gmail.send</code>), Google Drive (<code>drive.readonly</code>, <code>drive</code>), Google Calendar (<code>calendar.readonly</code>, <code>calendar.events</code>), and <code>userinfo.email</code>.</p>
-      <p>When you connect Google Workspace, <code>oauth.swarmhub.org</code> acts strictly as a stateless OAuth redirect and token-exchange broker (no-store): it exchanges and processes OAuth tokens strictly in transit to return them to your own workspace and never stores, logs, or retains token values or your Gmail, Drive, or Calendar content. OAuth tokens and fetched Google data remain strictly local on your Mac or self-hosted workspace server, are never stored on SwarmHub servers, and are never used to train AI or ML models.</p>
-      <p>
-        <a href="https://swarmhub.org/privacy/">Privacy Policy</a> ·
-        <a href="https://swarmhub.org/terms/">Terms of Service</a>
-      </p>
-    </main>
-  </noscript>
   <script type="module" src="/src/entries/home.tsx"></script>
 </body>
 </html>

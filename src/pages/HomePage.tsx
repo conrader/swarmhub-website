@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowRight, Bell, Calendar, CalendarDays, Check, Clipboard, ClipboardList, FolderOpen, Mail, Megaphone, MessageSquare, ShieldCheck } from 'lucide-react';
-import { useReducedMotion } from 'motion/react';
+import { useReducedMotion } from '@/lib/useReducedMotion';
 import { DownloadButton } from '@/components/layout';
 import { type BotActivity, BotMark, BotStatusMark, CAST, WorkspaceDemo } from '@/components/workspace';
 import './home.css';

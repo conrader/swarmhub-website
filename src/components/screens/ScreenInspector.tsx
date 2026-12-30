@@ -14,7 +14,8 @@ import {
   Sun,
   X,
 } from 'lucide-react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useReducedMotion } from '@/lib/useReducedMotion';
 import { PhoneMockup, type PhoneScreen } from '@/components/workspace';
 import { useTheme, type Theme } from '@/lib/theme';
 

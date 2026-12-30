@@ -1,0 +1,214 @@
+# SwarmHub: full reference
+
+> SwarmHub is an open-source Mac app for running a team of AI agents. Each bot is a coding or work agent (Claude Code, Codex, Antigravity CLI or OpenCode) with its own chat, instructions and project folders. The bots run on your Mac or on your own SSH server, and you approve what matters in one place. SwarmHub costs $0 and is licensed under the MIT license. Your AI provider bills you separately.
+
+This file expands on https://swarmhub.org/llms.txt. It describes SwarmHub v0.8.277 (workspace server 0.2.197), released on 30 December 2026. For newer versions, see https://github.com/conrader/swarmhub/releases/latest.
+
+## Key facts
+
+- Name: SwarmHub
+- Type: native Mac app (SwiftUI), a workspace server (Rust), and an iPhone companion
+- Price: $0, with no SwarmHub subscription and no markup on tokens
+- License: MIT
+- Source code: https://github.com/conrader/swarmhub
+- Website: https://swarmhub.org/
+- Publisher: DMT sp. z o.o.
+- Supported agent programs: Claude Code, Codex, Antigravity CLI (beta), OpenCode
+
+## Requirements
+
+- Mac app: macOS 14 or later on an Apple silicon or Intel Mac. The app is one Universal build, signed with a Developer ID and notarized by Apple.
+- Workspace server: macOS (Apple silicon or Intel) or x86_64 Linux. On other machines, such as ARM Linux servers, you build it from source.
+- AI: at least one supported agent program, installed and signed in on the machine that runs the bots. You use your own login or API key.
+- iPhone companion: iOS 18 or later, connected over Tailscale. You build it with Xcode for now. It is not on the App Store or TestFlight yet.
+- Browser Box: OrbStack, Docker Desktop or rootless Docker is used when it is already installed. Chrome on this Mac needs Chrome 125 or later.
+- There is no Windows, Linux or Android app.
+
+## Install on a Mac
+
+With Homebrew:
+
+```sh
+brew install --cask conrader/swarmhub/swarmhub
+```
+
+Or with the disk image:
+
+1. Download the DMG from https://github.com/conrader/swarmhub/releases/latest
+2. Open it and move SwarmHub to Applications.
+3. Launch the app. The setup window opens on a fresh install.
+
+To build from source on a Mac with Xcode and Swift 6:
+
+```sh
+git clone https://github.com/conrader/swarmhub.git
+cd swarmhub
+./scripts/run.sh
+```
+
+The Mac app updates itself through Sparkle. Settings → Software Update also updates the workspace server on each machine and can go back to the previous version while the data layout still allows it. App and server releases are signed.
+
+## Choose where the bots run
+
+### On this Mac
+
+Choose This Mac in the setup window, then Set Up This Mac. SwarmHub installs its workspace service and, if it is missing, Herdr Core, which runs the agent programs. The service listens on 127.0.0.1:8787 and keeps running while the app is closed. Bots on a Mac stop working while the Mac sleeps.
+
+### On your own SSH server
+
+Choose A server and enter the SSH login of a macOS or Linux machine. If the workspace service is missing, choose Set up on server. The app checks the release signature before it installs anything.
+
+- The server listens on its own loopback address only. The app reaches it through an SSH port forward.
+- The access key is stored in the Mac's Keychain.
+- An always-on server keeps Missions, triggers and /goal loops running while your Mac sleeps.
+- Bots can also work in project folders on other servers over SSH.
+
+Installation details: https://github.com/conrader/swarmhub/blob/main/docs/updates.md#first-install-on-a-server
+
+## Create the first bot
+
+1. Create a Main bot and choose its name, avatar, AI and model.
+2. Send it a task in chat. Its steps and checklist appear while it works.
+3. Let the Main bot propose specialist bots as your work grows, or import a Team Pack with ready-made roles.
+
+You can change a bot's model in the middle of a conversation. Choose Summarize & start fresh only when you want an empty context.
+
+## How a message travels
+
+1. The Mac or iPhone app sends your message to the workspace server.
+2. The server hands it to Herdr Core, which runs the bot's agent program.
+3. The agent program talks directly to your model provider. SwarmHub runs no model proxy.
+4. Tool steps, checklists and replies come back to the app through hooks, and the server saves the reply.
+
+Architecture: https://github.com/conrader/swarmhub/blob/main/docs/architecture.md
+
+## Permissions and approvals
+
+Each bot has one of three autonomy levels. The names in brackets are the values in the server's API.
+
+- Asks first (`careful`): the bot asks before it deletes, sends, spends or deploys.
+- Asks when it matters (`balanced`): the bot asks only before something that cannot be taken back, leaves the server or costs money. This level uses Auto mode, in which an automatic reviewer checks commands.
+- Does not ask (`full`): the bot does not ask, and reports what cannot be undone.
+
+Requests collect in Needs Attention: choices, questions, email reviews, drafts, and requests to use a saved login. Command requests can be allowed once, denied, or remembered for one bot and folder.
+
+### Hard brakes
+
+An unanswered choice card about routine work, such as a test or a review, can go to the Main bot first. Cards with a hard brake stay with you. Hard brakes are:
+
+- spending money
+- sending something outside
+- secrets and sign-in
+- losing data
+- legal, tax and employment matters
+- anything the server cannot read clearly
+
+### Limits of this protection
+
+- Autonomy levels are instructions and rules for the agents. They do not isolate bots from each other.
+- All bots on one server run under the same operating-system account. Project lists and helper settings are not walls between them.
+- To keep a bot away from something, use the agent program's own sandbox, or do not give that server access.
+- The server stores conversations unencrypted in a local SQLite file, and the Mac keeps its own unencrypted copy.
+
+Approvals: https://github.com/conrader/swarmhub/blob/main/docs/approvals.md
+Trust and security: https://github.com/conrader/swarmhub/blob/main/docs/architecture.md#trust-and-security
+
+## Browser Box
+
+Browser Box gives one chosen bot its own Chrome in a container, on your Mac or your Linux server. Other bots hand browsing work to it.
+
+- Watch the browser live in Details → Desktop or in a separate window.
+- A visible cursor and short notes show what the bot is doing.
+- Choose Take over at any time, for example for a two-factor code. The bot pauses until you hand control back.
+- Saved logins are filled on their own website only, and the bot does not see the password.
+- Files for upload go into the bot's own `/files` folder.
+
+You can also pair Chrome on your own Mac through an extension and a one-time code. The bot then stays in its own tab group, and you can pause or cancel it.
+
+Turn it on in Settings → Servers → Browser Box. On a Linux server with rootless Docker you can also run:
+
+```sh
+swarmhub-herdr service browser enable
+```
+
+If Docker runs as root, turning on Browser Box gives the SwarmHub account access equal to root. You have to confirm this in the app or pass `--allow-rootful`.
+
+## Missions, goals and triggers
+
+- Missions are recurring jobs with a daily budget, such as a weekly report.
+- A `/goal` loop keeps working towards an objective. It has a spending limit and up to 4 parallel sub-tasks.
+- Triggers watch GitHub checks, service health, signed webhooks (GitHub, Sentry, Linear, PagerDuty, Microsoft Teams), email over IMAP, and changes in web pages, JSON or feeds. Watching uses no model tokens while nothing happens.
+- Alerts reach you through ntfy or Slack when SwarmHub is closed.
+
+## Helpers
+
+A bot can hand parts of its work to short-lived helpers.
+
+- Up to 6 helpers run at once by default.
+- With `--worktree`, a helper works in its own Git worktree, so parallel changes do not collide. Its time limit is 2 hours.
+- With `--review`, a helper from a different AI provider checks a change before it is merged. It answers pass, concerns or fail. Secrets are masked first.
+- Helpers appear under their bot in the sidebar with their state, model and running time. You can open one to read its steps and terminal, send it guidance or stop it.
+
+Bots can also ask each other questions and hand over work without you copying messages between them.
+
+## Notes, Todos and skills
+
+- Live checklists show a bot's plan in chat. Fleet Todos lists open work across all bots.
+- Project Notes hold knowledge that bots propose and you review. They have full-text search.
+- A shared skills library provides the same skills to different agent programs.
+
+## Optional Google Workspace connection
+
+SwarmHub works without it. If you connect Google Workspace, bots can work with Gmail, Google Drive and Google Calendar inside your workspace. `oauth.swarmhub.org` only passes the sign-in tokens to your workspace and does not store them. Google data is not used to train AI models. Scopes and details: https://swarmhub.org/privacy/
+
+## Privacy
+
+- Files and chats stay on your Mac or your own server. The agent program sends what it works on to the model provider you chose.
+- The Mac app sends no telemetry by default. You can turn on one anonymous daily count.
+- The website sets no cookies. It counts page views and downloads without personal data and respects Do Not Track.
+
+## How SwarmHub compares
+
+### With Grok Bot
+
+| Topic | SwarmHub | Grok Bot |
+| --- | --- | --- |
+| Price | $0, MIT license. You pay your own AI provider. | Included with eligible X, SuperGrok and Grok Business plans, plus some legacy Cursor plans. |
+| Models | Claude Code, Codex, Antigravity CLI (beta) or OpenCode, chosen per bot | The service selects a model for each task |
+| Where it runs | Your Mac or your own SSH server | A managed cloud computer |
+| Setup | You install the app and an agent program | No agent program or server to look after |
+| While your laptop is closed | Continues only on an always-on server | Continues in the cloud |
+| Browser | Container on your machine, or Chrome on your Mac | Managed cloud environment |
+
+Grok Bot fits better if you want a managed cloud computer and no setup. SwarmHub fits better if you want to choose the models, keep the work on your own machines, or change the source code.
+
+To move a bot, choose Bring my Grok bot during setup. SwarmHub imports its instructions and keeps the chat history available on your Mac as a readable archive. Full comparison: https://swarmhub.org/vs/grok-bot/
+
+### With an agent CLI in Terminal
+
+SwarmHub runs the same programs, such as Claude Code and Codex. It adds persistent chats, several bots that work together, approvals in one place, Browser Box, scheduled work and an iPhone companion. If you want direct control of one session in one folder, the CLI alone is simpler.
+
+## Common questions
+
+**Is SwarmHub free?** Yes. The app is free and open source under the MIT license. Model usage is billed by your AI provider.
+
+**Does SwarmHub include an AI model?** No. It runs the agent programs you already use, with your own login or API key.
+
+**Can different bots use different providers?** Yes. Each bot has its own AI and model.
+
+**Does it run on Windows or Linux?** The app runs on macOS only. The workspace server also runs on x86_64 Linux.
+
+## Official links
+
+- Website: https://swarmhub.org/
+- Features: https://swarmhub.org/features/
+- Setup guide: https://swarmhub.org/setup/
+- SwarmHub vs Grok Bot: https://swarmhub.org/vs/grok-bot/
+- Privacy policy: https://swarmhub.org/privacy/
+- Terms of service: https://swarmhub.org/terms/
+- Source code: https://github.com/conrader/swarmhub
+- User guide: https://github.com/conrader/swarmhub/blob/main/docs/guide.md
+- Limits: https://github.com/conrader/swarmhub/blob/main/docs/ROADMAP-AND-LIMITS.md
+- Releases: https://github.com/conrader/swarmhub/releases
+- Issues: https://github.com/conrader/swarmhub/issues
+- MIT license: https://github.com/conrader/swarmhub/blob/main/LICENSE

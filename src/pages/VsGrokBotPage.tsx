@@ -3,7 +3,7 @@ import { ArrowRight, ExternalLink, Maximize2, Scale } from 'lucide-react';
 import { DownloadButton } from '@/components/layout';
 import { AuroraBackdrop, SpotlightCard } from '@/components/reactbits';
 import { ALL_SCREENS, ScreenLightbox } from '@/components/screens';
-import { GROK_BOT_COMPARISON } from '@/data/features';
+import { GROK_BOT_COMPARISON, GROK_BOT_QUESTIONS } from '@/data/features';
 import { useReleases } from '@/lib/releases';
 import { useTheme } from '@/lib/theme';
 import {
@@ -220,6 +220,42 @@ export function VsGrokBotPage() {
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </SpotlightCard>
+        </div>
+      </section>
+
+      {/* ==================== QUESTIONS (#faq) ==================== */}
+      <section
+        id="faq"
+        aria-labelledby="faq-heading"
+        className="border-t border-line bg-frame-inset/50"
+      >
+        <div className="mx-auto max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24">
+          <h2 id="faq-heading" className="text-section-heading text-ink">
+            Common questions
+          </h2>
+          <div className="mt-10 grid gap-4 md:grid-cols-2">
+            {GROK_BOT_QUESTIONS.map((item) => (
+              <article
+                key={item.question}
+                className="rounded-[20px] border border-line bg-card p-6"
+              >
+                <h3 className="text-base font-semibold text-ink">
+                  {item.question}
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                  {item.answer}
+                </p>
+                {item.link && (
+                  <a
+                    href={item.link.href}
+                    className="mt-3 inline-block text-sm font-semibold text-accent hover:underline"
+                  >
+                    {item.link.label}
+                  </a>
+                )}
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

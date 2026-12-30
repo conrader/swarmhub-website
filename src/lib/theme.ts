@@ -3,6 +3,7 @@ import React, {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useState,
 } from 'react';
@@ -55,11 +56,15 @@ export function ThemeProvider({
 }: {
   children: React.ReactNode;
 }): React.ReactElement {
-  const [theme, setThemeState] = useState<Theme>(() => getInitialTheme());
+  // Pages are prerendered in the dark theme, so the first render must be dark too.
+  const [theme, setThemeState] = useState<Theme>('dark');
 
-  useEffect(() => {
-    applyThemeToDocument(theme);
-  }, [theme]);
+  // Then take up the visitor's own theme before the browser paints.
+  useLayoutEffect(() => {
+    const initial = getInitialTheme();
+    setThemeState(initial);
+    applyThemeToDocument(initial);
+  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return;

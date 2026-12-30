@@ -12,13 +12,32 @@ export interface ReleaseEntry {
   highlights: ReleaseHighlight[];
 }
 
-export const LATEST_SHIPPED_VERSION = 'v0.8.275';
+export const LATEST_SHIPPED_VERSION = 'v0.8.277';
 
 export const RELEASE_TIMELINE: ReleaseEntry[] = [
   {
+    version: 'v0.8.277',
+    meta: '30 December 2026 · Workspace server 0.2.197',
+    badge: 'Latest',
+    summary:
+      'Waiting Todos get their own section, helpers are chosen by what they can do, and the workspace server no longer stalls during backups.',
+    releaseUrl: 'https://github.com/conrader/swarmhub/releases/tag/v0.8.277',
+    highlights: [
+      {
+        label: 'Waiting Todos',
+        detail:
+          'Shows Todos that wait in a section of their own on Mac and iPhone, and leaves them out of the open badge.',
+      },
+      {
+        label: 'Helper kinds',
+        detail:
+          'Picks a helper’s model by the kind of work and the quota left, with a table you can change on the Mac. Routine choice cards go to the main bot before they reach you.',
+      },
+    ],
+  },
+  {
     version: 'v0.8.275',
     meta: '29 December 2026 · Workspace server 0.2.195',
-    badge: 'Latest',
     summary:
       'Claude bots get ready to keep working through server updates, and background sessions without a terminal now have an activity view.',
     releaseUrl: 'https://github.com/conrader/swarmhub/releases/tag/v0.8.275',
